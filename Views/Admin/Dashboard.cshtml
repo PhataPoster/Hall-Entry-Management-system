@@ -1,0 +1,140 @@
+@model HallEntryManagement.Models.DashboardViewModel
+@{
+    ViewData["Title"] = "Dashboard";
+}
+
+<!-- Page Title + Breadcrumb -->
+<div class="flex items-center justify-between mb-4">
+    <div>
+        <h1 class="text-xl font-semibold text-slate-800">
+            Dashboard
+        </h1>
+        <p class="text-xs text-slate-500">Overview of hall entries and gate status</p>
+    </div>
+</div>
+
+<!-- Stats Cards -->
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 mb-6">
+    <div class="bg-white rounded-lg shadow-sm p-4">
+        <div class="text-xs text-slate-500">Total Students</div>
+        <div class="mt-2 text-2xl font-semibold">@Model.TotalStudents</div>
+    </div>
+    <div class="bg-white rounded-lg shadow-sm p-4">
+        <div class="text-xs text-slate-500">Total Staff</div>
+        <div class="mt-2 text-2xl font-semibold">@Model.TotalStaff</div>
+    </div>
+    <div class="bg-white rounded-lg shadow-sm p-4">
+        <div class="text-xs text-slate-500">Total Provosts</div>
+        <div class="mt-2 text-2xl font-semibold">@Model.TotalProvosts</div>
+    </div>
+    <div class="bg-white rounded-lg shadow-sm p-4">
+        <div class="text-xs text-slate-500">Today's Entries</div>
+        <div class="mt-2 text-2xl font-semibold">@Model.TodaysEntries</div>
+    </div>
+    <div class="bg-white rounded-lg shadow-sm p-4">
+        <div class="text-xs text-slate-500">Today's Exits</div>
+        <div class="mt-2 text-2xl font-semibold">@Model.TodaysExits</div>
+    </div>
+</div>
+
+<!-- Two-column layout: Today’s entries + Gate status -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+    <!-- Today's Entries (placeholder) -->
+    <section class="bg-white rounded-lg shadow-sm p-4 lg:col-span-2">
+        <h2 class="text-sm font-semibold text-slate-700 mb-2">
+            Today’s Entries
+        </h2>
+        <div class="text-xs text-slate-500 mb-4">
+            Summary: Entries today <strong>@Model.TodaysEntries</strong>, Exits today <strong>@Model.TodaysExits</strong>, Failed attempts <strong>@Model.TodaysFailedAttempts</strong>, Unique students <strong>@Model.DailyUniqueStudents</strong>
+        </div>
+        <div class="border border-dashed border-slate-200 rounded-lg p-2 text-sm">
+            <ul class="text-xs">
+                <li>Entries today: @Model.TodaysEntries</li>
+                <li>Exits today: @Model.TodaysExits</li>
+                <li>Failed attempts: @Model.TodaysFailedAttempts</li>
+                <li>Unique students today: @Model.DailyUniqueStudents</li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- Gate Status -->
+    <section class="bg-white rounded-lg shadow-sm p-4">
+        <h2 class="text-sm font-semibold text-slate-700 mb-2">
+            Gate Status
+        </h2>
+        <div class="flex items-center justify-between mb-4">
+            <div>
+                <div class="text-xs text-slate-500">Last Action</div>
+                <div class="mt-1 flex items-center space-x-2">
+                    <span class="inline-flex h-2 w-2 rounded-full bg-blue-500"></span>
+                    <span class="text-sm font-medium text-slate-700">@Model.GateStatusLabel</span>
+                </div>
+            </div>
+            <div class="text-xs text-slate-400 text-right">
+                @Model.GateStatusTime
+            </div>
+        </div>
+
+        <button
+            class="w-full mb-2 bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold py-2 rounded-lg"
+        >
+            Unlock Gate (3s)
+        </button>
+        <button
+            class="w-full bg-red-600 hover:bg-red-700 text-white text-sm font-semibold py-2 rounded-lg"
+        >
+            Emergency Lock
+        </button>
+    </section>
+</div>
+
+<!-- Last 10 logs (entry and exit logs) -->
+<section class="mt-6 bg-white rounded-lg shadow-sm p-4">
+    <div class="flex justify-between items-center mb-4">
+        <h2 class="text-sm font-semibold text-slate-700">
+            Recent Activity Logs
+        </h2>
+        <div class="flex space-x-2">
+            <a href="@Url.Action("Logs", "Admin")" class="text-xs text-blue-600 hover:text-blue-800">View All Entries</a>
+            <a href="@Url.Action("ExitLogs", "Admin")" class="text-xs text-green-600 hover:text-green-800">View All Exits</a>
+        </div>
+    </div>
+    <div class="overflow-x-auto">
+        <table class="min-w-full text-xs">
+            <thead class="bg-slate-50 text-slate-500 uppercase">
+                <tr>
+                    <th class="px-3 py-2 text-left">Time</th>
+                    <th class="px-3 py-2 text-left">User</th>
+                    <th class="px-3 py-2 text-left">Type</th>
+                    <th class="px-3 py-2 text-left">Gate</th>
+                    <th class="px-3 py-2 text-left">Action</th>
+                    <th class="px-3 py-2 text-left">Status</th>
+                </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100">
+                @foreach (var l in Model.LastLogs.Take(5))
+                {
+                    <tr>
+                        <td class="px-3 py-2">@l.EntryTime.ToString("g")</td>
+                        <td class="px-3 py-2">@l.UserId (@l.UserName)</td>
+                        <td class="px-3 py-2">@l.UserType</td>
+                        <td class="px-3 py-2">@l.GateName</td>
+                        <td class="px-3 py-2 text-blue-600">Entry</td>
+                        <td class="px-3 py-2 @(l.Result=="Success"?"text-green-600":"text-red-600")">@l.Result</td>
+                    </tr>
+                }
+                @foreach (var l in Model.LastExitLogs.Take(5))
+                {
+                    <tr>
+                        <td class="px-3 py-2">@l.ExitTime.ToString("g")</td>
+                        <td class="px-3 py-2">@l.UserId (@l.UserName)</td>
+                        <td class="px-3 py-2">@l.UserType</td>
+                        <td class="px-3 py-2">@l.GateName</td>
+                        <td class="px-3 py-2 text-green-600">Exit</td>
+                        <td class="px-3 py-2 @(l.Result=="Success"?"text-green-600":"text-red-600")">@l.Result</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</section>

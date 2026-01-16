@@ -1,0 +1,265 @@
+@{
+    ViewData["Title"] = "Fingerprint Enrollment";
+    Layout = null;
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <title>Fingerprint Enrollment</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        :root {
+            --hand-w: 240px;
+            --hand-h: 320px;
+        }
+
+        @@media (min-width: 1024px) {
+            :root {
+                --hand-w: 260px;
+                --hand-h: 340px;
+            }
+        }
+
+        .finger-badge {
+            left: calc(var(--x) * 1%);
+            top: calc(var(--y) * 1%);
+            transform: translate(-50%, -50%);
+        }
+
+        .badge-pending {
+            background: rgba(59, 130, 246, 0.15) !important;
+            border-color: rgba(59, 130, 246, 0.4) !important;
+            color: #1e40af;
+            opacity: 0.5;
+            transition: all 0.3s ease;
+        }
+        
+        .badge-active {
+            background: rgba(59, 130, 246, 0.3) !important;
+            border-color: #3b82f6 !important;
+            border-width: 4px !important;
+            color: #1e40af;
+            box-shadow: 0 0 30px rgba(59, 130, 246, 0.8), 0 0 50px rgba(59, 130, 246, 0.6);
+            animation: badgePulse 1.3s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+            opacity: 1;
+        }
+        
+        .badge-done {
+            background: rgba(34, 197, 94, 0.3) !important;
+            border-color: #10b981 !important;
+            border-width: 4px !important;
+            color: #047857;
+            box-shadow: 0 0 20px rgba(34, 197, 94, 0.8);
+            opacity: 1;
+        }
+        
+        @@keyframes badgePulse {
+            0% {
+                transform: translate(-50%, -50%) scale(1);
+                box-shadow: 0 0 10px rgba(59, 130, 246, 0.6), 0 0 30px rgba(59, 130, 246, 0.4);
+            }
+            50% {
+                transform: translate(-50%, -50%) scale(1.15);
+                box-shadow: 0 0 25px rgba(59, 130, 246, 1), 0 0 50px rgba(59, 130, 246, 0.8), inset 0 0 15px rgba(59, 130, 246, 0.4);
+            }
+            100% {
+                transform: translate(-50%, -50%) scale(1);
+                box-shadow: 0 0 10px rgba(59, 130, 246, 0.6), 0 0 30px rgba(59, 130, 246, 0.4);
+            }
+        }
+    </style>
+</head>
+<body class="h-screen bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 flex items-center justify-center p-4">
+    <div class="w-full max-w-6xl bg-white rounded-2xl shadow-2xl p-5 max-h-[calc(100vh-2rem)] overflow-hidden">
+        <!-- Header -->
+        <div class="text-center mb-4">
+            <h1 class="text-2xl font-bold text-slate-800 mb-1">Fingerprint Enrollment</h1>
+            <p class="text-xs text-slate-600">Please place your fingers on the scanner as indicated</p>
+        </div>
+
+        <!-- Progress Bar -->
+        <div class="mb-4">
+            <div class="flex items-center justify-between mb-2">
+                <span class="text-xs font-medium text-slate-600">Progress</span>
+                <span class="text-xs font-medium text-slate-600"><span id="progressText">0/4</span> fingers captured</span>
+            </div>
+            <div class="w-full h-3 bg-slate-200 rounded-full overflow-hidden">
+                <div id="progressBar" class="h-full bg-gradient-to-r from-blue-500 to-emerald-500 transition-all duration-500" style="width: 0%"></div>
+            </div>
+        </div>
+
+        <!-- Hand Visualization -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-4">
+            <!-- Left Hand -->
+            <div class="flex flex-col items-center">
+                <h3 class="text-base font-semibold text-slate-700 mb-2">Left Hand</h3>
+                <div class="relative inline-block shadow-2xl rounded-lg overflow-hidden" style="width: var(--hand-w); height: var(--hand-h);">
+                    <!-- Hand Image -->
+                    <img src="~/img/left-hand.png" alt="Left Hand" class="w-full h-full object-contain" />
+                    
+                    <!-- Thumb Badge -->
+                    <div id="l-thumb-badge" class="finger-badge badge-pending absolute w-20 h-20 rounded-full border-4 flex flex-col items-center justify-center select-none transition-all duration-300" 
+                        style="--x: 78; --y: 41; z-index: 10;">
+                        <span class="text-xs font-bold">Thumb</span>
+                    </div>
+                    
+                    <!-- Index Badge -->
+                    <div id="l-index-badge" class="finger-badge badge-pending absolute w-20 h-20 rounded-full border-4 flex flex-col items-center justify-center select-none transition-all duration-300" 
+                         style="--x: 63; --y: 12; z-index: 10;">
+                        <span class="text-xs font-bold">Index</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Hand -->
+            <div class="flex flex-col items-center">
+                <h3 class="text-base font-semibold text-slate-700 mb-2">Right Hand</h3>
+                <div class="relative inline-block shadow-2xl rounded-lg overflow-hidden" style="width: var(--hand-w); height: var(--hand-h);">
+                    <!-- Hand Image -->
+                    <img src="~/img/right-hand.png" alt="Right Hand" class="w-full h-full object-contain" />
+                    
+                    <!-- Thumb Badge -->
+                    <div id="r-thumb-badge" class="finger-badge badge-pending absolute w-20 h-20 rounded-full border-4 flex flex-col items-center justify-center select-none transition-all duration-300" 
+                        style="--x: 18; --y: 41; z-index: 10;">
+                        <span class="text-xs font-bold">Thumb</span>
+                    </div>
+                    
+                    <!-- Index Badge -->
+                    <div id="r-index-badge" class="finger-badge badge-pending absolute w-20 h-20 rounded-full border-4 flex flex-col items-center justify-center select-none transition-all duration-300" 
+                         style="--x: 37; --y: 12; z-index: 10;">
+                        <span class="text-xs font-bold">Index</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Scan Status -->
+        <div class="flex items-center justify-center mb-4">
+            <div id="scanStatus" class="hidden px-6 py-3 rounded-full bg-emerald-50 border border-emerald-200">
+                <span class="text-sm font-semibold text-emerald-700">✓ Fingerprint Captured Successfully</span>
+            </div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="flex items-center justify-center gap-4">
+            <button id="cancelBtn" onclick="window.close()" class="px-6 py-3 rounded-lg border-2 border-slate-300 text-slate-700 font-semibold hover:bg-slate-50 transition">
+                Cancel
+            </button>
+            <button id="captureBtn" class="px-8 py-3 rounded-lg bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 text-white font-bold shadow-lg transition transform hover:scale-105">
+                Start Capture
+            </button>
+            <button id="completeBtn" class="hidden px-8 py-3 rounded-lg bg-gradient-to-r from-emerald-600 to-emerald-700 hover:from-emerald-700 hover:to-emerald-800 text-white font-bold shadow-lg transition transform hover:scale-105">
+                Complete & Save
+            </button>
+        </div>
+
+        <!-- Device Status -->
+        <div class="mt-4 text-center">
+            <p class="text-xs text-slate-500">Device Status: <span id="deviceStatus" class="font-semibold text-emerald-600">Ready</span></p>
+            <p class="text-xs text-slate-400 mt-1">UI Placeholder - Integrate with fingerprint scanner SDK</p>
+        </div>
+    </div>
+
+    <script>
+        const fingers = [
+            { id: 'r-thumb', label: 'Right Thumb', hand: 'right' },
+            { id: 'r-index', label: 'Right Index', hand: 'right' },
+            { id: 'l-thumb', label: 'Left Thumb', hand: 'left' },
+            { id: 'l-index', label: 'Left Index', hand: 'left' }
+        ];
+
+        let currentIndex = 0;
+        const capturedData = [];
+
+        const captureBtn = document.getElementById('captureBtn');
+        const completeBtn = document.getElementById('completeBtn');
+        const progressBar = document.getElementById('progressBar');
+        const progressText = document.getElementById('progressText');
+        const scanStatus = document.getElementById('scanStatus');
+        const deviceStatus = document.getElementById('deviceStatus');
+
+        function updateUI() {
+            // Update all finger badges
+            const badgeIds = {
+                'l-thumb': 'l-thumb-badge',
+                'l-index': 'l-index-badge',
+                'r-thumb': 'r-thumb-badge',
+                'r-index': 'r-index-badge'
+            };
+            
+            fingers.forEach((finger, idx) => {
+                const badgeId = badgeIds[finger.id];
+                const badge = document.getElementById(badgeId);
+                
+                if (badge) {
+                    badge.classList.remove('badge-active', 'badge-done', 'badge-pending');
+                    
+                    if (idx < currentIndex) {
+                        badge.classList.add('badge-done');
+                    } else if (idx === currentIndex) {
+                        badge.classList.add('badge-active');
+                    } else {
+                        badge.classList.add('badge-pending');
+                    }
+                }
+            });
+
+            // Update progress
+            const progress = (currentIndex / fingers.length) * 100;
+            progressBar.style.width = progress + '%';
+            progressText.textContent = currentIndex + '/' + fingers.length;
+
+            if (currentIndex < fingers.length) {
+                const current = fingers[currentIndex];
+                captureBtn.textContent = currentIndex === 0 ? 'Start Capture' : 'Capture Next';
+            } else {
+                captureBtn.classList.add('hidden');
+                completeBtn.classList.remove('hidden');
+            }
+        }
+
+        captureBtn.addEventListener('click', () => {
+            if (currentIndex >= fingers.length) return;
+
+            // Simulate fingerprint capture
+            captureBtn.disabled = true;
+            captureBtn.textContent = 'Scanning...';
+            deviceStatus.textContent = 'Scanning...';
+            deviceStatus.classList.remove('text-emerald-600');
+            deviceStatus.classList.add('text-blue-600');
+
+            // Simulate capture delay (replace with actual SDK call)
+            setTimeout(() => {
+                // Store captured data (placeholder)
+                capturedData.push({
+                    finger: fingers[currentIndex].label,
+                    template: 'BASE64_FINGERPRINT_TEMPLATE_PLACEHOLDER_' + Date.now()
+                });
+
+                // Show success message
+                scanStatus.classList.remove('hidden');
+                setTimeout(() => scanStatus.classList.add('hidden'), 2000);
+
+                currentIndex++;
+                captureBtn.disabled = false;
+                deviceStatus.textContent = 'Ready';
+                deviceStatus.classList.remove('text-blue-600');
+                deviceStatus.classList.add('text-emerald-600');
+                updateUI();
+            }, 1500);
+        });
+
+        completeBtn.addEventListener('click', () => {
+            // Here you would send capturedData to server
+            console.log('Captured fingerprint data:', capturedData);
+            alert('Fingerprint enrollment completed! (UI placeholder - data not saved)');
+            window.close();
+        });
+
+        // Initialize
+        updateUI();
+    </script>
+</body>
+</html>

@@ -1,0 +1,197 @@
+@model IEnumerable<HallEntryManagement.Models.GateControlLog>
+@{
+    ViewData["Title"] = "Gate Status";
+    var lastAction = Model.FirstOrDefault();
+    var lastUnlock = Model.FirstOrDefault(x => x.Action.Contains("Unlock"));
+}
+
+<div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3 mb-4">
+    <div>
+        <h1 class="text-xl font-semibold text-slate-800">
+            Gate Status & Control
+        </h1>
+        <p class="text-xs text-slate-500">
+            Monitor gate state and perform manual unlock / emergency actions.
+        </p>
+    </div>
+    <div class="flex items-center gap-2 text-xs text-slate-500">
+        Last refresh: @DateTime.Now.ToString("HH:mm:ss")
+    </div>
+</div>
+
+<section class="grid grid-cols-1 lg:grid-cols-3 gap-4 mb-4">
+    <!-- Current Status Card -->
+    <div class="bg-white rounded-lg shadow-sm p-4 lg:col-span-2">
+        <h2 class="text-sm font-semibold text-slate-700 mb-3">
+            Current Gate Status
+        </h2>
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+            <div class="flex items-center gap-3">
+                <span class="inline-flex h-3 w-3 rounded-full bg-green-500"></span>
+                <div>
+                    <div class="text-sm font-semibold text-green-600">
+                        UNLOCKED
+                    </div>
+                    <div class="text-xs text-slate-500">
+                        Main Hall Gate
+                    </div>
+                </div>
+            </div>
+            <div class="text-xs text-slate-500">
+                Last automatic unlock:
+                @(lastUnlock != null ? lastUnlock.Time.ToString("HH:mm:ss") : "-")<br />
+                Last manual action:
+                @(lastAction != null ? lastAction.Time.ToString("HH:mm:ss") : "-")
+            </div>
+        </div>
+    </div>
+
+    <!-- Manual Controls (UI only; you will wire to ESP32 API later) -->
+    <div class="bg-white rounded-lg shadow-sm p-4">
+        <h2 class="text-sm font-semibold text-slate-700 mb-3">
+            Manual Controls
+        </h2>
+        <p class="text-[11px] text-slate-500 mb-2">
+            Only Provost / Admin can perform manual actions. These will be logged.
+        </p>
+        <div class="space-y-2">
+            <button
+                class="w-full bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold py-2 rounded-lg"
+            >
+                Unlock Gate (3 seconds)
+            </button>
+            <button
+                class="w-full bg-red-600 hover:bg-red-700 text-white text-xs font-semibold py-2 rounded-lg"
+            >
+                Emergency Lock
+            </button>
+            <button
+                class="w-full bg-amber-500 hover:bg-amber-600 text-white text-xs font-semibold py-2 rounded-lg"
+            >
+                Disable Automatic Mode
+            </button>
+        </div>
+    </div>
+</section>
+
+<section class="grid grid-cols-1 lg:grid-cols-3 gap-4 mb-4">
+    <!-- Controller Info (static placeholders for now) -->
+    <div class="bg-white rounded-lg shadow-sm p-4">
+        <h2 class="text-sm font-semibold text-slate-700 mb-3">
+            Controller Info (ESP32 / Arduino)
+        </h2>
+        <dl class="text-xs text-slate-600 space-y-1">
+            <div class="flex justify-between">
+                <dt>Device IP:</dt>
+                <dd class="font-mono">192.168.1.50</dd>
+            </div>
+            <div class="flex justify-between">
+                <dt>Status:</dt>
+                <dd class="text-emerald-600 font-semibold">Online</dd>
+            </div>
+            <div class="flex justify-between">
+                <dt>Last Ping:</dt>
+                <dd>@DateTime.Now.ToString("HH:mm:ss")</dd>
+            </div>
+            <div class="flex justify-between">
+                <dt>Firmware:</dt>
+                <dd>v1.0.0</dd>
+            </div>
+        </dl>
+    </div>
+
+    <!-- Lock Hardware Info (static placeholders) -->
+    <div class="bg-white rounded-lg shadow-sm p-4">
+        <h2 class="text-sm font-semibold text-slate-700 mb-3">
+            Gate Lock Hardware
+        </h2>
+        <dl class="text-xs text-slate-600 space-y-1">
+            <div class="flex justify-between">
+                <dt>Type:</dt>
+                <dd>Magnetic Lock</dd>
+            </div>
+            <div class="flex justify-between">
+                <dt>Relay State:</dt>
+                <dd class="text-emerald-600 font-semibold">ON</dd>
+            </div>
+            <div class="flex justify-between">
+                <dt>Last Cycle:</dt>
+                <dd>@(lastUnlock != null ? lastUnlock.Time.ToString("HH:mm:ss") : "-")</dd>
+            </div>
+            <div class="flex justify-between">
+                <dt>Power Status:</dt>
+                <dd>Normal</dd>
+            </div>
+        </dl>
+    </div>
+
+    <!-- Safety Info -->
+    <div class="bg-white rounded-lg shadow-sm p-4">
+        <h2 class="text-sm font-semibold text-slate-700 mb-3">
+            Safety & Emergency
+        </h2>
+        <ul class="text-xs text-slate-600 list-disc list-inside space-y-1">
+            <li>Emergency unlock available in case of fire/evacuation.</li>
+            <li>All manual actions are logged with user & time.</li>
+            <li>Ensure UPS / backup power is operational.</li>
+        </ul>
+    </div>
+</section>
+
+<!-- Manual Action Log -->
+<section class="bg-white rounded-lg shadow-sm">
+    <div class="px-4 py-3 border-b border-slate-100 flex items-center justify-between">
+        <div class="text-sm font-semibold text-slate-700">
+            Manual Gate Control Log
+        </div>
+        <div class="text-xs text-slate-500">
+            Last 10 manual actions
+        </div>
+    </div>
+    <div class="overflow-x-auto">
+        <table class="min-w-full text-xs">
+            <thead class="bg-slate-50 text-slate-500 uppercase">
+                <tr>
+                    <th class="px-3 py-2 text-left">Time</th>
+                    <th class="px-3 py-2 text-left">User</th>
+                    <th class="px-3 py-2 text-left">Role</th>
+                    <th class="px-3 py-2 text-left">Action</th>
+                    <th class="px-3 py-2 text-left">Remarks</th>
+                </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100">
+                @if (!Model.Any())
+                {
+                    <tr>
+                        <td colspan="5" class="px-3 py-4 text-center text-xs text-slate-500">
+                            No manual gate actions recorded yet.
+                        </td>
+                    </tr>
+                }
+                else
+                {
+                    foreach (var a in Model)
+                    {
+                        <tr class="hover:bg-slate-50">
+                            <td class="px-3 py-2">
+                                @a.Time.ToString("yyyy-MM-dd HH:mm:ss")
+                            </td>
+                            <td class="px-3 py-2">
+                                @a.UserName
+                            </td>
+                            <td class="px-3 py-2">
+                                @a.UserRole
+                            </td>
+                            <td class="px-3 py-2 @(a.Action.Contains("Unlock") ? "text-emerald-600" : (a.Action.Contains("Lock") ? "text-red-600" : "")) font-medium">
+                                @a.Action
+                            </td>
+                            <td class="px-3 py-2">
+                                @a.Remarks
+                            </td>
+                        </tr>
+                    }
+                }
+            </tbody>
+        </table>
+    </div>
+</section>

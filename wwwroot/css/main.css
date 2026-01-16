@@ -1,0 +1,22 @@
+/* main.css - small custom styles on top of Tailwind */
+
+/* Optional: global font if you want */
+body {
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+        sans-serif;
+}
+
+/* Sidebar scrollbar styling */
+.sidebar::-webkit-scrollbar {
+    width: 6px;
+}
+
+.sidebar::-webkit-scrollbar-thumb {
+    background-color: rgba(148, 163, 184, 0.7); /* slate-400 */
+    border-radius: 9999px;
+}
+
+/* Hide image if not found (for logo) */
+img[onerror] {
+    object-fit: contain;
+}

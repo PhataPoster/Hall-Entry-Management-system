@@ -1,0 +1,280 @@
+@model HallEntryManagement.Models.Student
+@{
+    ViewData["Title"] = Model.Id == 0 ? "Add Student" : "Edit Student";
+}
+
+@if (TempData["Success"] != null)
+{
+    <div class="mb-4 text-sm text-green-700 bg-green-50 border border-green-200 rounded-lg px-4 py-3">
+        @TempData["Success"]
+    </div>
+}
+
+@if (TempData["Error"] != null)
+{
+    <div class="mb-4 text-sm text-red-700 bg-red-50 border border-red-200 rounded-lg px-4 py-3">
+        @TempData["Error"]
+    </div>
+}
+
+<div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3 mb-4">
+    <div>
+        <h1 class="text-xl font-semibold text-slate-800">
+            @(Model.Id == 0 ? "Add Student" : "Edit Student")
+        </h1>
+        <p class="text-xs text-slate-500">
+            @(Model.Id == 0
+                        ? "Register a new student with hall and contact information."
+                        : "Update student information.")
+        </p>
+    </div>
+    <div class="flex items-center gap-2">
+        <a asp-controller="Admin" asp-action="Students"
+            class="inline-flex items-center px-3 py-2 rounded-lg border border-slate-300 text-slate-700 text-sm hover:bg-slate-50">
+            ← Back to List
+        </a>
+    </div>
+</div>
+
+<form asp-action="StudentForm" method="post" enctype="multipart/form-data"
+    class="bg-white rounded-lg shadow-sm p-4 space-y-4 overflow-visible">
+    <input type="hidden" asp-for="Id" />
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 overflow-visible relative z-50">
+        <div>
+            <label asp-for="StudentId" class="block text-xs font-medium text-slate-600 mb-1"></label>
+            <input asp-for="StudentId" placeholder="e.g., 210101"
+                class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500" />
+            <span asp-validation-for="StudentId" class="text-xs text-red-600"></span>
+        </div>
+
+        <div>
+            <label asp-for="Name" class="block text-xs font-medium text-slate-600 mb-1"></label>
+            <input asp-for="Name" placeholder="e.g., Md. Abdul Karim"
+                class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500" />
+            <span asp-validation-for="Name" class="text-xs text-red-600"></span>
+        </div>
+
+        <div class="relative z-40">
+            <label asp-for="Dept" class="block text-xs font-medium text-slate-600 mb-1"></label>
+            <select asp-for="Dept"
+                class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 relative z-40"
+                style="position: relative;">
+                <option value="">-- Select Department --</option>
+                <option value="Computer Science and Engineering">Computer Science and Engineering</option>
+                <option value="Industrial and Production Engineering">Industrial and Production Engineering</option>
+                <option value="Petroleum and Mining Engineering">Petroleum and Mining Engineering</option>
+                <option value="Chemical Engineering">Chemical Engineering</option>
+                <option value="Electrical and Electronic Engineering">Electrical and Electronic Engineering</option>
+                <option value="Biomedical Engineering">Biomedical Engineering</option>
+                <option value="Textile Engineering">Textile Engineering</option>
+                <option value="Microbiology">Microbiology</option>
+                <option value="Fisheries and Marine Bioscience">Fisheries and Marine Bioscience</option>
+                <option value="Genetic Engineering and Biotechnology">Genetic Engineering and Biotechnology</option>
+                <option value="Pharmacy">Pharmacy</option>
+                <option value="Biochemistry and Molecular Biology">Biochemistry and Molecular Biology</option>
+                <option value="Environmental Science and Technology">Environmental Science and Technology</option>
+                <option value="Nutrition and Food Technology">Nutrition and Food Technology</option>
+                <option value="Food Engineering">Food Engineering</option>
+                <option value="Climate and Disaster Management">Climate and Disaster Management</option>
+                <option value="Physical Education and Sports Science">Physical Education and Sports Science</option>
+                <option value="Physiotherapy and Rehabilitation">Physiotherapy and Rehabilitation</option>
+                <option value="Nursing and Health Science">Nursing and Health Science</option>
+                <option value="English">English</option>
+                <option value="Physics">Physics</option>
+                <option value="Chemistry">Chemistry</option>
+                <option value="Mathematics">Mathematics</option>
+                <option value="Applied Statistics and Data Science">Applied Statistics and Data Science</option>
+                <option value="Accounting and Information Systems">Accounting and Information Systems</option>
+                <option value="Management">Management</option>
+                <option value="Finance and Banking">Finance and Banking</option>
+                <option value="Marketing">Marketing</option>
+                <option value="Medicine, Surgery and Theriogenology">Medicine, Surgery and Theriogenology</option>
+                <option value="Microbiology and Hygiene">Microbiology and Hygiene</option>
+                <option value="Anatomy and Histology">Anatomy and Histology</option>
+                <option value="Pharmacology">Pharmacology</option>
+                <option value="Physiology and Biochemistry">Physiology and Biochemistry</option>
+                <option value="Animal Breeding and Genetics">Animal Breeding and Genetics</option>
+                <option value="Dairy and Poultry Science">Dairy and Poultry Science</option>
+                <option value="Pathology and Parasitology">Pathology and Parasitology</option>
+                <option value="Animal Science and Nutrition">Animal Science and Nutrition</option>
+                <option value="Agricultural Economics">Agricultural Economics</option>
+            </select>
+        </div>
+
+        <div>
+            <label asp-for="Session" class="block text-xs font-medium text-slate-600 mb-1"></label>
+            <select asp-for="Session"
+                class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
+                <option value="">-- Select Session --</option>
+                <option value="2019-20">2019-20</option>
+                <option value="2020-21">2020-21</option>
+                <option value="2021-22">2021-22</option>
+                <option value="2022-23">2022-23</option>
+                <option value="2023-24">2023-24</option>
+                <option value="2024-25">2024-25</option>
+            </select>
+        </div>
+
+        <div>
+            <label asp-for="HallName" class="block text-xs font-medium text-slate-600 mb-1"></label>
+            <select asp-for="HallName"
+                class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
+                <option value="">-- Select Hall --</option>
+                <option value="Munshi Meherullah Hall">Munshi Meherullah Hall (MM Hall)</option>
+                <option value="Shaheed Mashiur Rahman Hall">Shaheed Mashiur Rahman Hall (SMR Hall)</option>
+            </select>
+        </div>
+
+        <div>
+            <label asp-for="RoomNo" class="block text-xs font-medium text-slate-600 mb-1"></label>
+            <input asp-for="RoomNo" placeholder="e.g., 424-B or 424-C"
+                class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500" />
+        </div>
+
+        <div>
+            <label asp-for="Mobile" class="block text-xs font-medium text-slate-600 mb-1"></label>
+            <input asp-for="Mobile" placeholder="e.g., 01712345678"
+                class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500" />
+        </div>
+    </div>
+    <!-- Photo Upload -->
+    <div class="border-t border-slate-100 pt-4">
+        <label class="block text-xs font-medium text-slate-600 mb-1">
+            Photo
+        </label>
+        <div class="flex items-center gap-4">
+            <div id="photoPreview" class="w-16 h-16 rounded-full bg-slate-200 overflow-hidden flex items-center justify-center">
+                @if (!string.IsNullOrEmpty(Model.PhotoPath))
+                {
+                    <img id="photoPreviewImg" src="@Model.PhotoPath" alt="Student photo" class="w-full h-full object-cover" />
+                }
+                else
+                {
+                    <span id="photoPreviewText" class="text-[10px] text-slate-400 text-center px-1">
+                        No photo
+                    </span>
+                }
+            </div>
+            <div class="flex-1">
+                <input id="photoFileInput" type="file" name="photoFile" accept="image/*" class="block w-full text-xs text-slate-500
+                       file:mr-3 file:py-1.5 file:px-3
+                       file:rounded-full file:border-0
+                       file:text-xs file:font-semibold
+                       file:bg-blue-50 file:text-blue-700
+                       hover:file:bg-blue-100" />
+                <p class="mt-1 text-[11px] text-slate-400">
+                    Max size ~1–2MB. Formats: JPG, PNG.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Fingerprint Enrollment -->
+    <div class="border-t border-slate-100 pt-4">
+        <div class="flex items-center justify-between">
+            <div>
+                <div class="text-xs font-semibold text-slate-700">Fingerprint Enrollment</div>
+                <div class="text-[11px] text-slate-500">Capture 2 fingerprints from each hand (thumb + index)</div>
+            </div>
+            <button type="button" onclick="openFingerprintEnroll()" class="px-4 py-2 rounded-lg bg-gradient-to-r from-emerald-600 to-emerald-700 hover:from-emerald-700 hover:to-emerald-800 text-white text-sm font-semibold shadow-md transition transform hover:scale-105">
+                Add Fingerprints
+            </button>
+        </div>
+    </div>
+    <div class="flex items-center justify-end gap-2 pt-2 border-t border-slate-100">
+        <a asp-controller="Admin" asp-action="Students"
+            class="px-3 py-2 rounded-lg border border-slate-300 text-slate-700 text-sm hover:bg-slate-50">
+            Cancel
+        </a>
+        <button type="submit"
+            class="px-4 py-2 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold">
+            @(Model.Id == 0 ? "Save Student" : "Update Student")
+        </button>
+    </div>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script>
+        // Room number validation function
+        function validateRoomNumber(roomNo) {
+            if (!roomNo || roomNo.trim() === '') return true; // Optional field
+
+            var parts = roomNo.trim().split('-');
+            if (parts.length !== 2) return false;
+
+            // Check if first part is a number
+            if (!/^\d+$/.test(parts[0])) return false;
+
+            // Check if second part is a single letter
+            if (parts[1].length !== 1 || !/[A-Za-z]/.test(parts[1])) return false;
+
+            return true;
+        }
+
+        // Add form validation
+        document.addEventListener('DOMContentLoaded', function() {
+            var form = document.querySelector('form');
+            var roomNoInput = document.querySelector('input[name="RoomNo"]');
+
+            form.addEventListener('submit', function(e) {
+                var roomNo = roomNoInput.value;
+                if (roomNo && !validateRoomNumber(roomNo)) {
+                    e.preventDefault();
+                    alert('Room number must be in format: RoomNumber-Letter (e.g., 424-B, 424-C)');
+                    roomNoInput.focus();
+                    return false;
+                }
+            });
+
+            // Real-time validation feedback
+            roomNoInput.addEventListener('input', function() {
+                var roomNo = this.value;
+                var errorSpan = document.querySelector('span[data-valmsg-for="RoomNo"]');
+
+                if (roomNo && !validateRoomNumber(roomNo)) {
+                    if (errorSpan) {
+                        errorSpan.textContent = 'Room number must be in format: RoomNumber-Letter (e.g., 424-B, 424-C)';
+                        errorSpan.className = 'text-xs text-red-600';
+                    }
+                } else {
+                    if (errorSpan) {
+                        errorSpan.textContent = '';
+                    }
+                }
+            });
+        });
+
+        // Photo preview functionality
+        document.getElementById('photoFileInput').addEventListener('change', function(e) {
+            const file = e.target.files[0];
+            if (file && file.type.startsWith('image/')) {
+                const reader = new FileReader();
+                reader.onload = function(event) {
+                    const preview = document.getElementById('photoPreview');
+                    const existingImg = document.getElementById('photoPreviewImg');
+                    const existingText = document.getElementById('photoPreviewText');
+
+                    if (existingImg) {
+                        existingImg.src = event.target.result;
+                    } else {
+                        if (existingText) existingText.remove();
+                        const img = document.createElement('img');
+                        img.id = 'photoPreviewImg';
+                        img.src = event.target.result;
+                        img.className = 'w-full h-full object-cover';
+                        img.alt = 'Preview';
+                        preview.appendChild(img);
+                    }
+                };
+                reader.readAsDataURL(file);
+            }
+        });
+
+        // Open fingerprint enrollment page
+        function openFingerprintEnroll() {
+            window.open('@Url.Action("FingerprintEnroll", "Admin")', 'FingerprintEnroll', 'width=900,height=700,resizable=yes,scrollbars=yes');
+        }
+    </script>
+}

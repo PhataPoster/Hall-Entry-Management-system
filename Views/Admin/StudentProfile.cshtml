@@ -1,0 +1,96 @@
+@model HallEntryManagement.Models.Student
+@{
+    ViewData["Title"] = "Student Profile";
+}
+
+<div class="max-w-3xl mx-auto bg-white rounded-lg shadow-sm p-6">
+    <div class="flex items-center gap-4">
+        <div class="w-24 h-24 rounded-full bg-slate-200 overflow-hidden">
+            @if (!string.IsNullOrEmpty(Model.PhotoPath))
+            {
+                <img src="@Model.PhotoPath" alt="Photo" class="w-full h-full object-cover" />
+            }
+            else
+            {
+                <div class="w-full h-full flex items-center justify-center text-slate-400">No Photo</div>
+            }
+        </div>
+        <div>
+            <h2 class="text-xl font-semibold">@Model.Name</h2>
+            <div class="text-xs text-slate-500">@Model.StudentId — @Model.Dept</div>
+            <div class="text-xs text-slate-500">Hall: @Model.HallName — Room: @Model.RoomNo</div>
+            <div class="text-xs text-slate-500">Mobile: @Model.Mobile</div>
+        </div>
+    </div>
+
+    <hr class="my-4" />
+
+    <div class="flex justify-end mb-4">
+        <button onclick="logExit('@Model.StudentId', 'Student')" class="bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded-md text-sm font-medium">
+            Log Exit
+        </button>
+    </div>
+
+    <hr class="my-4" />
+
+    <h3 class="text-sm font-semibold mb-2">Hall Provost(s)</h3>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+        @if (ViewBag.Provosts != null && ((IEnumerable<HallEntryManagement.Models.Provost>)ViewBag.Provosts).Any())
+        {
+            foreach (var p in (IEnumerable<HallEntryManagement.Models.Provost>)ViewBag.Provosts)
+            {
+                <div class="p-3 border rounded-lg">
+                    <div class="flex items-center gap-3">
+                        <div class="w-12 h-12 rounded-full bg-slate-200 overflow-hidden">
+                            @if (!string.IsNullOrEmpty(p.PhotoPath))
+                            {
+                                <img src="@p.PhotoPath" alt="Provost" class="w-full h-full object-cover" />
+                            }
+                            else
+                            {
+                                <div class="w-full h-full flex items-center justify-center text-slate-400">No Photo</div>
+                            }
+                        </div>
+                        <div>
+                            <div class="font-medium">@p.Name</div>
+                            <div class="text-xs text-slate-500">@p.Role — @p.Dept</div>
+                            <div class="text-xs text-slate-500">@p.Mobile</div>
+                            <div class="text-xs text-blue-600 mt-1">
+                                <a asp-controller="Admin" asp-action="ProvostProfile" asp-route-id="@p.Id">View profile</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+        }
+        else
+        {
+            <div class="text-xs text-slate-500">No provosts assigned to this hall.</div>
+        }
+    </div>
+</div>
+
+<script>
+function logExit(userId, userType) {
+    if (confirm('Are you sure you want to log an exit for ' + userType + ' ' + userId + '?')) {
+        fetch('@Url.Action("LogExit", "Admin")', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/x-www-form-urlencoded',
+            },
+            body: 'userId=' + encodeURIComponent(userId) + '&userType=' + encodeURIComponent(userType)
+        })
+        .then(response => response.json())
+        .then(data => {
+            if (data.success) {
+                alert('Exit logged successfully!');
+            } else {
+                alert('Error: ' + data.message);
+            }
+        })
+        .catch(error => {
+            alert('Error logging exit: ' + error.message);
+        });
+    }
+}
+</script>

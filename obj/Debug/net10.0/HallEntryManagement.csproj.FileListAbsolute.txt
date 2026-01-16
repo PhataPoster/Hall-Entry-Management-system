@@ -1,0 +1,374 @@
+E:\3rd year 2nd semester\Software Development project 2\HALL ENTRY MANAGEMENT SYSTEM\HallEntryManagement\bin\Debug\net10.0\appsettings.Development.json
+E:\3rd year 2nd semester\Software Development project 2\HALL ENTRY MANAGEMENT SYSTEM\HallEntryManagement\bin\Debug\net10.0\appsettings.json
+E:\3rd year 2nd semester\Software Development project 2\HALL ENTRY MANAGEMENT SYSTEM\HallEntryManagement\bin\Debug\net10.0\HallEntryManagement.staticwebassets.runtime.json
+E:\3rd year 2nd semester\Software Development project 2\HALL ENTRY MANAGEMENT SYSTEM\HallEntryManagement\bin\Debug\net10.0\HallEntryManagement.staticwebassets.endpoints.json
+E:\3rd year 2nd semester\Software Development project 2\HALL ENTRY MANAGEMENT SYSTEM\HallEntryManagement\bin\Debug\net10.0\HallEntryManagement.exe
+E:\3rd year 2nd semester\Software Development project 2\HALL ENTRY MANAGEMENT SYSTEM\HallEntryManagement\bin\Debug\net10.0\HallEntryManagement.deps.json
+E:\3rd year 2nd semester\Software Development project 2\HALL ENTRY MANAGEMENT SYSTEM\HallEntryManagement\bin\Debug\net10.0\HallEntryManagement.runtimeconfig.json
+E:\3rd year 2nd semester\Software Development project 2\HALL ENTRY MANAGEMENT SYSTEM\HallEntryManagement\bin\Debug\net10.0\HallEntryManagement.dll
+E:\3rd year 2nd semester\Software Development project 2\HALL ENTRY MANAGEMENT SYSTEM\HallEntryManagement\bin\Debug\net10.0\HallEntryManagement.pdb
+E:\3rd year 2nd semester\Software Development project 2\HALL ENTRY MANAGEMENT SYSTEM\HallEntryManagement\obj\Debug\net10.0\rpswa.dswa.cache.json
+E:\3rd year 2nd semester\Software Development project 2\HALL ENTRY MANAGEMENT SYSTEM\HallEntryManagement\obj\Debug\net10.0\HallEntryManagement.GeneratedMSBuildEditorConfig.editorconfig
+E:\3rd year 2nd semester\Software Development project 2\HALL ENTRY MANAGEMENT SYSTEM\HallEntryManagement\obj\Debug\net10.0\HallEntryManagement.AssemblyInfoInputs.cache
+E:\3rd year 2nd semester\Software Development project 2\HALL ENTRY MANAGEMENT SYSTEM\HallEntryManagement\obj\Debug\net10.0\HallEntryManagement.AssemblyInfo.cs
+E:\3rd year 2nd semester\Software Development project 2\HALL ENTRY MANAGEMENT SYSTEM\HallEntryManagement\obj\Debug\net10.0\HallEntryManagement.csproj.CoreCompileInputs.cache
+E:\3rd year 2nd semester\Software Development project 2\HALL ENTRY MANAGEMENT SYSTEM\HallEntryManagement\obj\Debug\net10.0\HallEntryManagement.MvcApplicationPartsAssemblyInfo.cache
+E:\3rd year 2nd semester\Software Development project 2\HALL ENTRY MANAGEMENT SYSTEM\HallEntryManagement\obj\Debug\net10.0\HallEntryManagement.RazorAssemblyInfo.cache
+E:\3rd year 2nd semester\Software Development project 2\HALL ENTRY MANAGEMENT SYSTEM\HallEntryManagement\obj\Debug\net10.0\HallEntryManagement.RazorAssemblyInfo.cs
+E:\3rd year 2nd semester\Software Development project 2\HALL ENTRY MANAGEMENT SYSTEM\HallEntryManagement\obj\Debug\net10.0\rjimswa.dswa.cache.json
+E:\3rd year 2nd semester\Software Development project 2\HALL ENTRY MANAGEMENT SYSTEM\HallEntryManagement\obj\Debug\net10.0\rjsmrazor.dswa.cache.json
+E:\3rd year 2nd semester\Software Development project 2\HALL ENTRY MANAGEMENT SYSTEM\HallEntryManagement\obj\Debug\net10.0\rjsmcshtml.dswa.cache.json
+E:\3rd year 2nd semester\Software Development project 2\HALL ENTRY MANAGEMENT SYSTEM\HallEntryManagement\obj\Debug\net10.0\scopedcss\Views\Shared\_Layout.cshtml.rz.scp.css
+E:\3rd year 2nd semester\Software Development project 2\HALL ENTRY MANAGEMENT SYSTEM\HallEntryManagement\obj\Debug\net10.0\scopedcss\bundle\HallEntryManagement.styles.css
+E:\3rd year 2nd semester\Software Development project 2\HALL ENTRY MANAGEMENT SYSTEM\HallEntryManagement\obj\Debug\net10.0\scopedcss\projectbundle\HallEntryManagement.bundle.scp.css
+E:\3rd year 2nd semester\Software Development project 2\HALL ENTRY MANAGEMENT SYSTEM\HallEntryManagement\obj\Debug\net10.0\compressed\5yhoyjy1sv-{0}-7xkoybf3i8-7xkoybf3i8.gz
+E:\3rd year 2nd semester\Software Development project 2\HALL ENTRY MANAGEMENT SYSTEM\HallEntryManagement\obj\Debug\net10.0\compressed\3jpjmynp50-{0}-61n19gt1b8-61n19gt1b8.gz
+E:\3rd year 2nd semester\Software Development project 2\HALL ENTRY MANAGEMENT SYSTEM\HallEntryManagement\obj\Debug\net10.0\compressed\e5hyffp348-{0}-bxmufr00qo-bxmufr00qo.gz
+E:\3rd year 2nd semester\Software Development project 2\HALL ENTRY MANAGEMENT SYSTEM\HallEntryManagement\obj\Debug\net10.0\compressed\1q45tw9ep4-{0}-bqjiyaj88i-bqjiyaj88i.gz
+E:\3rd year 2nd semester\Software Development project 2\HALL ENTRY MANAGEMENT SYSTEM\HallEntryManagement\obj\Debug\net10.0\compressed\p4nh0rf99o-{0}-c2jlpeoesf-c2jlpeoesf.gz
+E:\3rd year 2nd semester\Software Development project 2\HALL ENTRY MANAGEMENT SYSTEM\HallEntryManagement\obj\Debug\net10.0\compressed\tr9n27x636-{0}-erw9l3u2r3-erw9l3u2r3.gz
+E:\3rd year 2nd semester\Software Development project 2\HALL ENTRY MANAGEMENT SYSTEM\HallEntryManagement\obj\Debug\net10.0\compressed\vrcbbzfazo-{0}-aexeepp0ev-aexeepp0ev.gz
+E:\3rd year 2nd semester\Software Development project 2\HALL ENTRY MANAGEMENT SYSTEM\HallEntryManagement\obj\Debug\net10.0\compressed\5dxiip4qrn-{0}-d7shbmvgxk-d7shbmvgxk.gz
+E:\3rd year 2nd semester\Software Development project 2\HALL ENTRY MANAGEMENT SYSTEM\HallEntryManagement\obj\Debug\net10.0\compressed\d5inmb18d4-{0}-ausgxo2sd3-ausgxo2sd3.gz
+E:\3rd year 2nd semester\Software Development project 2\HALL ENTRY MANAGEMENT SYSTEM\HallEntryManagement\obj\Debug\net10.0\compressed\h3rd7e3xsy-{0}-k8d9w2qqmf-k8d9w2qqmf.gz
+E:\3rd year 2nd semester\Software Development project 2\HALL ENTRY MANAGEMENT SYSTEM\HallEntryManagement\obj\Debug\net10.0\compressed\jo0jnrgwjf-{0}-cosvhxvwiu-cosvhxvwiu.gz
+E:\3rd year 2nd semester\Software Development project 2\HALL ENTRY MANAGEMENT SYSTEM\HallEntryManagement\obj\Debug\net10.0\compressed\neu1zvk4dp-{0}-ub07r2b239-ub07r2b239.gz
+E:\3rd year 2nd semester\Software Development project 2\HALL ENTRY MANAGEMENT SYSTEM\HallEntryManagement\obj\Debug\net10.0\compressed\93n9xyldpx-{0}-fvhpjtyr6v-fvhpjtyr6v.gz
+E:\3rd year 2nd semester\Software Development project 2\HALL ENTRY MANAGEMENT SYSTEM\HallEntryManagement\obj\Debug\net10.0\compressed\osee2agmz8-{0}-b7pk76d08c-b7pk76d08c.gz
+E:\3rd year 2nd semester\Software Development project 2\HALL ENTRY MANAGEMENT SYSTEM\HallEntryManagement\obj\Debug\net10.0\compressed\yu8hpn15w8-{0}-fsbi9cje9m-fsbi9cje9m.gz
+E:\3rd year 2nd semester\Software Development project 2\HALL ENTRY MANAGEMENT SYSTEM\HallEntryManagement\obj\Debug\net10.0\compressed\pwfl721hh4-{0}-rzd6atqjts-rzd6atqjts.gz
+E:\3rd year 2nd semester\Software Development project 2\HALL ENTRY MANAGEMENT SYSTEM\HallEntryManagement\obj\Debug\net10.0\compressed\2ag0xs9ijd-{0}-ee0r1s7dh0-ee0r1s7dh0.gz
+E:\3rd year 2nd semester\Software Development project 2\HALL ENTRY MANAGEMENT SYSTEM\HallEntryManagement\obj\Debug\net10.0\compressed\l3otz356ab-{0}-dxx9fxp4il-dxx9fxp4il.gz
+E:\3rd year 2nd semester\Software Development project 2\HALL ENTRY MANAGEMENT SYSTEM\HallEntryManagement\obj\Debug\net10.0\compressed\qp1w219sk0-{0}-jd9uben2k1-jd9uben2k1.gz
+E:\3rd year 2nd semester\Software Development project 2\HALL ENTRY MANAGEMENT SYSTEM\HallEntryManagement\obj\Debug\net10.0\compressed\n2jnfibjh6-{0}-khv3u5hwcm-khv3u5hwcm.gz
+E:\3rd year 2nd semester\Software Development project 2\HALL ENTRY MANAGEMENT SYSTEM\HallEntryManagement\obj\Debug\net10.0\compressed\wpr5l0kuup-{0}-r4e9w2rdcm-r4e9w2rdcm.gz
+E:\3rd year 2nd semester\Software Development project 2\HALL ENTRY MANAGEMENT SYSTEM\HallEntryManagement\obj\Debug\net10.0\compressed\6rxnok4wym-{0}-lcd1t2u6c8-lcd1t2u6c8.gz
+E:\3rd year 2nd semester\Software Development project 2\HALL ENTRY MANAGEMENT SYSTEM\HallEntryManagement\obj\Debug\net10.0\compressed\yfphialtiu-{0}-c2oey78nd0-c2oey78nd0.gz
+E:\3rd year 2nd semester\Software Development project 2\HALL ENTRY MANAGEMENT SYSTEM\HallEntryManagement\obj\Debug\net10.0\compressed\yr04623eic-{0}-tdbxkamptv-tdbxkamptv.gz
+E:\3rd year 2nd semester\Software Development project 2\HALL ENTRY MANAGEMENT SYSTEM\HallEntryManagement\obj\Debug\net10.0\compressed\pthw0hk7ub-{0}-j5mq2jizvt-j5mq2jizvt.gz
+E:\3rd year 2nd semester\Software Development project 2\HALL ENTRY MANAGEMENT SYSTEM\HallEntryManagement\obj\Debug\net10.0\compressed\5o5puhs05u-{0}-06098lyss8-06098lyss8.gz
+E:\3rd year 2nd semester\Software Development project 2\HALL ENTRY MANAGEMENT SYSTEM\HallEntryManagement\obj\Debug\net10.0\compressed\f36s2e54z4-{0}-nvvlpmu67g-nvvlpmu67g.gz
+E:\3rd year 2nd semester\Software Development project 2\HALL ENTRY MANAGEMENT SYSTEM\HallEntryManagement\obj\Debug\net10.0\compressed\ipvc2rzkzt-{0}-s35ty4nyc5-s35ty4nyc5.gz
+E:\3rd year 2nd semester\Software Development project 2\HALL ENTRY MANAGEMENT SYSTEM\HallEntryManagement\obj\Debug\net10.0\compressed\eh5156lkxz-{0}-pj5nd1wqec-pj5nd1wqec.gz
+E:\3rd year 2nd semester\Software Development project 2\HALL ENTRY MANAGEMENT SYSTEM\HallEntryManagement\obj\Debug\net10.0\compressed\u9zkgosfqk-{0}-46ein0sx1k-46ein0sx1k.gz
+E:\3rd year 2nd semester\Software Development project 2\HALL ENTRY MANAGEMENT SYSTEM\HallEntryManagement\obj\Debug\net10.0\compressed\7d9gf6kds8-{0}-v0zj4ognzu-v0zj4ognzu.gz
+E:\3rd year 2nd semester\Software Development project 2\HALL ENTRY MANAGEMENT SYSTEM\HallEntryManagement\obj\Debug\net10.0\compressed\jh3kmr59n2-{0}-37tfw0ft22-37tfw0ft22.gz
+E:\3rd year 2nd semester\Software Development project 2\HALL ENTRY MANAGEMENT SYSTEM\HallEntryManagement\obj\Debug\net10.0\compressed\r99d9tm4ud-{0}-hrwsygsryq-hrwsygsryq.gz
+E:\3rd year 2nd semester\Software Development project 2\HALL ENTRY MANAGEMENT SYSTEM\HallEntryManagement\obj\Debug\net10.0\compressed\qkspe7ojm3-{0}-pk9g2wxc8p-pk9g2wxc8p.gz
+E:\3rd year 2nd semester\Software Development project 2\HALL ENTRY MANAGEMENT SYSTEM\HallEntryManagement\obj\Debug\net10.0\compressed\b08t9brhgo-{0}-ft3s53vfgj-ft3s53vfgj.gz
+E:\3rd year 2nd semester\Software Development project 2\HALL ENTRY MANAGEMENT SYSTEM\HallEntryManagement\obj\Debug\net10.0\compressed\kjryy0osfx-{0}-6cfz1n2cew-6cfz1n2cew.gz
+E:\3rd year 2nd semester\Software Development project 2\HALL ENTRY MANAGEMENT SYSTEM\HallEntryManagement\obj\Debug\net10.0\compressed\rpj5m5u7t3-{0}-6pdc2jztkx-6pdc2jztkx.gz
+E:\3rd year 2nd semester\Software Development project 2\HALL ENTRY MANAGEMENT SYSTEM\HallEntryManagement\obj\Debug\net10.0\compressed\uy48ghrb6s-{0}-493y06b0oq-493y06b0oq.gz
+E:\3rd year 2nd semester\Software Development project 2\HALL ENTRY MANAGEMENT SYSTEM\HallEntryManagement\obj\Debug\net10.0\compressed\bd4gho800z-{0}-iovd86k7lj-iovd86k7lj.gz
+E:\3rd year 2nd semester\Software Development project 2\HALL ENTRY MANAGEMENT SYSTEM\HallEntryManagement\obj\Debug\net10.0\compressed\hl1qjteyc4-{0}-vr1egmr9el-vr1egmr9el.gz
+E:\3rd year 2nd semester\Software Development project 2\HALL ENTRY MANAGEMENT SYSTEM\HallEntryManagement\obj\Debug\net10.0\compressed\ckkjtpmg3k-{0}-kbrnm935zg-kbrnm935zg.gz
+E:\3rd year 2nd semester\Software Development project 2\HALL ENTRY MANAGEMENT SYSTEM\HallEntryManagement\obj\Debug\net10.0\compressed\hnlyffda8z-{0}-jj8uyg4cgr-jj8uyg4cgr.gz
+E:\3rd year 2nd semester\Software Development project 2\HALL ENTRY MANAGEMENT SYSTEM\HallEntryManagement\obj\Debug\net10.0\compressed\x7dcncdp8t-{0}-y7v9cxd14o-y7v9cxd14o.gz
+E:\3rd year 2nd semester\Software Development project 2\HALL ENTRY MANAGEMENT SYSTEM\HallEntryManagement\obj\Debug\net10.0\compressed\7esv4gdaii-{0}-notf2xhcfb-notf2xhcfb.gz
+E:\3rd year 2nd semester\Software Development project 2\HALL ENTRY MANAGEMENT SYSTEM\HallEntryManagement\obj\Debug\net10.0\compressed\c5dp9o738d-{0}-h1s4sie4z3-h1s4sie4z3.gz
+E:\3rd year 2nd semester\Software Development project 2\HALL ENTRY MANAGEMENT SYSTEM\HallEntryManagement\obj\Debug\net10.0\compressed\ulr7ix92hu-{0}-63fj8s7r0e-63fj8s7r0e.gz
+E:\3rd year 2nd semester\Software Development project 2\HALL ENTRY MANAGEMENT SYSTEM\HallEntryManagement\obj\Debug\net10.0\compressed\zz9owxpg8v-{0}-0j3bgjxly4-0j3bgjxly4.gz
+E:\3rd year 2nd semester\Software Development project 2\HALL ENTRY MANAGEMENT SYSTEM\HallEntryManagement\obj\Debug\net10.0\compressed\k8mnccyfs0-{0}-47otxtyo56-47otxtyo56.gz
+E:\3rd year 2nd semester\Software Development project 2\HALL ENTRY MANAGEMENT SYSTEM\HallEntryManagement\obj\Debug\net10.0\compressed\1swszwc0wt-{0}-4v8eqarkd7-4v8eqarkd7.gz
+E:\3rd year 2nd semester\Software Development project 2\HALL ENTRY MANAGEMENT SYSTEM\HallEntryManagement\obj\Debug\net10.0\compressed\5q3b6247ya-{0}-356vix0kms-356vix0kms.gz
+E:\3rd year 2nd semester\Software Development project 2\HALL ENTRY MANAGEMENT SYSTEM\HallEntryManagement\obj\Debug\net10.0\compressed\i927jcwzib-{0}-83jwlth58m-83jwlth58m.gz
+E:\3rd year 2nd semester\Software Development project 2\HALL ENTRY MANAGEMENT SYSTEM\HallEntryManagement\obj\Debug\net10.0\compressed\jwc52kcvfx-{0}-mrlpezrjn3-mrlpezrjn3.gz
+E:\3rd year 2nd semester\Software Development project 2\HALL ENTRY MANAGEMENT SYSTEM\HallEntryManagement\obj\Debug\net10.0\compressed\m67xdgbrue-{0}-lzl9nlhx6b-lzl9nlhx6b.gz
+E:\3rd year 2nd semester\Software Development project 2\HALL ENTRY MANAGEMENT SYSTEM\HallEntryManagement\obj\Debug\net10.0\compressed\td1k9h3uxp-{0}-ag7o75518u-ag7o75518u.gz
+E:\3rd year 2nd semester\Software Development project 2\HALL ENTRY MANAGEMENT SYSTEM\HallEntryManagement\obj\Debug\net10.0\compressed\8bzrv9s8h3-{0}-x0q3zqp4vz-x0q3zqp4vz.gz
+E:\3rd year 2nd semester\Software Development project 2\HALL ENTRY MANAGEMENT SYSTEM\HallEntryManagement\obj\Debug\net10.0\compressed\v348r5o9vd-{0}-0i3buxo5is-0i3buxo5is.gz
+E:\3rd year 2nd semester\Software Development project 2\HALL ENTRY MANAGEMENT SYSTEM\HallEntryManagement\obj\Debug\net10.0\compressed\tbec9qegta-{0}-o1o13a6vjx-o1o13a6vjx.gz
+E:\3rd year 2nd semester\Software Development project 2\HALL ENTRY MANAGEMENT SYSTEM\HallEntryManagement\obj\Debug\net10.0\compressed\o33otnr96t-{0}-ttgo8qnofa-ttgo8qnofa.gz
+E:\3rd year 2nd semester\Software Development project 2\HALL ENTRY MANAGEMENT SYSTEM\HallEntryManagement\obj\Debug\net10.0\compressed\fn3x7y2aop-{0}-2z0ns9nrw6-2z0ns9nrw6.gz
+E:\3rd year 2nd semester\Software Development project 2\HALL ENTRY MANAGEMENT SYSTEM\HallEntryManagement\obj\Debug\net10.0\compressed\zfwlbf3u4w-{0}-muycvpuwrr-muycvpuwrr.gz
+E:\3rd year 2nd semester\Software Development project 2\HALL ENTRY MANAGEMENT SYSTEM\HallEntryManagement\obj\Debug\net10.0\compressed\oxotw1teja-{0}-87fc7y1x7t-87fc7y1x7t.gz
+E:\3rd year 2nd semester\Software Development project 2\HALL ENTRY MANAGEMENT SYSTEM\HallEntryManagement\obj\Debug\net10.0\compressed\k6n1d7izzn-{0}-mlv21k5csn-mlv21k5csn.gz
+E:\3rd year 2nd semester\Software Development project 2\HALL ENTRY MANAGEMENT SYSTEM\HallEntryManagement\obj\Debug\net10.0\compressed\tfpivq6pfv-{0}-m96u91lkwt-m96u91lkwt.gz
+E:\3rd year 2nd semester\Software Development project 2\HALL ENTRY MANAGEMENT SYSTEM\HallEntryManagement\obj\Debug\net10.0\compressed\mxn0fvk0nh-{0}-m96u91lkwt-m96u91lkwt.gz
+E:\3rd year 2nd semester\Software Development project 2\HALL ENTRY MANAGEMENT SYSTEM\HallEntryManagement\obj\Debug\net10.0\staticwebassets.build.json
+E:\3rd year 2nd semester\Software Development project 2\HALL ENTRY MANAGEMENT SYSTEM\HallEntryManagement\obj\Debug\net10.0\staticwebassets.build.json.cache
+E:\3rd year 2nd semester\Software Development project 2\HALL ENTRY MANAGEMENT SYSTEM\HallEntryManagement\obj\Debug\net10.0\staticwebassets.development.json
+E:\3rd year 2nd semester\Software Development project 2\HALL ENTRY MANAGEMENT SYSTEM\HallEntryManagement\obj\Debug\net10.0\staticwebassets.build.endpoints.json
+E:\3rd year 2nd semester\Software Development project 2\HALL ENTRY MANAGEMENT SYSTEM\HallEntryManagement\obj\Debug\net10.0\swae.build.ex.cache
+E:\3rd year 2nd semester\Software Development project 2\HALL ENTRY MANAGEMENT SYSTEM\HallEntryManagement\obj\Debug\net10.0\HallEntryManagement.dll
+E:\3rd year 2nd semester\Software Development project 2\HALL ENTRY MANAGEMENT SYSTEM\HallEntryManagement\obj\Debug\net10.0\refint\HallEntryManagement.dll
+E:\3rd year 2nd semester\Software Development project 2\HALL ENTRY MANAGEMENT SYSTEM\HallEntryManagement\obj\Debug\net10.0\HallEntryManagement.pdb
+E:\3rd year 2nd semester\Software Development project 2\HALL ENTRY MANAGEMENT SYSTEM\HallEntryManagement\obj\Debug\net10.0\HallEntryManagement.genruntimeconfig.cache
+E:\3rd year 2nd semester\Software Development project 2\HALL ENTRY MANAGEMENT SYSTEM\HallEntryManagement\obj\Debug\net10.0\ref\HallEntryManagement.dll
+E:\3rd year 2nd semester\Software Development project 2\HALL ENTRY MANAGEMENT SYSTEM\HallEntryManagement\bin\Debug\net10.0\Humanizer.dll
+E:\3rd year 2nd semester\Software Development project 2\HALL ENTRY MANAGEMENT SYSTEM\HallEntryManagement\bin\Debug\net10.0\Microsoft.CodeAnalysis.dll
+E:\3rd year 2nd semester\Software Development project 2\HALL ENTRY MANAGEMENT SYSTEM\HallEntryManagement\bin\Debug\net10.0\Microsoft.CodeAnalysis.CSharp.dll
+E:\3rd year 2nd semester\Software Development project 2\HALL ENTRY MANAGEMENT SYSTEM\HallEntryManagement\bin\Debug\net10.0\Microsoft.CodeAnalysis.CSharp.Workspaces.dll
+E:\3rd year 2nd semester\Software Development project 2\HALL ENTRY MANAGEMENT SYSTEM\HallEntryManagement\bin\Debug\net10.0\Microsoft.CodeAnalysis.Workspaces.dll
+E:\3rd year 2nd semester\Software Development project 2\HALL ENTRY MANAGEMENT SYSTEM\HallEntryManagement\bin\Debug\net10.0\Microsoft.CodeAnalysis.Workspaces.MSBuild.dll
+E:\3rd year 2nd semester\Software Development project 2\HALL ENTRY MANAGEMENT SYSTEM\HallEntryManagement\bin\Debug\net10.0\Microsoft.EntityFrameworkCore.dll
+E:\3rd year 2nd semester\Software Development project 2\HALL ENTRY MANAGEMENT SYSTEM\HallEntryManagement\bin\Debug\net10.0\Microsoft.EntityFrameworkCore.Abstractions.dll
+E:\3rd year 2nd semester\Software Development project 2\HALL ENTRY MANAGEMENT SYSTEM\HallEntryManagement\bin\Debug\net10.0\Microsoft.EntityFrameworkCore.Design.dll
+E:\3rd year 2nd semester\Software Development project 2\HALL ENTRY MANAGEMENT SYSTEM\HallEntryManagement\bin\Debug\net10.0\Microsoft.EntityFrameworkCore.Relational.dll
+E:\3rd year 2nd semester\Software Development project 2\HALL ENTRY MANAGEMENT SYSTEM\HallEntryManagement\bin\Debug\net10.0\Microsoft.Extensions.DependencyModel.dll
+E:\3rd year 2nd semester\Software Development project 2\HALL ENTRY MANAGEMENT SYSTEM\HallEntryManagement\bin\Debug\net10.0\Mono.TextTemplating.dll
+E:\3rd year 2nd semester\Software Development project 2\HALL ENTRY MANAGEMENT SYSTEM\HallEntryManagement\bin\Debug\net10.0\MySqlConnector.dll
+E:\3rd year 2nd semester\Software Development project 2\HALL ENTRY MANAGEMENT SYSTEM\HallEntryManagement\bin\Debug\net10.0\Pomelo.EntityFrameworkCore.MySql.dll
+E:\3rd year 2nd semester\Software Development project 2\HALL ENTRY MANAGEMENT SYSTEM\HallEntryManagement\bin\Debug\net10.0\System.CodeDom.dll
+E:\3rd year 2nd semester\Software Development project 2\HALL ENTRY MANAGEMENT SYSTEM\HallEntryManagement\bin\Debug\net10.0\System.Composition.AttributedModel.dll
+E:\3rd year 2nd semester\Software Development project 2\HALL ENTRY MANAGEMENT SYSTEM\HallEntryManagement\bin\Debug\net10.0\System.Composition.Convention.dll
+E:\3rd year 2nd semester\Software Development project 2\HALL ENTRY MANAGEMENT SYSTEM\HallEntryManagement\bin\Debug\net10.0\System.Composition.Hosting.dll
+E:\3rd year 2nd semester\Software Development project 2\HALL ENTRY MANAGEMENT SYSTEM\HallEntryManagement\bin\Debug\net10.0\System.Composition.Runtime.dll
+E:\3rd year 2nd semester\Software Development project 2\HALL ENTRY MANAGEMENT SYSTEM\HallEntryManagement\bin\Debug\net10.0\System.Composition.TypedParts.dll
+E:\3rd year 2nd semester\Software Development project 2\HALL ENTRY MANAGEMENT SYSTEM\HallEntryManagement\bin\Debug\net10.0\cs\Microsoft.CodeAnalysis.resources.dll
+E:\3rd year 2nd semester\Software Development project 2\HALL ENTRY MANAGEMENT SYSTEM\HallEntryManagement\bin\Debug\net10.0\de\Microsoft.CodeAnalysis.resources.dll
+E:\3rd year 2nd semester\Software Development project 2\HALL ENTRY MANAGEMENT SYSTEM\HallEntryManagement\bin\Debug\net10.0\es\Microsoft.CodeAnalysis.resources.dll
+E:\3rd year 2nd semester\Software Development project 2\HALL ENTRY MANAGEMENT SYSTEM\HallEntryManagement\bin\Debug\net10.0\fr\Microsoft.CodeAnalysis.resources.dll
+E:\3rd year 2nd semester\Software Development project 2\HALL ENTRY MANAGEMENT SYSTEM\HallEntryManagement\bin\Debug\net10.0\it\Microsoft.CodeAnalysis.resources.dll
+E:\3rd year 2nd semester\Software Development project 2\HALL ENTRY MANAGEMENT SYSTEM\HallEntryManagement\bin\Debug\net10.0\ja\Microsoft.CodeAnalysis.resources.dll
+E:\3rd year 2nd semester\Software Development project 2\HALL ENTRY MANAGEMENT SYSTEM\HallEntryManagement\bin\Debug\net10.0\ko\Microsoft.CodeAnalysis.resources.dll
+E:\3rd year 2nd semester\Software Development project 2\HALL ENTRY MANAGEMENT SYSTEM\HallEntryManagement\bin\Debug\net10.0\pl\Microsoft.CodeAnalysis.resources.dll
+E:\3rd year 2nd semester\Software Development project 2\HALL ENTRY MANAGEMENT SYSTEM\HallEntryManagement\bin\Debug\net10.0\pt-BR\Microsoft.CodeAnalysis.resources.dll
+E:\3rd year 2nd semester\Software Development project 2\HALL ENTRY MANAGEMENT SYSTEM\HallEntryManagement\bin\Debug\net10.0\ru\Microsoft.CodeAnalysis.resources.dll
+E:\3rd year 2nd semester\Software Development project 2\HALL ENTRY MANAGEMENT SYSTEM\HallEntryManagement\bin\Debug\net10.0\tr\Microsoft.CodeAnalysis.resources.dll
+E:\3rd year 2nd semester\Software Development project 2\HALL ENTRY MANAGEMENT SYSTEM\HallEntryManagement\bin\Debug\net10.0\zh-Hans\Microsoft.CodeAnalysis.resources.dll
+E:\3rd year 2nd semester\Software Development project 2\HALL ENTRY MANAGEMENT SYSTEM\HallEntryManagement\bin\Debug\net10.0\zh-Hant\Microsoft.CodeAnalysis.resources.dll
+E:\3rd year 2nd semester\Software Development project 2\HALL ENTRY MANAGEMENT SYSTEM\HallEntryManagement\bin\Debug\net10.0\cs\Microsoft.CodeAnalysis.CSharp.resources.dll
+E:\3rd year 2nd semester\Software Development project 2\HALL ENTRY MANAGEMENT SYSTEM\HallEntryManagement\bin\Debug\net10.0\de\Microsoft.CodeAnalysis.CSharp.resources.dll
+E:\3rd year 2nd semester\Software Development project 2\HALL ENTRY MANAGEMENT SYSTEM\HallEntryManagement\bin\Debug\net10.0\es\Microsoft.CodeAnalysis.CSharp.resources.dll
+E:\3rd year 2nd semester\Software Development project 2\HALL ENTRY MANAGEMENT SYSTEM\HallEntryManagement\bin\Debug\net10.0\fr\Microsoft.CodeAnalysis.CSharp.resources.dll
+E:\3rd year 2nd semester\Software Development project 2\HALL ENTRY MANAGEMENT SYSTEM\HallEntryManagement\bin\Debug\net10.0\it\Microsoft.CodeAnalysis.CSharp.resources.dll
+E:\3rd year 2nd semester\Software Development project 2\HALL ENTRY MANAGEMENT SYSTEM\HallEntryManagement\bin\Debug\net10.0\ja\Microsoft.CodeAnalysis.CSharp.resources.dll
+E:\3rd year 2nd semester\Software Development project 2\HALL ENTRY MANAGEMENT SYSTEM\HallEntryManagement\bin\Debug\net10.0\ko\Microsoft.CodeAnalysis.CSharp.resources.dll
+E:\3rd year 2nd semester\Software Development project 2\HALL ENTRY MANAGEMENT SYSTEM\HallEntryManagement\bin\Debug\net10.0\pl\Microsoft.CodeAnalysis.CSharp.resources.dll
+E:\3rd year 2nd semester\Software Development project 2\HALL ENTRY MANAGEMENT SYSTEM\HallEntryManagement\bin\Debug\net10.0\pt-BR\Microsoft.CodeAnalysis.CSharp.resources.dll
+E:\3rd year 2nd semester\Software Development project 2\HALL ENTRY MANAGEMENT SYSTEM\HallEntryManagement\bin\Debug\net10.0\ru\Microsoft.CodeAnalysis.CSharp.resources.dll
+E:\3rd year 2nd semester\Software Development project 2\HALL ENTRY MANAGEMENT SYSTEM\HallEntryManagement\bin\Debug\net10.0\tr\Microsoft.CodeAnalysis.CSharp.resources.dll
+E:\3rd year 2nd semester\Software Development project 2\HALL ENTRY MANAGEMENT SYSTEM\HallEntryManagement\bin\Debug\net10.0\zh-Hans\Microsoft.CodeAnalysis.CSharp.resources.dll
+E:\3rd year 2nd semester\Software Development project 2\HALL ENTRY MANAGEMENT SYSTEM\HallEntryManagement\bin\Debug\net10.0\zh-Hant\Microsoft.CodeAnalysis.CSharp.resources.dll
+E:\3rd year 2nd semester\Software Development project 2\HALL ENTRY MANAGEMENT SYSTEM\HallEntryManagement\bin\Debug\net10.0\cs\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+E:\3rd year 2nd semester\Software Development project 2\HALL ENTRY MANAGEMENT SYSTEM\HallEntryManagement\bin\Debug\net10.0\de\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+E:\3rd year 2nd semester\Software Development project 2\HALL ENTRY MANAGEMENT SYSTEM\HallEntryManagement\bin\Debug\net10.0\es\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+E:\3rd year 2nd semester\Software Development project 2\HALL ENTRY MANAGEMENT SYSTEM\HallEntryManagement\bin\Debug\net10.0\fr\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+E:\3rd year 2nd semester\Software Development project 2\HALL ENTRY MANAGEMENT SYSTEM\HallEntryManagement\bin\Debug\net10.0\it\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+E:\3rd year 2nd semester\Software Development project 2\HALL ENTRY MANAGEMENT SYSTEM\HallEntryManagement\bin\Debug\net10.0\ja\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+E:\3rd year 2nd semester\Software Development project 2\HALL ENTRY MANAGEMENT SYSTEM\HallEntryManagement\bin\Debug\net10.0\ko\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+E:\3rd year 2nd semester\Software Development project 2\HALL ENTRY MANAGEMENT SYSTEM\HallEntryManagement\bin\Debug\net10.0\pl\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+E:\3rd year 2nd semester\Software Development project 2\HALL ENTRY MANAGEMENT SYSTEM\HallEntryManagement\bin\Debug\net10.0\pt-BR\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+E:\3rd year 2nd semester\Software Development project 2\HALL ENTRY MANAGEMENT SYSTEM\HallEntryManagement\bin\Debug\net10.0\ru\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+E:\3rd year 2nd semester\Software Development project 2\HALL ENTRY MANAGEMENT SYSTEM\HallEntryManagement\bin\Debug\net10.0\tr\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+E:\3rd year 2nd semester\Software Development project 2\HALL ENTRY MANAGEMENT SYSTEM\HallEntryManagement\bin\Debug\net10.0\zh-Hans\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+E:\3rd year 2nd semester\Software Development project 2\HALL ENTRY MANAGEMENT SYSTEM\HallEntryManagement\bin\Debug\net10.0\zh-Hant\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+E:\3rd year 2nd semester\Software Development project 2\HALL ENTRY MANAGEMENT SYSTEM\HallEntryManagement\bin\Debug\net10.0\cs\Microsoft.CodeAnalysis.Workspaces.resources.dll
+E:\3rd year 2nd semester\Software Development project 2\HALL ENTRY MANAGEMENT SYSTEM\HallEntryManagement\bin\Debug\net10.0\de\Microsoft.CodeAnalysis.Workspaces.resources.dll
+E:\3rd year 2nd semester\Software Development project 2\HALL ENTRY MANAGEMENT SYSTEM\HallEntryManagement\bin\Debug\net10.0\es\Microsoft.CodeAnalysis.Workspaces.resources.dll
+E:\3rd year 2nd semester\Software Development project 2\HALL ENTRY MANAGEMENT SYSTEM\HallEntryManagement\bin\Debug\net10.0\fr\Microsoft.CodeAnalysis.Workspaces.resources.dll
+E:\3rd year 2nd semester\Software Development project 2\HALL ENTRY MANAGEMENT SYSTEM\HallEntryManagement\bin\Debug\net10.0\it\Microsoft.CodeAnalysis.Workspaces.resources.dll
+E:\3rd year 2nd semester\Software Development project 2\HALL ENTRY MANAGEMENT SYSTEM\HallEntryManagement\bin\Debug\net10.0\ja\Microsoft.CodeAnalysis.Workspaces.resources.dll
+E:\3rd year 2nd semester\Software Development project 2\HALL ENTRY MANAGEMENT SYSTEM\HallEntryManagement\bin\Debug\net10.0\ko\Microsoft.CodeAnalysis.Workspaces.resources.dll
+E:\3rd year 2nd semester\Software Development project 2\HALL ENTRY MANAGEMENT SYSTEM\HallEntryManagement\bin\Debug\net10.0\pl\Microsoft.CodeAnalysis.Workspaces.resources.dll
+E:\3rd year 2nd semester\Software Development project 2\HALL ENTRY MANAGEMENT SYSTEM\HallEntryManagement\bin\Debug\net10.0\pt-BR\Microsoft.CodeAnalysis.Workspaces.resources.dll
+E:\3rd year 2nd semester\Software Development project 2\HALL ENTRY MANAGEMENT SYSTEM\HallEntryManagement\bin\Debug\net10.0\ru\Microsoft.CodeAnalysis.Workspaces.resources.dll
+E:\3rd year 2nd semester\Software Development project 2\HALL ENTRY MANAGEMENT SYSTEM\HallEntryManagement\bin\Debug\net10.0\tr\Microsoft.CodeAnalysis.Workspaces.resources.dll
+E:\3rd year 2nd semester\Software Development project 2\HALL ENTRY MANAGEMENT SYSTEM\HallEntryManagement\bin\Debug\net10.0\zh-Hans\Microsoft.CodeAnalysis.Workspaces.resources.dll
+E:\3rd year 2nd semester\Software Development project 2\HALL ENTRY MANAGEMENT SYSTEM\HallEntryManagement\bin\Debug\net10.0\zh-Hant\Microsoft.CodeAnalysis.Workspaces.resources.dll
+E:\3rd year 2nd semester\Software Development project 2\HALL ENTRY MANAGEMENT SYSTEM\HallEntryManagement\obj\Debug\net10.0\HallEntryManagement.csproj.AssemblyReference.cache
+E:\3rd year 2nd semester\Software Development project 2\HALL ENTRY MANAGEMENT SYSTEM\HallEntryManagement\obj\Debug\net10.0\HallEntr.D599DF16.Up2Date
+E:\3rd year 2nd semester\Software Development project 2\HALL ENTRY MANAGEMENT SYSTEM\HallEntryManagement\bin\Debug\net10.0\Microsoft.Bcl.AsyncInterfaces.dll
+E:\3rd year 2nd semester\Software Development project 2\HALL ENTRY MANAGEMENT SYSTEM\HallEntryManagement\bin\Debug\net10.0\Microsoft.Build.Locator.dll
+E:\3rd year 2nd semester\Software Development project 2\HALL ENTRY MANAGEMENT SYSTEM\HallEntryManagement\bin\Debug\net10.0\Microsoft.CodeAnalysis.Workspaces.MSBuild.BuildHost.dll
+E:\3rd year 2nd semester\Software Development project 2\HALL ENTRY MANAGEMENT SYSTEM\HallEntryManagement\bin\Debug\net10.0\cs\Microsoft.CodeAnalysis.Workspaces.MSBuild.BuildHost.resources.dll
+E:\3rd year 2nd semester\Software Development project 2\HALL ENTRY MANAGEMENT SYSTEM\HallEntryManagement\bin\Debug\net10.0\de\Microsoft.CodeAnalysis.Workspaces.MSBuild.BuildHost.resources.dll
+E:\3rd year 2nd semester\Software Development project 2\HALL ENTRY MANAGEMENT SYSTEM\HallEntryManagement\bin\Debug\net10.0\es\Microsoft.CodeAnalysis.Workspaces.MSBuild.BuildHost.resources.dll
+E:\3rd year 2nd semester\Software Development project 2\HALL ENTRY MANAGEMENT SYSTEM\HallEntryManagement\bin\Debug\net10.0\fr\Microsoft.CodeAnalysis.Workspaces.MSBuild.BuildHost.resources.dll
+E:\3rd year 2nd semester\Software Development project 2\HALL ENTRY MANAGEMENT SYSTEM\HallEntryManagement\bin\Debug\net10.0\it\Microsoft.CodeAnalysis.Workspaces.MSBuild.BuildHost.resources.dll
+E:\3rd year 2nd semester\Software Development project 2\HALL ENTRY MANAGEMENT SYSTEM\HallEntryManagement\bin\Debug\net10.0\ja\Microsoft.CodeAnalysis.Workspaces.MSBuild.BuildHost.resources.dll
+E:\3rd year 2nd semester\Software Development project 2\HALL ENTRY MANAGEMENT SYSTEM\HallEntryManagement\bin\Debug\net10.0\ko\Microsoft.CodeAnalysis.Workspaces.MSBuild.BuildHost.resources.dll
+E:\3rd year 2nd semester\Software Development project 2\HALL ENTRY MANAGEMENT SYSTEM\HallEntryManagement\bin\Debug\net10.0\pl\Microsoft.CodeAnalysis.Workspaces.MSBuild.BuildHost.resources.dll
+E:\3rd year 2nd semester\Software Development project 2\HALL ENTRY MANAGEMENT SYSTEM\HallEntryManagement\bin\Debug\net10.0\pt-BR\Microsoft.CodeAnalysis.Workspaces.MSBuild.BuildHost.resources.dll
+E:\3rd year 2nd semester\Software Development project 2\HALL ENTRY MANAGEMENT SYSTEM\HallEntryManagement\bin\Debug\net10.0\ru\Microsoft.CodeAnalysis.Workspaces.MSBuild.BuildHost.resources.dll
+E:\3rd year 2nd semester\Software Development project 2\HALL ENTRY MANAGEMENT SYSTEM\HallEntryManagement\bin\Debug\net10.0\tr\Microsoft.CodeAnalysis.Workspaces.MSBuild.BuildHost.resources.dll
+E:\3rd year 2nd semester\Software Development project 2\HALL ENTRY MANAGEMENT SYSTEM\HallEntryManagement\bin\Debug\net10.0\zh-Hans\Microsoft.CodeAnalysis.Workspaces.MSBuild.BuildHost.resources.dll
+E:\3rd year 2nd semester\Software Development project 2\HALL ENTRY MANAGEMENT SYSTEM\HallEntryManagement\bin\Debug\net10.0\zh-Hant\Microsoft.CodeAnalysis.Workspaces.MSBuild.BuildHost.resources.dll
+E:\3rd year 2nd semester\Software Development project 2\test\bin\Debug\net10.0\appsettings.Development.json
+E:\3rd year 2nd semester\Software Development project 2\test\bin\Debug\net10.0\appsettings.json
+E:\3rd year 2nd semester\Software Development project 2\test\bin\Debug\net10.0\HallEntryManagement.staticwebassets.runtime.json
+E:\3rd year 2nd semester\Software Development project 2\test\bin\Debug\net10.0\HallEntryManagement.staticwebassets.endpoints.json
+E:\3rd year 2nd semester\Software Development project 2\test\bin\Debug\net10.0\HallEntryManagement.exe
+E:\3rd year 2nd semester\Software Development project 2\test\bin\Debug\net10.0\HallEntryManagement.deps.json
+E:\3rd year 2nd semester\Software Development project 2\test\bin\Debug\net10.0\HallEntryManagement.runtimeconfig.json
+E:\3rd year 2nd semester\Software Development project 2\test\bin\Debug\net10.0\HallEntryManagement.dll
+E:\3rd year 2nd semester\Software Development project 2\test\bin\Debug\net10.0\HallEntryManagement.pdb
+E:\3rd year 2nd semester\Software Development project 2\test\bin\Debug\net10.0\Humanizer.dll
+E:\3rd year 2nd semester\Software Development project 2\test\bin\Debug\net10.0\Microsoft.Bcl.AsyncInterfaces.dll
+E:\3rd year 2nd semester\Software Development project 2\test\bin\Debug\net10.0\Microsoft.Build.Locator.dll
+E:\3rd year 2nd semester\Software Development project 2\test\bin\Debug\net10.0\Microsoft.CodeAnalysis.dll
+E:\3rd year 2nd semester\Software Development project 2\test\bin\Debug\net10.0\Microsoft.CodeAnalysis.CSharp.dll
+E:\3rd year 2nd semester\Software Development project 2\test\bin\Debug\net10.0\Microsoft.CodeAnalysis.CSharp.Workspaces.dll
+E:\3rd year 2nd semester\Software Development project 2\test\bin\Debug\net10.0\Microsoft.CodeAnalysis.Workspaces.dll
+E:\3rd year 2nd semester\Software Development project 2\test\bin\Debug\net10.0\Microsoft.CodeAnalysis.Workspaces.MSBuild.BuildHost.dll
+E:\3rd year 2nd semester\Software Development project 2\test\bin\Debug\net10.0\Microsoft.CodeAnalysis.Workspaces.MSBuild.dll
+E:\3rd year 2nd semester\Software Development project 2\test\bin\Debug\net10.0\Microsoft.EntityFrameworkCore.dll
+E:\3rd year 2nd semester\Software Development project 2\test\bin\Debug\net10.0\Microsoft.EntityFrameworkCore.Abstractions.dll
+E:\3rd year 2nd semester\Software Development project 2\test\bin\Debug\net10.0\Microsoft.EntityFrameworkCore.Design.dll
+E:\3rd year 2nd semester\Software Development project 2\test\bin\Debug\net10.0\Microsoft.EntityFrameworkCore.Relational.dll
+E:\3rd year 2nd semester\Software Development project 2\test\bin\Debug\net10.0\Microsoft.Extensions.DependencyModel.dll
+E:\3rd year 2nd semester\Software Development project 2\test\bin\Debug\net10.0\Mono.TextTemplating.dll
+E:\3rd year 2nd semester\Software Development project 2\test\bin\Debug\net10.0\MySqlConnector.dll
+E:\3rd year 2nd semester\Software Development project 2\test\bin\Debug\net10.0\Pomelo.EntityFrameworkCore.MySql.dll
+E:\3rd year 2nd semester\Software Development project 2\test\bin\Debug\net10.0\System.CodeDom.dll
+E:\3rd year 2nd semester\Software Development project 2\test\bin\Debug\net10.0\System.Composition.AttributedModel.dll
+E:\3rd year 2nd semester\Software Development project 2\test\bin\Debug\net10.0\System.Composition.Convention.dll
+E:\3rd year 2nd semester\Software Development project 2\test\bin\Debug\net10.0\System.Composition.Hosting.dll
+E:\3rd year 2nd semester\Software Development project 2\test\bin\Debug\net10.0\System.Composition.Runtime.dll
+E:\3rd year 2nd semester\Software Development project 2\test\bin\Debug\net10.0\System.Composition.TypedParts.dll
+E:\3rd year 2nd semester\Software Development project 2\test\bin\Debug\net10.0\cs\Microsoft.CodeAnalysis.resources.dll
+E:\3rd year 2nd semester\Software Development project 2\test\bin\Debug\net10.0\de\Microsoft.CodeAnalysis.resources.dll
+E:\3rd year 2nd semester\Software Development project 2\test\bin\Debug\net10.0\es\Microsoft.CodeAnalysis.resources.dll
+E:\3rd year 2nd semester\Software Development project 2\test\bin\Debug\net10.0\fr\Microsoft.CodeAnalysis.resources.dll
+E:\3rd year 2nd semester\Software Development project 2\test\bin\Debug\net10.0\it\Microsoft.CodeAnalysis.resources.dll
+E:\3rd year 2nd semester\Software Development project 2\test\bin\Debug\net10.0\ja\Microsoft.CodeAnalysis.resources.dll
+E:\3rd year 2nd semester\Software Development project 2\test\bin\Debug\net10.0\ko\Microsoft.CodeAnalysis.resources.dll
+E:\3rd year 2nd semester\Software Development project 2\test\bin\Debug\net10.0\pl\Microsoft.CodeAnalysis.resources.dll
+E:\3rd year 2nd semester\Software Development project 2\test\bin\Debug\net10.0\pt-BR\Microsoft.CodeAnalysis.resources.dll
+E:\3rd year 2nd semester\Software Development project 2\test\bin\Debug\net10.0\ru\Microsoft.CodeAnalysis.resources.dll
+E:\3rd year 2nd semester\Software Development project 2\test\bin\Debug\net10.0\tr\Microsoft.CodeAnalysis.resources.dll
+E:\3rd year 2nd semester\Software Development project 2\test\bin\Debug\net10.0\zh-Hans\Microsoft.CodeAnalysis.resources.dll
+E:\3rd year 2nd semester\Software Development project 2\test\bin\Debug\net10.0\zh-Hant\Microsoft.CodeAnalysis.resources.dll
+E:\3rd year 2nd semester\Software Development project 2\test\bin\Debug\net10.0\cs\Microsoft.CodeAnalysis.CSharp.resources.dll
+E:\3rd year 2nd semester\Software Development project 2\test\bin\Debug\net10.0\de\Microsoft.CodeAnalysis.CSharp.resources.dll
+E:\3rd year 2nd semester\Software Development project 2\test\bin\Debug\net10.0\es\Microsoft.CodeAnalysis.CSharp.resources.dll
+E:\3rd year 2nd semester\Software Development project 2\test\bin\Debug\net10.0\fr\Microsoft.CodeAnalysis.CSharp.resources.dll
+E:\3rd year 2nd semester\Software Development project 2\test\bin\Debug\net10.0\it\Microsoft.CodeAnalysis.CSharp.resources.dll
+E:\3rd year 2nd semester\Software Development project 2\test\bin\Debug\net10.0\ja\Microsoft.CodeAnalysis.CSharp.resources.dll
+E:\3rd year 2nd semester\Software Development project 2\test\bin\Debug\net10.0\ko\Microsoft.CodeAnalysis.CSharp.resources.dll
+E:\3rd year 2nd semester\Software Development project 2\test\bin\Debug\net10.0\pl\Microsoft.CodeAnalysis.CSharp.resources.dll
+E:\3rd year 2nd semester\Software Development project 2\test\bin\Debug\net10.0\pt-BR\Microsoft.CodeAnalysis.CSharp.resources.dll
+E:\3rd year 2nd semester\Software Development project 2\test\bin\Debug\net10.0\ru\Microsoft.CodeAnalysis.CSharp.resources.dll
+E:\3rd year 2nd semester\Software Development project 2\test\bin\Debug\net10.0\tr\Microsoft.CodeAnalysis.CSharp.resources.dll
+E:\3rd year 2nd semester\Software Development project 2\test\bin\Debug\net10.0\zh-Hans\Microsoft.CodeAnalysis.CSharp.resources.dll
+E:\3rd year 2nd semester\Software Development project 2\test\bin\Debug\net10.0\zh-Hant\Microsoft.CodeAnalysis.CSharp.resources.dll
+E:\3rd year 2nd semester\Software Development project 2\test\bin\Debug\net10.0\cs\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+E:\3rd year 2nd semester\Software Development project 2\test\bin\Debug\net10.0\de\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+E:\3rd year 2nd semester\Software Development project 2\test\bin\Debug\net10.0\es\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+E:\3rd year 2nd semester\Software Development project 2\test\bin\Debug\net10.0\fr\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+E:\3rd year 2nd semester\Software Development project 2\test\bin\Debug\net10.0\it\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+E:\3rd year 2nd semester\Software Development project 2\test\bin\Debug\net10.0\ja\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+E:\3rd year 2nd semester\Software Development project 2\test\bin\Debug\net10.0\ko\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+E:\3rd year 2nd semester\Software Development project 2\test\bin\Debug\net10.0\pl\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+E:\3rd year 2nd semester\Software Development project 2\test\bin\Debug\net10.0\pt-BR\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+E:\3rd year 2nd semester\Software Development project 2\test\bin\Debug\net10.0\ru\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+E:\3rd year 2nd semester\Software Development project 2\test\bin\Debug\net10.0\tr\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+E:\3rd year 2nd semester\Software Development project 2\test\bin\Debug\net10.0\zh-Hans\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+E:\3rd year 2nd semester\Software Development project 2\test\bin\Debug\net10.0\zh-Hant\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+E:\3rd year 2nd semester\Software Development project 2\test\bin\Debug\net10.0\cs\Microsoft.CodeAnalysis.Workspaces.resources.dll
+E:\3rd year 2nd semester\Software Development project 2\test\bin\Debug\net10.0\de\Microsoft.CodeAnalysis.Workspaces.resources.dll
+E:\3rd year 2nd semester\Software Development project 2\test\bin\Debug\net10.0\es\Microsoft.CodeAnalysis.Workspaces.resources.dll
+E:\3rd year 2nd semester\Software Development project 2\test\bin\Debug\net10.0\fr\Microsoft.CodeAnalysis.Workspaces.resources.dll
+E:\3rd year 2nd semester\Software Development project 2\test\bin\Debug\net10.0\it\Microsoft.CodeAnalysis.Workspaces.resources.dll
+E:\3rd year 2nd semester\Software Development project 2\test\bin\Debug\net10.0\ja\Microsoft.CodeAnalysis.Workspaces.resources.dll
+E:\3rd year 2nd semester\Software Development project 2\test\bin\Debug\net10.0\ko\Microsoft.CodeAnalysis.Workspaces.resources.dll
+E:\3rd year 2nd semester\Software Development project 2\test\bin\Debug\net10.0\pl\Microsoft.CodeAnalysis.Workspaces.resources.dll
+E:\3rd year 2nd semester\Software Development project 2\test\bin\Debug\net10.0\pt-BR\Microsoft.CodeAnalysis.Workspaces.resources.dll
+E:\3rd year 2nd semester\Software Development project 2\test\bin\Debug\net10.0\ru\Microsoft.CodeAnalysis.Workspaces.resources.dll
+E:\3rd year 2nd semester\Software Development project 2\test\bin\Debug\net10.0\tr\Microsoft.CodeAnalysis.Workspaces.resources.dll
+E:\3rd year 2nd semester\Software Development project 2\test\bin\Debug\net10.0\zh-Hans\Microsoft.CodeAnalysis.Workspaces.resources.dll
+E:\3rd year 2nd semester\Software Development project 2\test\bin\Debug\net10.0\zh-Hant\Microsoft.CodeAnalysis.Workspaces.resources.dll
+E:\3rd year 2nd semester\Software Development project 2\test\bin\Debug\net10.0\cs\Microsoft.CodeAnalysis.Workspaces.MSBuild.BuildHost.resources.dll
+E:\3rd year 2nd semester\Software Development project 2\test\bin\Debug\net10.0\de\Microsoft.CodeAnalysis.Workspaces.MSBuild.BuildHost.resources.dll
+E:\3rd year 2nd semester\Software Development project 2\test\bin\Debug\net10.0\es\Microsoft.CodeAnalysis.Workspaces.MSBuild.BuildHost.resources.dll
+E:\3rd year 2nd semester\Software Development project 2\test\bin\Debug\net10.0\fr\Microsoft.CodeAnalysis.Workspaces.MSBuild.BuildHost.resources.dll
+E:\3rd year 2nd semester\Software Development project 2\test\bin\Debug\net10.0\it\Microsoft.CodeAnalysis.Workspaces.MSBuild.BuildHost.resources.dll
+E:\3rd year 2nd semester\Software Development project 2\test\bin\Debug\net10.0\ja\Microsoft.CodeAnalysis.Workspaces.MSBuild.BuildHost.resources.dll
+E:\3rd year 2nd semester\Software Development project 2\test\bin\Debug\net10.0\ko\Microsoft.CodeAnalysis.Workspaces.MSBuild.BuildHost.resources.dll
+E:\3rd year 2nd semester\Software Development project 2\test\bin\Debug\net10.0\pl\Microsoft.CodeAnalysis.Workspaces.MSBuild.BuildHost.resources.dll
+E:\3rd year 2nd semester\Software Development project 2\test\bin\Debug\net10.0\pt-BR\Microsoft.CodeAnalysis.Workspaces.MSBuild.BuildHost.resources.dll
+E:\3rd year 2nd semester\Software Development project 2\test\bin\Debug\net10.0\ru\Microsoft.CodeAnalysis.Workspaces.MSBuild.BuildHost.resources.dll
+E:\3rd year 2nd semester\Software Development project 2\test\bin\Debug\net10.0\tr\Microsoft.CodeAnalysis.Workspaces.MSBuild.BuildHost.resources.dll
+E:\3rd year 2nd semester\Software Development project 2\test\bin\Debug\net10.0\zh-Hans\Microsoft.CodeAnalysis.Workspaces.MSBuild.BuildHost.resources.dll
+E:\3rd year 2nd semester\Software Development project 2\test\bin\Debug\net10.0\zh-Hant\Microsoft.CodeAnalysis.Workspaces.MSBuild.BuildHost.resources.dll
+E:\3rd year 2nd semester\Software Development project 2\test\obj\Debug\net10.0\HallEntryManagement.csproj.AssemblyReference.cache
+E:\3rd year 2nd semester\Software Development project 2\test\obj\Debug\net10.0\rpswa.dswa.cache.json
+E:\3rd year 2nd semester\Software Development project 2\test\obj\Debug\net10.0\HallEntryManagement.GeneratedMSBuildEditorConfig.editorconfig
+E:\3rd year 2nd semester\Software Development project 2\test\obj\Debug\net10.0\HallEntryManagement.AssemblyInfoInputs.cache
+E:\3rd year 2nd semester\Software Development project 2\test\obj\Debug\net10.0\HallEntryManagement.AssemblyInfo.cs
+E:\3rd year 2nd semester\Software Development project 2\test\obj\Debug\net10.0\HallEntryManagement.csproj.CoreCompileInputs.cache
+E:\3rd year 2nd semester\Software Development project 2\test\obj\Debug\net10.0\HallEntryManagement.MvcApplicationPartsAssemblyInfo.cache
+E:\3rd year 2nd semester\Software Development project 2\test\obj\Debug\net10.0\HallEntryManagement.RazorAssemblyInfo.cache
+E:\3rd year 2nd semester\Software Development project 2\test\obj\Debug\net10.0\HallEntryManagement.RazorAssemblyInfo.cs
+E:\3rd year 2nd semester\Software Development project 2\test\obj\Debug\net10.0\rjimswa.dswa.cache.json
+E:\3rd year 2nd semester\Software Development project 2\test\obj\Debug\net10.0\rjsmrazor.dswa.cache.json
+E:\3rd year 2nd semester\Software Development project 2\test\obj\Debug\net10.0\rjsmcshtml.dswa.cache.json
+E:\3rd year 2nd semester\Software Development project 2\test\obj\Debug\net10.0\scopedcss\Views\Shared\_Layout.cshtml.rz.scp.css
+E:\3rd year 2nd semester\Software Development project 2\test\obj\Debug\net10.0\scopedcss\bundle\HallEntryManagement.styles.css
+E:\3rd year 2nd semester\Software Development project 2\test\obj\Debug\net10.0\scopedcss\projectbundle\HallEntryManagement.bundle.scp.css
+E:\3rd year 2nd semester\Software Development project 2\test\obj\Debug\net10.0\compressed\5yhoyjy1sv-{0}-7xkoybf3i8-7xkoybf3i8.gz
+E:\3rd year 2nd semester\Software Development project 2\test\obj\Debug\net10.0\compressed\3jpjmynp50-{0}-61n19gt1b8-61n19gt1b8.gz
+E:\3rd year 2nd semester\Software Development project 2\test\obj\Debug\net10.0\compressed\e5hyffp348-{0}-bxmufr00qo-bxmufr00qo.gz
+E:\3rd year 2nd semester\Software Development project 2\test\obj\Debug\net10.0\compressed\1q45tw9ep4-{0}-bqjiyaj88i-bqjiyaj88i.gz
+E:\3rd year 2nd semester\Software Development project 2\test\obj\Debug\net10.0\compressed\p4nh0rf99o-{0}-c2jlpeoesf-c2jlpeoesf.gz
+E:\3rd year 2nd semester\Software Development project 2\test\obj\Debug\net10.0\compressed\tr9n27x636-{0}-erw9l3u2r3-erw9l3u2r3.gz
+E:\3rd year 2nd semester\Software Development project 2\test\obj\Debug\net10.0\compressed\vrcbbzfazo-{0}-aexeepp0ev-aexeepp0ev.gz
+E:\3rd year 2nd semester\Software Development project 2\test\obj\Debug\net10.0\compressed\5dxiip4qrn-{0}-d7shbmvgxk-d7shbmvgxk.gz
+E:\3rd year 2nd semester\Software Development project 2\test\obj\Debug\net10.0\compressed\d5inmb18d4-{0}-ausgxo2sd3-ausgxo2sd3.gz
+E:\3rd year 2nd semester\Software Development project 2\test\obj\Debug\net10.0\compressed\h3rd7e3xsy-{0}-k8d9w2qqmf-k8d9w2qqmf.gz
+E:\3rd year 2nd semester\Software Development project 2\test\obj\Debug\net10.0\compressed\jo0jnrgwjf-{0}-cosvhxvwiu-cosvhxvwiu.gz
+E:\3rd year 2nd semester\Software Development project 2\test\obj\Debug\net10.0\compressed\neu1zvk4dp-{0}-ub07r2b239-ub07r2b239.gz
+E:\3rd year 2nd semester\Software Development project 2\test\obj\Debug\net10.0\compressed\93n9xyldpx-{0}-fvhpjtyr6v-fvhpjtyr6v.gz
+E:\3rd year 2nd semester\Software Development project 2\test\obj\Debug\net10.0\compressed\osee2agmz8-{0}-b7pk76d08c-b7pk76d08c.gz
+E:\3rd year 2nd semester\Software Development project 2\test\obj\Debug\net10.0\compressed\yu8hpn15w8-{0}-fsbi9cje9m-fsbi9cje9m.gz
+E:\3rd year 2nd semester\Software Development project 2\test\obj\Debug\net10.0\compressed\pwfl721hh4-{0}-rzd6atqjts-rzd6atqjts.gz
+E:\3rd year 2nd semester\Software Development project 2\test\obj\Debug\net10.0\compressed\2ag0xs9ijd-{0}-ee0r1s7dh0-ee0r1s7dh0.gz
+E:\3rd year 2nd semester\Software Development project 2\test\obj\Debug\net10.0\compressed\l3otz356ab-{0}-dxx9fxp4il-dxx9fxp4il.gz
+E:\3rd year 2nd semester\Software Development project 2\test\obj\Debug\net10.0\compressed\qp1w219sk0-{0}-jd9uben2k1-jd9uben2k1.gz
+E:\3rd year 2nd semester\Software Development project 2\test\obj\Debug\net10.0\compressed\n2jnfibjh6-{0}-khv3u5hwcm-khv3u5hwcm.gz
+E:\3rd year 2nd semester\Software Development project 2\test\obj\Debug\net10.0\compressed\wpr5l0kuup-{0}-r4e9w2rdcm-r4e9w2rdcm.gz
+E:\3rd year 2nd semester\Software Development project 2\test\obj\Debug\net10.0\compressed\6rxnok4wym-{0}-lcd1t2u6c8-lcd1t2u6c8.gz
+E:\3rd year 2nd semester\Software Development project 2\test\obj\Debug\net10.0\compressed\yfphialtiu-{0}-c2oey78nd0-c2oey78nd0.gz
+E:\3rd year 2nd semester\Software Development project 2\test\obj\Debug\net10.0\compressed\yr04623eic-{0}-tdbxkamptv-tdbxkamptv.gz
+E:\3rd year 2nd semester\Software Development project 2\test\obj\Debug\net10.0\compressed\pthw0hk7ub-{0}-j5mq2jizvt-j5mq2jizvt.gz
+E:\3rd year 2nd semester\Software Development project 2\test\obj\Debug\net10.0\compressed\5o5puhs05u-{0}-06098lyss8-06098lyss8.gz
+E:\3rd year 2nd semester\Software Development project 2\test\obj\Debug\net10.0\compressed\f36s2e54z4-{0}-nvvlpmu67g-nvvlpmu67g.gz
+E:\3rd year 2nd semester\Software Development project 2\test\obj\Debug\net10.0\compressed\ipvc2rzkzt-{0}-s35ty4nyc5-s35ty4nyc5.gz
+E:\3rd year 2nd semester\Software Development project 2\test\obj\Debug\net10.0\compressed\eh5156lkxz-{0}-pj5nd1wqec-pj5nd1wqec.gz
+E:\3rd year 2nd semester\Software Development project 2\test\obj\Debug\net10.0\compressed\u9zkgosfqk-{0}-46ein0sx1k-46ein0sx1k.gz
+E:\3rd year 2nd semester\Software Development project 2\test\obj\Debug\net10.0\compressed\7d9gf6kds8-{0}-v0zj4ognzu-v0zj4ognzu.gz
+E:\3rd year 2nd semester\Software Development project 2\test\obj\Debug\net10.0\compressed\jh3kmr59n2-{0}-37tfw0ft22-37tfw0ft22.gz
+E:\3rd year 2nd semester\Software Development project 2\test\obj\Debug\net10.0\compressed\r99d9tm4ud-{0}-hrwsygsryq-hrwsygsryq.gz
+E:\3rd year 2nd semester\Software Development project 2\test\obj\Debug\net10.0\compressed\qkspe7ojm3-{0}-pk9g2wxc8p-pk9g2wxc8p.gz
+E:\3rd year 2nd semester\Software Development project 2\test\obj\Debug\net10.0\compressed\b08t9brhgo-{0}-ft3s53vfgj-ft3s53vfgj.gz
+E:\3rd year 2nd semester\Software Development project 2\test\obj\Debug\net10.0\compressed\kjryy0osfx-{0}-6cfz1n2cew-6cfz1n2cew.gz
+E:\3rd year 2nd semester\Software Development project 2\test\obj\Debug\net10.0\compressed\rpj5m5u7t3-{0}-6pdc2jztkx-6pdc2jztkx.gz
+E:\3rd year 2nd semester\Software Development project 2\test\obj\Debug\net10.0\compressed\uy48ghrb6s-{0}-493y06b0oq-493y06b0oq.gz
+E:\3rd year 2nd semester\Software Development project 2\test\obj\Debug\net10.0\compressed\bd4gho800z-{0}-iovd86k7lj-iovd86k7lj.gz
+E:\3rd year 2nd semester\Software Development project 2\test\obj\Debug\net10.0\compressed\hl1qjteyc4-{0}-vr1egmr9el-vr1egmr9el.gz
+E:\3rd year 2nd semester\Software Development project 2\test\obj\Debug\net10.0\compressed\ckkjtpmg3k-{0}-kbrnm935zg-kbrnm935zg.gz
+E:\3rd year 2nd semester\Software Development project 2\test\obj\Debug\net10.0\compressed\hnlyffda8z-{0}-jj8uyg4cgr-jj8uyg4cgr.gz
+E:\3rd year 2nd semester\Software Development project 2\test\obj\Debug\net10.0\compressed\x7dcncdp8t-{0}-y7v9cxd14o-y7v9cxd14o.gz
+E:\3rd year 2nd semester\Software Development project 2\test\obj\Debug\net10.0\compressed\7esv4gdaii-{0}-notf2xhcfb-notf2xhcfb.gz
+E:\3rd year 2nd semester\Software Development project 2\test\obj\Debug\net10.0\compressed\c5dp9o738d-{0}-h1s4sie4z3-h1s4sie4z3.gz
+E:\3rd year 2nd semester\Software Development project 2\test\obj\Debug\net10.0\compressed\ulr7ix92hu-{0}-63fj8s7r0e-63fj8s7r0e.gz
+E:\3rd year 2nd semester\Software Development project 2\test\obj\Debug\net10.0\compressed\zz9owxpg8v-{0}-0j3bgjxly4-0j3bgjxly4.gz
+E:\3rd year 2nd semester\Software Development project 2\test\obj\Debug\net10.0\compressed\k8mnccyfs0-{0}-47otxtyo56-47otxtyo56.gz
+E:\3rd year 2nd semester\Software Development project 2\test\obj\Debug\net10.0\compressed\1swszwc0wt-{0}-4v8eqarkd7-4v8eqarkd7.gz
+E:\3rd year 2nd semester\Software Development project 2\test\obj\Debug\net10.0\compressed\5q3b6247ya-{0}-356vix0kms-356vix0kms.gz
+E:\3rd year 2nd semester\Software Development project 2\test\obj\Debug\net10.0\compressed\i927jcwzib-{0}-83jwlth58m-83jwlth58m.gz
+E:\3rd year 2nd semester\Software Development project 2\test\obj\Debug\net10.0\compressed\jwc52kcvfx-{0}-mrlpezrjn3-mrlpezrjn3.gz
+E:\3rd year 2nd semester\Software Development project 2\test\obj\Debug\net10.0\compressed\m67xdgbrue-{0}-lzl9nlhx6b-lzl9nlhx6b.gz
+E:\3rd year 2nd semester\Software Development project 2\test\obj\Debug\net10.0\compressed\td1k9h3uxp-{0}-ag7o75518u-ag7o75518u.gz
+E:\3rd year 2nd semester\Software Development project 2\test\obj\Debug\net10.0\compressed\8bzrv9s8h3-{0}-x0q3zqp4vz-x0q3zqp4vz.gz
+E:\3rd year 2nd semester\Software Development project 2\test\obj\Debug\net10.0\compressed\v348r5o9vd-{0}-0i3buxo5is-0i3buxo5is.gz
+E:\3rd year 2nd semester\Software Development project 2\test\obj\Debug\net10.0\compressed\tbec9qegta-{0}-o1o13a6vjx-o1o13a6vjx.gz
+E:\3rd year 2nd semester\Software Development project 2\test\obj\Debug\net10.0\compressed\o33otnr96t-{0}-ttgo8qnofa-ttgo8qnofa.gz
+E:\3rd year 2nd semester\Software Development project 2\test\obj\Debug\net10.0\compressed\fn3x7y2aop-{0}-2z0ns9nrw6-2z0ns9nrw6.gz
+E:\3rd year 2nd semester\Software Development project 2\test\obj\Debug\net10.0\compressed\zfwlbf3u4w-{0}-muycvpuwrr-muycvpuwrr.gz
+E:\3rd year 2nd semester\Software Development project 2\test\obj\Debug\net10.0\compressed\oxotw1teja-{0}-87fc7y1x7t-87fc7y1x7t.gz
+E:\3rd year 2nd semester\Software Development project 2\test\obj\Debug\net10.0\compressed\k6n1d7izzn-{0}-mlv21k5csn-mlv21k5csn.gz
+E:\3rd year 2nd semester\Software Development project 2\test\obj\Debug\net10.0\compressed\tfpivq6pfv-{0}-m96u91lkwt-m96u91lkwt.gz
+E:\3rd year 2nd semester\Software Development project 2\test\obj\Debug\net10.0\compressed\mxn0fvk0nh-{0}-m96u91lkwt-m96u91lkwt.gz
+E:\3rd year 2nd semester\Software Development project 2\test\obj\Debug\net10.0\staticwebassets.build.json
+E:\3rd year 2nd semester\Software Development project 2\test\obj\Debug\net10.0\staticwebassets.build.json.cache
+E:\3rd year 2nd semester\Software Development project 2\test\obj\Debug\net10.0\staticwebassets.development.json
+E:\3rd year 2nd semester\Software Development project 2\test\obj\Debug\net10.0\staticwebassets.build.endpoints.json
+E:\3rd year 2nd semester\Software Development project 2\test\obj\Debug\net10.0\swae.build.ex.cache
+E:\3rd year 2nd semester\Software Development project 2\test\obj\Debug\net10.0\HallEntr.D599DF16.Up2Date
+E:\3rd year 2nd semester\Software Development project 2\test\obj\Debug\net10.0\HallEntryManagement.dll
+E:\3rd year 2nd semester\Software Development project 2\test\obj\Debug\net10.0\refint\HallEntryManagement.dll
+E:\3rd year 2nd semester\Software Development project 2\test\obj\Debug\net10.0\HallEntryManagement.pdb
+E:\3rd year 2nd semester\Software Development project 2\test\obj\Debug\net10.0\HallEntryManagement.genruntimeconfig.cache
+E:\3rd year 2nd semester\Software Development project 2\test\obj\Debug\net10.0\ref\HallEntryManagement.dll

@@ -1,0 +1,166 @@
+@model HallEntryManagement.Models.Staff
+@{
+    ViewData["Title"] = Model.Id == 0 ? "Add Staff" : "Edit Staff";
+}
+
+<div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3 mb-4">
+    <div>
+        <h1 class="text-xl font-semibold text-slate-800">
+            @(Model.Id == 0 ? "Add Staff" : "Edit Staff")
+        </h1>
+        <p class="text-xs text-slate-500">
+            @(Model.Id == 0
+                        ? "Register a new staff member with hall and work area."
+                        : "Update staff information.")
+        </p>
+    </div>
+    <div class="flex items-center gap-2">
+        <a asp-controller="Admin" asp-action="Staff"
+            class="inline-flex items-center px-3 py-2 rounded-lg border border-slate-300 text-slate-700 text-sm hover:bg-slate-50">
+            ← Back to List
+        </a>
+    </div>
+</div>
+
+<form asp-action="StaffForm" method="post" enctype="multipart/form-data"
+    class="bg-white rounded-lg shadow-sm p-4 space-y-4">
+    <input type="hidden" asp-for="Id" />
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div>
+            <label asp-for="StaffId" class="block text-xs font-medium text-slate-600 mb-1"></label>
+            <input asp-for="StaffId" placeholder="e.g., STF001"
+                class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500" />
+            <span asp-validation-for="StaffId" class="text-xs text-red-600"></span>
+        </div>
+
+        <div>
+            <label asp-for="Name" class="block text-xs font-medium text-slate-600 mb-1"></label>
+            <input asp-for="Name" placeholder="e.g., Md. Rashidul Islam"
+                class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500" />
+            <span asp-validation-for="Name" class="text-xs text-red-600"></span>
+        </div>
+
+        <div>
+            <label asp-for="WorkArea" class="block text-xs font-medium text-slate-600 mb-1"></label>
+            <input asp-for="WorkArea" placeholder="e.g., Security / Guard"
+                class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500" />
+        </div>
+
+        <div>
+            <label asp-for="HallName" class="block text-xs font-medium text-slate-600 mb-1"></label>
+            <select asp-for="HallName"
+                class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
+                <option value="">-- Select Hall --</option>
+                <option value="Munshi Meherullah Hall">Munshi Meherullah Hall (MM Hall)</option>
+                <option value="Shaheed Mashiur Rahman Hall">Shaheed Mashiur Rahman Hall (SMR Hall)</option>
+            </select>
+        </div>
+
+        <div>
+            <label asp-for="Mobile" class="block text-xs font-medium text-slate-600 mb-1"></label>
+            <input asp-for="Mobile" placeholder="e.g., 01712345678"
+                class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500" />
+        </div>
+    </div>
+    <!-- Photo Upload -->
+    <div class="border-t border-slate-100 pt-4">
+        <label class="block text-xs font-medium text-slate-600 mb-1">
+            Photo
+        </label>
+        <div class="flex items-center gap-4">
+            <div id="photoPreview" class="w-16 h-16 rounded-full bg-slate-200 overflow-hidden flex items-center justify-center">
+                @if (!string.IsNullOrEmpty(Model.PhotoPath))
+                {
+                    <img id="photoPreviewImg" src="@Model.PhotoPath" alt="Staff photo" class="w-full h-full object-cover" />
+                }
+                else
+                {
+                    <span id="photoPreviewText" class="text-[10px] text-slate-400 text-center px-1">
+                        No photo
+                    </span>
+                }
+            </div>
+            <div class="flex-1">
+                <input id="photoFileInput" type="file" name="photoFile" accept="image/*" class="block w-full text-xs text-slate-500
+                       file:mr-3 file:py-1.5 file:px-3
+                       file:rounded-full file:border-0
+                       file:text-xs file:font-semibold
+                       file:bg-blue-50 file:text-blue-700
+                       hover:file:bg-blue-100" />
+                <p class="mt-1 text-[11px] text-slate-400">
+                    Max size ~1–2MB. Formats: JPG, PNG.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Fingerprint Enrollment -->
+    <div class="border-t border-slate-100 pt-4">
+        <div class="flex items-center justify-between">
+            <div>
+                <div class="text-xs font-semibold text-slate-700">Fingerprint Enrollment</div>
+                <div class="text-[11px] text-slate-500">Capture 2 fingerprints from each hand (thumb + index)</div>
+            </div>
+            <button type="button" onclick="openFingerprintEnroll()" class="px-4 py-2 rounded-lg bg-gradient-to-r from-emerald-600 to-emerald-700 hover:from-emerald-700 hover:to-emerald-800 text-white text-sm font-semibold shadow-md transition transform hover:scale-105">
+                Add Fingerprints
+            </button>
+        </div>
+    </div>
+    <div class="flex items-center justify-end gap-2 pt-2 border-t border-slate-100">
+        <a asp-controller="Admin" asp-action="Staff"
+            class="px-3 py-2 rounded-lg border border-slate-300 text-slate-700 text-sm hover:bg-slate-50">
+            Cancel
+        </a>
+        <button type="submit"
+            class="px-4 py-2 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold">
+            @(Model.Id == 0 ? "Save Staff" : "Update Staff")
+        </button>
+    </div>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script>
+        document.getElementById('photoFileInput').addEventListener('change', function(e) {
+            const file = e.target.files[0];
+            if (file && file.type.startsWith('image/')) {
+                const reader = new FileReader();
+                reader.onload = function(event) {
+                    const preview = document.getElementById('photoPreview');
+                    const existingImg = document.getElementById('photoPreviewImg');
+                    const existingText = document.getElementById('photoPreviewText');
+                    
+                    if (existingImg) {
+                        existingImg.src = event.target.result;
+                    } else {
+                        if (existingText) existingText.remove();
+                        const img = document.createElement('img');
+                        img.id = 'photoPreviewImg';
+                        img.src = event.target.result;
+                        img.className = 'w-full h-full object-cover';
+                        img.alt = 'Preview';
+                        preview.appendChild(img);
+                    }
+                };
+                reader.readAsDataURL(file);
+            }
+        });
+
+        // Fingerprint UI (placeholder only)
+        const fpFingersStaff = [
+            { id: 'rt', label: 'Right Thumb' },
+            { id: 'ri', label: 'Right Index' },
+            { id: 'rm', label: 'Right Middle' },
+            { id: 'rr', label: 'Right Ring' },
+            { id: 'lt', label: 'Left Thumb' },
+            { id: 'li', label: 'Left Index' },
+            { id: 'lm', label: 'Left Middle' },
+            { id: 'lr', label: 'Left Ring' }
+        ];
+
+        function openFingerprintEnroll() {
+            window.open('@Url.Action("FingerprintEnroll", "Admin")', 'FingerprintEnroll', 'width=900,height=700,resizable=yes,scrollbars=yes');
+        }
+    </script>
+}
