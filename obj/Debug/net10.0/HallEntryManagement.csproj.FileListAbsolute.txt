@@ -372,3 +372,4 @@ E:\3rd year 2nd semester\Software Development project 2\test\obj\Debug\net10.0\r
 E:\3rd year 2nd semester\Software Development project 2\test\obj\Debug\net10.0\HallEntryManagement.pdb
 E:\3rd year 2nd semester\Software Development project 2\test\obj\Debug\net10.0\HallEntryManagement.genruntimeconfig.cache
 E:\3rd year 2nd semester\Software Development project 2\test\obj\Debug\net10.0\ref\HallEntryManagement.dll
+E:\3rd year 2nd semester\Software Development project 2\test\obj\Debug\net10.0\HallEntryManagement.sourcelink.json

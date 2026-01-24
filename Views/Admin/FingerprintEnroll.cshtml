@@ -1,3 +1,4 @@
+@inject Microsoft.Extensions.Configuration.IConfiguration Configuration
 @{
     ViewData["Title"] = "Fingerprint Enrollment";
     Layout = null;
@@ -8,6 +9,7 @@
     <meta charset="UTF-8" />
     <title>Fingerprint Enrollment</title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="device-api-key" content="@Configuration["DeviceApi:ApiKey"]" />
     <script src="https://cdn.tailwindcss.com"></script>
     <style>
         :root {
@@ -163,16 +165,8 @@
     </div>
 
     <script>
-        const fingers = [
-            { id: 'r-thumb', label: 'Right Thumb', hand: 'right' },
-            { id: 'r-index', label: 'Right Index', hand: 'right' },
-            { id: 'l-thumb', label: 'Left Thumb', hand: 'left' },
-            { id: 'l-index', label: 'Left Index', hand: 'left' }
-        ];
-
-        let currentIndex = 0;
-        const capturedData = [];
-
+        // Sensor-centric enrollment: device stores templates; UI only reads slot IDs.
+        const DEVICE_ID = 'GATE-01';
         const captureBtn = document.getElementById('captureBtn');
         const completeBtn = document.getElementById('completeBtn');
         const progressBar = document.getElementById('progressBar');
@@ -180,86 +174,78 @@
         const scanStatus = document.getElementById('scanStatus');
         const deviceStatus = document.getElementById('deviceStatus');
 
-        function updateUI() {
-            // Update all finger badges
-            const badgeIds = {
-                'l-thumb': 'l-thumb-badge',
-                'l-index': 'l-index-badge',
-                'r-thumb': 'r-thumb-badge',
-                'r-index': 'r-index-badge'
-            };
-            
-            fingers.forEach((finger, idx) => {
-                const badgeId = badgeIds[finger.id];
-                const badge = document.getElementById(badgeId);
-                
-                if (badge) {
-                    badge.classList.remove('badge-active', 'badge-done', 'badge-pending');
-                    
-                    if (idx < currentIndex) {
-                        badge.classList.add('badge-done');
-                    } else if (idx === currentIndex) {
-                        badge.classList.add('badge-active');
-                    } else {
-                        badge.classList.add('badge-pending');
-                    }
-                }
-            });
+        let capturedCount = 0;
 
-            // Update progress
-            const progress = (currentIndex / fingers.length) * 100;
-            progressBar.style.width = progress + '%';
-            progressText.textContent = currentIndex + '/' + fingers.length;
-
-            if (currentIndex < fingers.length) {
-                const current = fingers[currentIndex];
-                captureBtn.textContent = currentIndex === 0 ? 'Start Capture' : 'Capture Next';
-            } else {
-                captureBtn.classList.add('hidden');
-                completeBtn.classList.remove('hidden');
-            }
+        function setProgress(n, total) {
+            const p = (n / total) * 100;
+            progressBar.style.width = p + '%';
+            progressText.textContent = `${n}/${total}`;
         }
 
-        captureBtn.addEventListener('click', () => {
-            if (currentIndex >= fingers.length) return;
+        async function pollLastCapture() {
+            try {
+                const resp = await fetch(`/api/device/last-capture?deviceId=${encodeURIComponent(DEVICE_ID)}`, {
+                    headers: { 'X-Api-Key': getDeviceApiKey() }
+                });
+                if (!resp.ok) return null;
+                const data = await resp.json();
+                return data;
+            } catch { return null; }
+        }
 
-            // Simulate fingerprint capture
+        function getDeviceApiKey() {
+            // Read from a meta tag or prompt; fallback to empty (server will 401)
+            const el = document.querySelector('meta[name="device-api-key"]');
+            return el ? el.getAttribute('content') || '' : '';
+        }
+
+        captureBtn.addEventListener('click', async () => {
             captureBtn.disabled = true;
             captureBtn.textContent = 'Scanning...';
             deviceStatus.textContent = 'Scanning...';
             deviceStatus.classList.remove('text-emerald-600');
             deviceStatus.classList.add('text-blue-600');
 
-            // Simulate capture delay (replace with actual SDK call)
-            setTimeout(() => {
-                // Store captured data (placeholder)
-                capturedData.push({
-                    finger: fingers[currentIndex].label,
-                    template: 'BASE64_FINGERPRINT_TEMPLATE_PLACEHOLDER_' + Date.now()
-                });
+            const baseline = await pollLastCapture();
+            const baselineTime = baseline && baseline.time ? new Date(baseline.time).getTime() : 0;
 
-                // Show success message
+            // Poll for a new capture result written by the device
+            const startedAt = Date.now();
+            let found = null;
+            while (Date.now() - startedAt < 15000) { // up to 15s
+                const latest = await pollLastCapture();
+                if (latest && latest.hasCapture && latest.time) {
+                    const t = new Date(latest.time).getTime();
+                    if (t > baselineTime) { found = latest; break; }
+                }
+                await new Promise(r => setTimeout(r, 700));
+            }
+
+            if (found && found.fingerId != null) {
                 scanStatus.classList.remove('hidden');
-                setTimeout(() => scanStatus.classList.add('hidden'), 2000);
+                scanStatus.querySelector('span').textContent = `✓ Fingerprint Captured. Sensor Slot ID: ${found.fingerId}`;
+                setTimeout(() => scanStatus.classList.add('hidden'), 3500);
 
-                currentIndex++;
-                captureBtn.disabled = false;
-                deviceStatus.textContent = 'Ready';
-                deviceStatus.classList.remove('text-blue-600');
-                deviceStatus.classList.add('text-emerald-600');
-                updateUI();
-            }, 1500);
+                capturedCount++;
+                setProgress(capturedCount, 4);
+
+                // Copy to clipboard for quick pasting into user forms
+                try { await navigator.clipboard.writeText(String(found.fingerId)); } catch {}
+            }
+
+            captureBtn.disabled = false;
+            captureBtn.textContent = capturedCount === 0 ? 'Start Capture' : 'Capture Next';
+            deviceStatus.textContent = 'Ready';
+            deviceStatus.classList.remove('text-blue-600');
+            deviceStatus.classList.add('text-emerald-600');
         });
 
         completeBtn.addEventListener('click', () => {
-            // Here you would send capturedData to server
-            console.log('Captured fingerprint data:', capturedData);
-            alert('Fingerprint enrollment completed! (UI placeholder - data not saved)');
+            alert('Captured sensor slot IDs. Please paste into the Fingerprint Sensor Slot field on the user form.');
             window.close();
         });
 
-        // Initialize
-        updateUI();
+        setProgress(0, 4);
     </script>
 </body>
 </html>

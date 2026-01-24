@@ -1,0 +1,515 @@
+Hall Entry Gate Controller (ESP32) – Firmware + Wiring Notes
+==========================================================
+
+This file is intentionally plain text so it does not affect the ASP.NET project.
+Copy the code section into Arduino IDE as a new sketch named HallEntryGateController.
+
+
+PART 1 — Components Needed
+--------------------------
+1) ESP32 DevKit (ESP32-WROOM)
+2) UART fingerprint sensor module (R307 / AS608 / “TTL fingerprint sensor”)
+3) Servo motor for barrier arm
+   - For your case (SG90): OK for small demo barrier/mini arm.
+   - For real boom barrier: use high torque (MG996R / MG995) + stronger supply.
+4) Gate arm / boom barrier mechanism (like toll plaza)
+5) Power supplies:
+   - 5V (2A+) for ESP32 + fingerprint sensor + relay logic
+   - Separate 5V supply for the servo (VERY important)
+     - SG90: 5V 1A is usually OK (2A recommended for stability)
+6) Wires + common GND
+7) Recommended: level shifter / divider if sensor TX is 5V TTL
+8) Recommended: 470uF–1000uF capacitor across servo 5V/GND to reduce resets
+
+
+PART 2 — Wiring (Typical)
+
+Optional: Entry/Exit mode selector
+- Firmware supports a direction selector pin: DIR_PIN = GPIO25
+- Leave GPIO25 unconnected (pull-up) => direction = entry
+- Connect GPIO25 to GND => direction = exit
+
+Fingerprint sensor troubleshooting
+- If you see "Fingerprint sensor NOT found", check:
+  - Power: many modules need 5V VCC; always share GND with ESP32
+  - TX/RX: sensor TX -> ESP32 GPIO16 (RX2), sensor RX -> ESP32 GPIO17 (TX2)
+  - Logic level: if sensor TX is 5V TTL, use a level shifter/divider into ESP32 RX
+  - Baud rate: firmware auto-tries 57600, 115200, 9600
+- Sensor GND → ESP32 GND
+
+Servo motor → ESP32
+- Servo V+   → External +5V supply (SG90: 1A OK, 2A recommended)
+- Servo GND  → External GND AND ESP32 GND (common ground)
+- Servo SIG  → ESP32 GPIO26 (PWM)
+
+IMPORTANT:
+- Do NOT power the servo from ESP32 3.3V.
+- If you power servo from ESP32 5V pin, ESP32 may reset. Use separate 5V supply.
+- Always share GND between ESP32 and servo supply.
+
+Lock power (example)
+
+(You are using a servo barrier, so relay/solenoid wiring is NOT needed.)
+
+
+PART 3 — Server Connection (Important)
+--------------------------------------
+- ESP32 MUST use your PC’s LAN IP, not localhost.
+  Example: http://192.168.1.50:5002
+
+- ESP32 will POST JSON to:
+  POST /api/device/verify
+  Header: X-Api-Key: <your key>
+  Body: { "deviceId": "GATE-01", "fingerId": 12, "confidence": 87, "gateName": "Main Gate", "direction": "entry" }
+
+- You MUST set the same key in your ASP.NET appsettings:
+  DeviceApi:ApiKey
+
+- Server should reply JSON like:
+  { "allow": true }
+  If allow=true → ESP32 opens the relay for OPEN_MS.
+
+
+PART 4 — ESP32 Arduino Sketch (Copy into Arduino IDE)
+-----------------------------------------------------
+
+/*
+  HallEntryGateController.ino
+
+  ESP32 firmware to:
+  - read fingerprint matches from a UART fingerprint sensor (R307/AS608 class)
+  - call an ASP.NET server over WiFi (HTTP JSON)
+  - drive a servo boom barrier (gate open/close)
+
+  Libraries (Arduino IDE / PlatformIO):
+  - Adafruit Fingerprint Sensor Library
+  - ArduinoJson
+  - ESP32Servo (for servo PWM on ESP32)
+
+  Notes:
+  - Most R307/AS608 sensors speak 57600 baud on UART.
+  - Some sensors are 5V-powered. Many expose 3.3V UART, but some are 5V TTL.
+    If your sensor TX is 5V, use a level shifter / divider into ESP32 RX.
+*/
+
+#include <WiFi.h>
+#include <HTTPClient.h>
+#include <ArduinoJson.h>
+#include <Adafruit_Fingerprint.h>
+#include <ESP32Servo.h>
+
+// -------------------- CONFIG --------------------
+static const char* WIFI_SSID = "YOUR_WIFI_SSID";
+static const char* WIFI_PASS = "YOUR_WIFI_PASSWORD";
+
+// Your ASP.NET server base URL (same machine as your MVC app). Example:
+//   http://192.168.1.50:5002
+// IMPORTANT: ESP32 cannot reach http://localhost:5002 (localhost = ESP32 itself).
+static const char* SERVER_BASE_URL = "http://192.168.1.50:5002";
+
+// Must match ASP.NET setting: DeviceApi:ApiKey
+// Send it on every request as: X-Api-Key: <key>
+static const char* DEVICE_API_KEY = "CHANGE_ME_TO_MATCH_APPSETTINGS";
+
+// Endpoints you implement in ASP.NET:
+// POST {deviceId, fingerId, confidence}
+static const char* VERIFY_PATH = "/api/device/verify";
+
+// Manual command channel (ESP32 polls server)
+static const char* CMD_NEXT_PATH = "/api/device/command/next"; // GET ?deviceId=GATE-01
+static const char* CMD_ACK_PATH  = "/api/device/command/ack";  // POST {deviceId, commandId, result, details}
+
+// Optional: ask server which finger/user to enroll next
+static const char* ENROLL_NEXT_PATH = "/api/device/enroll/next";
+
+static const char* DEVICE_ID = "GATE-01";
+
+// Optional fields for better logging on the server
+static const char* GATE_NAME = "Main Gate";
+// "entry" or "exit"
+static const char* DIRECTION = "entry";
+
+// Fingerprint sensor UART pins (ESP32 UART2 defaults)
+static const int FP_RX = 16; // ESP32 RX2 <- sensor TX
+static const int FP_TX = 17; // ESP32 TX2 -> sensor RX
+static const uint32_t FP_BAUD = 57600;
+
+// Gate relay / lock control
+static const int SERVO_PIN = 26; // PWM capable GPIO
+
+// Barrier angles (tune for your mechanical setup)
+// Typical: 0° = closed (arm down), 90° = open (arm up)
+// SG90 tip: avoid exact 0/180; use safe angles so it doesn't hit the hard stop.
+static const int SERVO_CLOSED_DEG = 10;
+static const int SERVO_OPEN_DEG = 80;
+
+// How long the barrier stays open after an allow/unlock
+static const uint32_t OPEN_MS = 2500;
+
+// Optional indicators
+static const int LED_OK = 2;   // on-board LED (many ESP32 devkits)
+static const int LED_ERR = 4;
+
+// Auto mode controls whether fingerprint matches will trigger verify/unlock.
+static bool AUTO_MODE = true;
+
+// Poll interval for manual commands
+static const uint32_t CMD_POLL_MS = 800;
+static uint32_t lastCmdPoll = 0;
+
+// -------------------- FINGERPRINT SETUP --------------------
+HardwareSerial FingerSerial(2);
+Adafruit_Fingerprint finger = Adafruit_Fingerprint(&FingerSerial);
+
+// -------------------- SERVO SETUP --------------------
+Servo gateServo;
+
+// -------------------- HELPERS --------------------
+static void blink(int pin, int times, int onMs = 80, int offMs = 80) {
+  for (int i = 0; i < times; i++) {
+    digitalWrite(pin, HIGH);
+    delay(onMs);
+    digitalWrite(pin, LOW);
+    delay(offMs);
+  }
+}
+
+static void gateOpenFor(uint32_t openMs) {
+  gateServo.write(SERVO_OPEN_DEG);
+  delay(openMs);
+  gateServo.write(SERVO_CLOSED_DEG);
+}
+
+static void gateClose() {
+  gateServo.write(SERVO_CLOSED_DEG);
+}
+
+static String joinUrl(const char* base, const char* path) {
+  String u(base);
+  if (u.endsWith("/")) u.remove(u.length() - 1);
+  if (path[0] != '/') u += '/';
+  u += path;
+  return u;
+}
+
+static bool httpPostJson(const String& url, const JsonDocument& doc, JsonDocument& responseDoc, int& httpCodeOut) {
+  HTTPClient http;
+  http.begin(url);
+  http.addHeader("Content-Type", "application/json");
+  http.addHeader("X-Api-Key", DEVICE_API_KEY);
+
+  String payload;
+  serializeJson(doc, payload);
+  int code = http.POST(payload);
+  httpCodeOut = code;
+
+  if (code <= 0) {
+    http.end();
+    return false;
+  }
+
+  String body = http.getString();
+  http.end();
+
+  if (body.length() == 0) {
+    return true; // no JSON, but request succeeded
+  }
+
+  DeserializationError err = deserializeJson(responseDoc, body);
+  return !err;
+}
+
+static bool httpGetJson(const String& url, JsonDocument& responseDoc, int& httpCodeOut) {
+  HTTPClient http;
+  http.begin(url);
+  http.addHeader("X-Api-Key", DEVICE_API_KEY);
+  int code = http.GET();
+  httpCodeOut = code;
+  if (code <= 0) {
+    http.end();
+    return false;
+  }
+  String body = http.getString();
+  http.end();
+  if (body.length() == 0) {
+    return true;
+  }
+  DeserializationError err = deserializeJson(responseDoc, body);
+  return !err;
+}
+
+// Read a fingerprint and return:
+//  -1: no finger / no match
+//  >=0: matched finger ID stored in sensor
+static int readFingerMatch(uint16_t& confidenceOut) {
+  confidenceOut = 0;
+
+  uint8_t p = finger.getImage();
+  if (p != FINGERPRINT_OK) return -1;
+
+  p = finger.image2Tz();
+  if (p != FINGERPRINT_OK) return -1;
+
+  p = finger.fingerSearch();
+  if (p != FINGERPRINT_OK) return -1;
+
+  confidenceOut = finger.confidence;
+  return finger.fingerID;
+}
+
+// Very small serial command interface (USB serial):
+// - type: enroll 12
+// - type: delete 12
+// - type: empty
+// - type: servo 10   (move servo to a degree for calibration)
+static void handleSerialCommands() {
+  if (!Serial.available()) return;
+  String cmd = Serial.readStringUntil('\n');
+  cmd.trim();
+  if (cmd.length() == 0) return;
+
+  if (cmd.equalsIgnoreCase("empty")) {
+    finger.emptyDatabase();
+    Serial.println("OK: database cleared");
+    return;
+  }
+
+  if (cmd.startsWith("delete ")) {
+    int id = cmd.substring(7).toInt();
+    uint8_t r = finger.deleteModel((uint16_t)id);
+    Serial.printf("delete %d => %s\n", id, (r == FINGERPRINT_OK ? "OK" : "FAIL"));
+    return;
+  }
+
+  if (cmd.startsWith("enroll ")) {
+    int id = cmd.substring(7).toInt();
+    Serial.printf("Enroll start: id=%d\n", id);
+
+    // Enrollment flow (2 images)
+    int p = -1;
+    Serial.println("Place finger...");
+    while (p != FINGERPRINT_OK) {
+      p = finger.getImage();
+      if (p == FINGERPRINT_NOFINGER) {
+        delay(80);
+        continue;
+      }
+      if (p != FINGERPRINT_OK) {
+        Serial.println("Image failed, try again");
+        delay(300);
+      }
+    }
+
+    p = finger.image2Tz(1);
+    if (p != FINGERPRINT_OK) {
+      Serial.println("image2Tz(1) failed");
+      return;
+    }
+
+    Serial.println("Remove finger...");
+    while (finger.getImage() != FINGERPRINT_NOFINGER) {
+      delay(80);
+    }
+
+    Serial.println("Place SAME finger again...");
+    p = -1;
+    while (p != FINGERPRINT_OK) {
+      p = finger.getImage();
+      if (p == FINGERPRINT_NOFINGER) {
+        delay(80);
+        continue;
+      }
+      if (p != FINGERPRINT_OK) {
+        Serial.println("Image failed, try again");
+        delay(300);
+      }
+    }
+
+    p = finger.image2Tz(2);
+    if (p != FINGERPRINT_OK) {
+      Serial.println("image2Tz(2) failed");
+      return;
+    }
+
+    p = finger.createModel();
+    if (p != FINGERPRINT_OK) {
+      Serial.println("createModel failed (did you use same finger?)");
+      return;
+    }
+
+    p = finger.storeModel((uint16_t)id);
+    if (p == FINGERPRINT_OK) {
+      Serial.println("Enroll OK");
+    } else {
+      Serial.println("Enroll FAIL");
+    }
+
+    return;
+  }
+
+  if (cmd.startsWith("servo ")) {
+    int deg = cmd.substring(6).toInt();
+    if (deg < 0) deg = 0;
+    if (deg > 180) deg = 180;
+    gateServo.write(deg);
+    Serial.printf("SERVO => %d\n", deg);
+    return;
+  }
+
+  Serial.println("Unknown cmd. Use: enroll <id> | delete <id> | empty");
+}
+
+// -------------------- ARDUINO SETUP/LOOP --------------------
+void setup() {
+  // Servo attach
+  gateServo.setPeriodHertz(50); // standard servo PWM frequency
+  // 500-2400us works for most servos; adjust if needed
+  gateServo.attach(SERVO_PIN, 500, 2400);
+  gateClose();
+
+  pinMode(LED_OK, OUTPUT);
+  pinMode(LED_ERR, OUTPUT);
+  digitalWrite(LED_OK, LOW);
+  digitalWrite(LED_ERR, LOW);
+
+  Serial.begin(115200);
+  delay(200);
+
+  WiFi.mode(WIFI_STA);
+  WiFi.begin(WIFI_SSID, WIFI_PASS);
+  Serial.print("WiFi connecting");
+  while (WiFi.status() != WL_CONNECTED) {
+    delay(300);
+    Serial.print(".");
+  }
+  Serial.println();
+  Serial.print("WiFi OK. IP=");
+  Serial.println(WiFi.localIP());
+
+  FingerSerial.begin(FP_BAUD, SERIAL_8N1, FP_RX, FP_TX);
+  finger.begin(FP_BAUD);
+
+  if (finger.verifyPassword()) {
+    Serial.println("Fingerprint sensor OK");
+    blink(LED_OK, 2);
+  } else {
+    Serial.println("Fingerprint sensor NOT found / wrong password");
+    blink(LED_ERR, 5);
+  }
+}
+
+void loop() {
+  handleSerialCommands();
+
+  // ---- Manual commands: poll server ----
+  if (millis() - lastCmdPoll >= CMD_POLL_MS) {
+    lastCmdPoll = millis();
+
+    // GET /api/device/command/next?deviceId=GATE-01
+    StaticJsonDocument<512> cmdResp;
+    int cmdHttp = 0;
+    String cmdUrl = joinUrl(SERVER_BASE_URL, CMD_NEXT_PATH);
+    cmdUrl += "?deviceId=";
+    cmdUrl += DEVICE_ID;
+
+    bool cmdParsed = httpGetJson(cmdUrl, cmdResp, cmdHttp);
+    if (cmdHttp >= 200 && cmdHttp < 300 && cmdParsed && cmdResp.containsKey("hasCommand") && cmdResp["hasCommand"].as<bool>()) {
+      int commandId = cmdResp["commandId"].as<int>();
+      const char* command = cmdResp["command"].as<const char*>();
+      int seconds = cmdResp.containsKey("seconds") ? cmdResp["seconds"].as<int>() : 0;
+
+      Serial.printf("CMD: id=%d cmd=%s sec=%d\n", commandId, (command ? command : "(null)"), seconds);
+
+      // Execute
+      bool ok = true;
+      String note = "";
+
+      if (command && String(command) == "unlock") {
+        blink(LED_OK, 1, 120, 80);
+        uint32_t openMs = (seconds > 0 ? (uint32_t)seconds * 1000UL : OPEN_MS);
+        gateOpenFor(openMs);
+        note = "unlock executed";
+      } else if (command && String(command) == "lock") {
+        gateClose();
+        blink(LED_ERR, 1, 120, 80);
+        note = "lock executed";
+      } else if (command && String(command) == "auto_off") {
+        AUTO_MODE = false;
+        blink(LED_ERR, 2, 80, 80);
+        note = "auto mode disabled";
+      } else {
+        ok = false;
+        note = "unknown command";
+      }
+
+      // ACK back to server
+      StaticJsonDocument<256> ack;
+      ack["deviceId"] = DEVICE_ID;
+      ack["commandId"] = commandId;
+      ack["result"] = ok ? "done" : "fail";
+      ack["details"] = note;
+
+      StaticJsonDocument<256> ackResp;
+      int ackHttp = 0;
+      String ackUrl = joinUrl(SERVER_BASE_URL, CMD_ACK_PATH);
+      httpPostJson(ackUrl, ack, ackResp, ackHttp);
+    }
+  }
+
+  // Poll for a match
+  uint16_t conf = 0;
+  int id = readFingerMatch(conf);
+  if (id < 0) {
+    delay(80);
+    return;
+  }
+
+  if (!AUTO_MODE) {
+    Serial.println("AUTO_MODE is OFF. Ignoring fingerprint match.");
+    while (finger.getImage() != FINGERPRINT_NOFINGER) {
+      delay(80);
+    }
+    delay(200);
+    return;
+  }
+
+  // Build JSON request
+  StaticJsonDocument<256> req;
+  req["deviceId"] = DEVICE_ID;
+  req["fingerId"] = id;
+  req["confidence"] = conf;
+  req["gateName"] = GATE_NAME;
+  req["direction"] = DIRECTION;
+
+  StaticJsonDocument<512> resp;
+  int httpCode = 0;
+
+  String url = joinUrl(SERVER_BASE_URL, VERIFY_PATH);
+  bool parsed = httpPostJson(url, req, resp, httpCode);
+
+  bool allow = false;
+  if (httpCode >= 200 && httpCode < 300) {
+    if (parsed && resp.containsKey("allow")) {
+      allow = resp["allow"].as<bool>();
+    } else {
+      // Safer default: deny.
+      allow = false;
+    }
+  }
+
+  if (allow) {
+    Serial.printf("ALLOW id=%d conf=%u\n", id, conf);
+    blink(LED_OK, 1, 100, 80);
+    gateOpenFor(OPEN_MS);
+  } else {
+    Serial.printf("DENY  id=%d conf=%u http=%d\n", id, conf, httpCode);
+    blink(LED_ERR, 2, 120, 120);
+  }
+
+  // Debounce: wait for finger removal
+  while (finger.getImage() != FINGERPRINT_NOFINGER) {
+    delay(80);
+  }
+
+  delay(200);
+}

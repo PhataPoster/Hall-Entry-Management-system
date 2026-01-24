@@ -28,7 +28,10 @@ if (!app.Environment.IsDevelopment())
     app.UseHsts();
 }
 
-app.UseHttpsRedirection();
+if (!app.Environment.IsDevelopment())
+{
+    app.UseHttpsRedirection();
+}
 app.UseStaticFiles();
 
 app.UseRouting();
@@ -37,6 +40,9 @@ app.UseRouting();
 app.UseSession();
 
 app.UseAuthorization();
+
+// Attribute-routed controllers (e.g., /api/device/*)
+app.MapControllers();
 
 // Default route -> Login
 app.MapControllerRoute(

@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("HallEntryManagement")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+b18ab8d7e77f928185a2a080df8290c1ab28d400")]
 [assembly: System.Reflection.AssemblyProductAttribute("HallEntryManagement")]
 [assembly: System.Reflection.AssemblyTitleAttribute("HallEntryManagement")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

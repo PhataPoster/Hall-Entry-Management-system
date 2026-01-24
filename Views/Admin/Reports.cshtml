@@ -50,22 +50,30 @@
     </div>
 
     <!-- Summary cards -->
-    <div class="grid grid-cols-2 md:grid-cols-4 gap-3 mb-4">
+    <div class="grid grid-cols-2 md:grid-cols-6 gap-3 mb-4">
         <div class="bg-slate-50 rounded-lg p-3">
             <div class="text-[11px] text-slate-500">Total Entries</div>
             <div class="mt-1 text-lg font-semibold">@Model.TotalEntries</div>
         </div>
         <div class="bg-slate-50 rounded-lg p-3">
-            <div class="text-[11px] text-slate-500">Unique Students</div>
-            <div class="mt-1 text-lg font-semibold">@Model.UniqueStudents</div>
+            <div class="text-[11px] text-slate-500">Student Entries</div>
+            <div class="mt-1 text-lg font-semibold">@Model.StudentEntries</div>
         </div>
         <div class="bg-slate-50 rounded-lg p-3">
             <div class="text-[11px] text-slate-500">Staff Entries</div>
             <div class="mt-1 text-lg font-semibold">@Model.StaffEntries</div>
         </div>
         <div class="bg-slate-50 rounded-lg p-3">
+            <div class="text-[11px] text-slate-500">Provost Entries</div>
+            <div class="mt-1 text-lg font-semibold">@Model.ProvostEntries</div>
+        </div>
+        <div class="bg-slate-50 rounded-lg p-3">
+            <div class="text-[11px] text-slate-500">Unique Students</div>
+            <div class="mt-1 text-lg font-semibold">@Model.UniqueStudentsEntries</div>
+        </div>
+        <div class="bg-slate-50 rounded-lg p-3">
             <div class="text-[11px] text-slate-500">Failed Attempts</div>
-            <div class="mt-1 text-lg font-semibold text-red-600">@Model.FailedAttempts</div>
+            <div class="mt-1 text-lg font-semibold text-red-600">@Model.FailedEntryAttempts</div>
         </div>
     </div>
 
@@ -128,22 +136,30 @@
     </div>
 
     <!-- Summary cards -->
-    <div class="grid grid-cols-2 md:grid-cols-4 gap-3 mb-4">
+    <div class="grid grid-cols-2 md:grid-cols-6 gap-3 mb-4">
         <div class="bg-green-50 rounded-lg p-3">
             <div class="text-[11px] text-slate-500">Total Exits</div>
             <div class="mt-1 text-lg font-semibold text-green-700">@Model.TotalExits</div>
         </div>
         <div class="bg-slate-50 rounded-lg p-3">
             <div class="text-[11px] text-slate-500">Student Exits</div>
-            <div class="mt-1 text-lg font-semibold">@(Model.RangeExits.Count(e => e.UserType == "Student"))</div>
+            <div class="mt-1 text-lg font-semibold">@Model.StudentExits</div>
         </div>
         <div class="bg-slate-50 rounded-lg p-3">
             <div class="text-[11px] text-slate-500">Staff Exits</div>
-            <div class="mt-1 text-lg font-semibold">@(Model.RangeExits.Count(e => e.UserType == "Staff"))</div>
+            <div class="mt-1 text-lg font-semibold">@Model.StaffExits</div>
         </div>
         <div class="bg-slate-50 rounded-lg p-3">
             <div class="text-[11px] text-slate-500">Provost Exits</div>
-            <div class="mt-1 text-lg font-semibold">@(Model.RangeExits.Count(e => e.UserType == "Provost"))</div>
+            <div class="mt-1 text-lg font-semibold">@Model.ProvostExits</div>
+        </div>
+        <div class="bg-slate-50 rounded-lg p-3">
+            <div class="text-[11px] text-slate-500">Unique Students</div>
+            <div class="mt-1 text-lg font-semibold">@Model.UniqueStudentsExits</div>
+        </div>
+        <div class="bg-slate-50 rounded-lg p-3">
+            <div class="text-[11px] text-slate-500">Failed Attempts</div>
+            <div class="mt-1 text-lg font-semibold text-red-600">@Model.FailedExitAttempts</div>
         </div>
     </div>
 

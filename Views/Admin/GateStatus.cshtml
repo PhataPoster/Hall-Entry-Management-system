@@ -1,8 +1,32 @@
-@model IEnumerable<HallEntryManagement.Models.GateControlLog>
+@model HallEntryManagement.Models.GateStatusViewModel
 @{
     ViewData["Title"] = "Gate Status";
-    var lastAction = Model.FirstOrDefault();
-    var lastUnlock = Model.FirstOrDefault(x => x.Action.Contains("Unlock"));
+    var lastAction = Model.RecentEvents.FirstOrDefault();
+    var lastUnlock = Model.RecentEvents.FirstOrDefault(x => x.Action.Contains("Unlock"));
+    var lastDeny = Model.RecentEvents.FirstOrDefault(x => x.Action.Contains("Deny"));
+
+    var isUnlocked = string.Equals(Model.StatusLabel, "Unlocked", StringComparison.OrdinalIgnoreCase);
+}
+
+@{
+    var toastType = TempData["Error"] != null ? "error" : (TempData["Success"] != null ? "success" : null);
+    var toastMessage = (TempData["Error"] ?? TempData["Success"])?.ToString();
+}
+
+@if (!string.IsNullOrWhiteSpace(toastType) && !string.IsNullOrWhiteSpace(toastMessage))
+{
+    <div id="toast"
+         data-type="@toastType"
+         class="fixed top-4 right-4 z-50 max-w-sm w-[92vw] sm:w-auto rounded-lg shadow-lg border px-4 py-3 text-sm opacity-0 translate-y-[-8px] transition duration-200">
+        <div class="flex items-start gap-3">
+            <div id="toastDot" class="mt-1.5 h-2.5 w-2.5 rounded-full"></div>
+            <div class="flex-1">
+                <div class="font-semibold" id="toastTitle"></div>
+                <div class="text-slate-600" id="toastMsg">@toastMessage</div>
+            </div>
+            <button type="button" id="toastClose" class="text-slate-400 hover:text-slate-600">✕</button>
+        </div>
+    </div>
 }
 
 <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3 mb-4">
@@ -15,7 +39,7 @@
         </p>
     </div>
     <div class="flex items-center gap-2 text-xs text-slate-500">
-        Last refresh: @DateTime.Now.ToString("HH:mm:ss")
+        Last refresh: @Model.GeneratedAt.ToString("HH:mm:ss")
     </div>
 </div>
 
@@ -27,26 +51,25 @@
         </h2>
         <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
             <div class="flex items-center gap-3">
-                <span class="inline-flex h-3 w-3 rounded-full bg-green-500"></span>
+                <span class="inline-flex h-3 w-3 rounded-full @(isUnlocked ? "bg-green-500" : "bg-red-500")"></span>
                 <div>
-                    <div class="text-sm font-semibold text-green-600">
-                        UNLOCKED
+                    <div class="text-sm font-semibold @(isUnlocked ? "text-green-600" : "text-red-600")">
+                        @Model.StatusLabel.ToUpperInvariant()
                     </div>
                     <div class="text-xs text-slate-500">
-                        Main Hall Gate
+                        @Model.GateName
                     </div>
                 </div>
             </div>
             <div class="text-xs text-slate-500">
-                Last automatic unlock:
-                @(lastUnlock != null ? lastUnlock.Time.ToString("HH:mm:ss") : "-")<br />
-                Last manual action:
-                @(lastAction != null ? lastAction.Time.ToString("HH:mm:ss") : "-")
+                Last unlock: @(Model.LastUnlockTime != null ? Model.LastUnlockTime.Value.ToString("HH:mm:ss") : "-")<br />
+                Last deny: @(Model.LastDenyTime != null ? Model.LastDenyTime.Value.ToString("HH:mm:ss") : "-")<br />
+                Last event: @(Model.LastEventTime != null ? Model.LastEventTime.Value.ToString("HH:mm:ss") : "-")
             </div>
         </div>
     </div>
 
-    <!-- Manual Controls (UI only; you will wire to ESP32 API later) -->
+    <!-- Manual Controls -->
     <div class="bg-white rounded-lg shadow-sm p-4">
         <h2 class="text-sm font-semibold text-slate-700 mb-3">
             Manual Controls
@@ -55,22 +78,31 @@
             Only Provost / Admin can perform manual actions. These will be logged.
         </p>
         <div class="space-y-2">
-            <button
-                class="w-full bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold py-2 rounded-lg"
-            >
-                Unlock Gate (3 seconds)
-            </button>
-            <button
-                class="w-full bg-red-600 hover:bg-red-700 text-white text-xs font-semibold py-2 rounded-lg"
-            >
-                Emergency Lock
-            </button>
-            <button
-                class="w-full bg-amber-500 hover:bg-amber-600 text-white text-xs font-semibold py-2 rounded-lg"
-            >
-                Disable Automatic Mode
-            </button>
+            <form asp-controller="Admin" asp-action="GateManualUnlock" method="post">
+                @Html.AntiForgeryToken()
+                <input type="hidden" name="seconds" value="3" />
+                <button type="submit" class="w-full bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold py-2 rounded-lg">
+                    Unlock Gate (3 seconds)
+                </button>
+            </form>
+
+            <form asp-controller="Admin" asp-action="GateEmergencyLock" method="post" data-confirm="Emergency Lock will force the gate to LOCK. Continue?">
+                @Html.AntiForgeryToken()
+                <button type="submit" class="w-full bg-red-600 hover:bg-red-700 text-white text-xs font-semibold py-2 rounded-lg">
+                    Emergency Lock
+                </button>
+            </form>
+
+            <form asp-controller="Admin" asp-action="GateDisableAutoMode" method="post" data-confirm="Disable Auto Mode will stop fingerprint auto-unlock on the device. Continue?">
+                @Html.AntiForgeryToken()
+                <button type="submit" class="w-full bg-amber-500 hover:bg-amber-600 text-white text-xs font-semibold py-2 rounded-lg">
+                    Disable Automatic Mode
+                </button>
+            </form>
         </div>
+        <p class="mt-3 text-[11px] text-slate-500">
+            Note: These buttons currently create server logs. To physically control the lock, connect them to your ESP32 (future step).
+        </p>
     </div>
 </section>
 
@@ -82,20 +114,20 @@
         </h2>
         <dl class="text-xs text-slate-600 space-y-1">
             <div class="flex justify-between">
-                <dt>Device IP:</dt>
-                <dd class="font-mono">192.168.1.50</dd>
+                <dt>Device API:</dt>
+                <dd class="font-mono">/api/device/verify</dd>
             </div>
             <div class="flex justify-between">
                 <dt>Status:</dt>
-                <dd class="text-emerald-600 font-semibold">Online</dd>
+                <dd class="text-slate-600 font-semibold">Depends on device</dd>
             </div>
             <div class="flex justify-between">
                 <dt>Last Ping:</dt>
-                <dd>@DateTime.Now.ToString("HH:mm:ss")</dd>
+                <dd class="font-mono">/api/device/ping</dd>
             </div>
             <div class="flex justify-between">
                 <dt>Firmware:</dt>
-                <dd>v1.0.0</dd>
+                <dd class="text-slate-500">(reported by device)</dd>
             </div>
         </dl>
     </div>
@@ -142,10 +174,10 @@
 <section class="bg-white rounded-lg shadow-sm">
     <div class="px-4 py-3 border-b border-slate-100 flex items-center justify-between">
         <div class="text-sm font-semibold text-slate-700">
-            Manual Gate Control Log
+            Gate Control Log
         </div>
         <div class="text-xs text-slate-500">
-            Last 10 manual actions
+            Last @Model.RecentEvents.Count events
         </div>
     </div>
     <div class="overflow-x-auto">
@@ -160,7 +192,7 @@
                 </tr>
             </thead>
             <tbody class="divide-y divide-slate-100">
-                @if (!Model.Any())
+                @if (!Model.RecentEvents.Any())
                 {
                     <tr>
                         <td colspan="5" class="px-3 py-4 text-center text-xs text-slate-500">
@@ -170,7 +202,7 @@
                 }
                 else
                 {
-                    foreach (var a in Model)
+                    foreach (var a in Model.RecentEvents)
                     {
                         <tr class="hover:bg-slate-50">
                             <td class="px-3 py-2">
@@ -195,3 +227,70 @@
         </table>
     </div>
 </section>
+
+@section Scripts {
+    <script>
+        (function () {
+            // Confirm prompts + prevent double-submit
+            document.querySelectorAll('form[data-confirm]').forEach(function (form) {
+                form.addEventListener('submit', function (e) {
+                    var msg = form.getAttribute('data-confirm');
+                    if (msg && !confirm(msg)) {
+                        e.preventDefault();
+                        return;
+                    }
+                    var btn = form.querySelector('button[type="submit"]');
+                    if (btn) {
+                        btn.disabled = true;
+                        btn.classList.add('opacity-70', 'cursor-not-allowed');
+                    }
+                });
+            });
+            document.querySelectorAll('form:not([data-confirm])').forEach(function (form) {
+                form.addEventListener('submit', function () {
+                    var btn = form.querySelector('button[type="submit"]');
+                    if (btn) {
+                        btn.disabled = true;
+                        btn.classList.add('opacity-70', 'cursor-not-allowed');
+                    }
+                });
+            });
+
+            // Toast
+            var toast = document.getElementById('toast');
+            if (!toast) return;
+
+            var type = toast.getAttribute('data-type');
+            var dot = document.getElementById('toastDot');
+            var title = document.getElementById('toastTitle');
+            var closeBtn = document.getElementById('toastClose');
+
+            if (type === 'error') {
+                toast.classList.add('bg-white', 'border-red-200');
+                dot.classList.add('bg-red-500');
+                title.textContent = 'Action failed';
+            } else {
+                toast.classList.add('bg-white', 'border-emerald-200');
+                dot.classList.add('bg-emerald-500');
+                title.textContent = 'Action sent';
+            }
+
+            function show() {
+                requestAnimationFrame(function () {
+                    toast.classList.remove('opacity-0', 'translate-y-[-8px]');
+                    toast.classList.add('opacity-100', 'translate-y-0');
+                });
+            }
+
+            function hide() {
+                toast.classList.remove('opacity-100', 'translate-y-0');
+                toast.classList.add('opacity-0', 'translate-y-[-8px]');
+                setTimeout(function () { toast.remove(); }, 250);
+            }
+
+            if (closeBtn) closeBtn.addEventListener('click', hide);
+            show();
+            setTimeout(hide, 3000);
+        })();
+    </script>
+}

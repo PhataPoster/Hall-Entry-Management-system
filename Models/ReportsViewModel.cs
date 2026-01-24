@@ -12,9 +12,17 @@ namespace HallEntryManagement.Models
         public IList<HallExitLog> RangeExits { get; set; } = new List<HallExitLog>();
 
         public int TotalEntries { get; set; }
-        public int TotalExits { get; set; }
-        public int UniqueStudents { get; set; }
+        public int StudentEntries { get; set; }
         public int StaffEntries { get; set; }
-        public int FailedAttempts { get; set; }
+        public int ProvostEntries { get; set; }
+        public int UniqueStudentsEntries { get; set; }
+        public int FailedEntryAttempts { get; set; }
+
+        public int TotalExits { get; set; }
+        public int StudentExits { get; set; }
+        public int StaffExits { get; set; }
+        public int ProvostExits { get; set; }
+        public int UniqueStudentsExits { get; set; }
+        public int FailedExitAttempts { get; set; }
     }
 }

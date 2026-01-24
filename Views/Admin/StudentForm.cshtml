@@ -137,6 +137,22 @@
             <input asp-for="Mobile" placeholder="e.g., 01712345678"
                 class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500" />
         </div>
+
+        <div class="md:col-span-2">
+            <label asp-for="FingerprintTemplate" class="block text-xs font-medium text-slate-600 mb-1">Fingerprint Sensor Slot ID</label>
+            <div class="flex flex-col sm:flex-row gap-2">
+                <input asp-for="FingerprintTemplate" placeholder="e.g., 12 or SENSOR_ID:12"
+                       class="w-full sm:flex-1 rounded-lg border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500" />
+                <button type="button"
+                        id="fpCaptureBtn"
+                        data-device-id="GATE-01"
+                        class="shrink-0 px-3 py-2 rounded-lg border border-slate-300 text-slate-700 text-sm hover:bg-slate-50">
+                    Enroll & Capture
+                </button>
+            </div>
+            <div id="fpCaptureStatus" class="mt-1 text-[11px] text-slate-500"></div>
+            <p class="mt-1 text-[11px] text-slate-400">This will enroll a NEW finger slot on the device, then fill the slot ID here.</p>
+        </div>
     </div>
     <!-- Photo Upload -->
     <div class="border-t border-slate-100 pt-4">
@@ -276,5 +292,107 @@
         function openFingerprintEnroll() {
             window.open('@Url.Action("FingerprintEnroll", "Admin")', 'FingerprintEnroll', 'width=900,height=700,resizable=yes,scrollbars=yes');
         }
+
+
+        // Enroll a new finger on the device and capture the assigned slot ID
+        (function () {
+            var btn = document.getElementById('fpCaptureBtn');
+            var statusEl = document.getElementById('fpCaptureStatus');
+            var input = document.querySelector('input[name="FingerprintTemplate"]');
+            if (!btn || !statusEl || !input) return;
+
+            function setStatus(text, kind) {
+                statusEl.textContent = text || '';
+                statusEl.className = 'mt-1 text-[11px] ' + (kind === 'ok'
+                    ? 'text-emerald-700'
+                    : (kind === 'err' ? 'text-red-700' : 'text-slate-500'));
+            }
+
+            btn.addEventListener('click', function () {
+                var deviceId = btn.getAttribute('data-device-id') || 'GATE-01';
+                var start = Date.now();
+                btn.disabled = true;
+                btn.classList.add('opacity-70', 'cursor-not-allowed');
+                setStatus('Starting enrollment... keep your finger ready.', '');
+
+                var tokenEl = document.querySelector('input[name="__RequestVerificationToken"]');
+                var token = tokenEl ? tokenEl.value : null;
+
+                if (!token) {
+                    btn.disabled = false;
+                    btn.classList.remove('opacity-70', 'cursor-not-allowed');
+                    setStatus('Security token missing. Refresh the page and try again.', 'err');
+                    return;
+                }
+
+                fetch('@Url.Action("StartDeviceEnroll", "Admin")', {
+                    method: 'POST',
+                    credentials: 'same-origin',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'RequestVerificationToken': token
+                    },
+                    body: JSON.stringify({ deviceId: deviceId })
+                })
+                    .then(function (r) { return r.json(); })
+                    .then(function (startResp) {
+                        if (!startResp || !startResp.success || !startResp.commandId || !startResp.fingerId) {
+                            throw new Error((startResp && startResp.message) ? startResp.message : 'Failed to start enrollment');
+                        }
+
+                        var commandId = startResp.commandId;
+                        var fingerId = startResp.fingerId;
+                        setStatus('Enroll slot #' + fingerId + ': place finger, remove, place same finger again...', '');
+
+                        function poll() {
+                            var elapsed = Date.now() - start;
+                            if (elapsed > 60000) {
+                                btn.disabled = false;
+                                btn.classList.remove('opacity-70', 'cursor-not-allowed');
+                                setStatus('Timed out. Try again and follow the sensor prompts.', 'err');
+                                return;
+                            }
+
+                            fetch('@Url.Action("DeviceEnrollStatus", "Admin")' + '?commandId=' + encodeURIComponent(commandId) + '&_=' + Date.now(), {
+                                credentials: 'same-origin'
+                            })
+                                .then(function (r) { return r.json(); })
+                                .then(function (st) {
+                                    if (!st || !st.success) {
+                                        setTimeout(poll, 800);
+                                        return;
+                                    }
+
+                                    if (st.state === 'd') {
+                                        input.value = String(fingerId);
+                                        setStatus('Enroll OK. Captured slot ID: ' + fingerId, 'ok');
+                                        btn.disabled = false;
+                                        btn.classList.remove('opacity-70', 'cursor-not-allowed');
+                                        return;
+                                    }
+
+                                    if (st.state === 'f') {
+                                        btn.disabled = false;
+                                        btn.classList.remove('opacity-70', 'cursor-not-allowed');
+                                        setStatus('Enroll failed: ' + (st.note || 'unknown error') + '. Try again.', 'err');
+                                        return;
+                                    }
+
+                                    setTimeout(poll, 800);
+                                })
+                                .catch(function () {
+                                    setTimeout(poll, 1000);
+                                });
+                        }
+
+                        poll();
+                    })
+                    .catch(function (e) {
+                        btn.disabled = false;
+                        btn.classList.remove('opacity-70', 'cursor-not-allowed');
+                        setStatus('Could not start enrollment: ' + (e && e.message ? e.message : 'error'), 'err');
+                    });
+            });
+        })();
     </script>
 }

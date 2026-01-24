@@ -7,6 +7,7 @@ using Microsoft.EntityFrameworkCore;
 using System;
 using System.IO;
 using System.Linq;
+using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 namespace HallEntryManagement.Controllers
 {
@@ -14,6 +15,8 @@ namespace HallEntryManagement.Controllers
     {
         private readonly ApplicationDbContext _context;
         private readonly IWebHostEnvironment _env;
+
+        public sealed record StartDeviceEnrollRequest(string? DeviceId);
 
         public AdminController(ApplicationDbContext context, IWebHostEnvironment env)
         {
@@ -61,10 +64,26 @@ namespace HallEntryManagement.Controllers
                 .Take(10)
                 .ToList();
 
-            // Gate status from last action
-            var lastGate = _context.GateControlLogs
+            // Gate status: default Locked; show Unlocked only briefly after an unlock event.
+            var gateEvents = _context.GateControlLogs
                 .OrderByDescending(g => g.Time)
-                .FirstOrDefault();
+                .Take(20)
+                .ToList();
+
+            var lastGate = gateEvents.FirstOrDefault();
+            var lastUnlock = gateEvents.FirstOrDefault(x => x.Action.Contains("Unlock"));
+            var lastLockOrDeny = gateEvents.FirstOrDefault(x => x.Action.Contains("Lock") || x.Action.Contains("Deny"));
+
+            var unlockWindow = TimeSpan.FromSeconds(6);
+            var now = DateTime.Now;
+
+            var gateStatus = "Locked";
+            if (lastUnlock is not null
+                && (now - lastUnlock.Time) <= unlockWindow
+                && (lastLockOrDeny is null || lastLockOrDeny.Time < lastUnlock.Time))
+            {
+                gateStatus = "Unlocked";
+            }
 
             var vm = new Models.DashboardViewModel
             {
@@ -81,8 +100,9 @@ namespace HallEntryManagement.Controllers
 
             if (lastGate != null)
             {
-                vm.GateStatusLabel = lastGate.Action;
-                vm.GateStatusTime = lastGate.Time.ToString("g");
+                vm.GateStatusLabel = gateStatus;
+                var time = gateStatus == "Unlocked" ? lastUnlock?.Time : lastLockOrDeny?.Time ?? lastGate.Time;
+                vm.GateStatusTime = time?.ToString("g") ?? lastGate.Time.ToString("g");
             }
 
             return View(vm);
@@ -90,6 +110,203 @@ namespace HallEntryManagement.Controllers
         private bool IsLoggedIn()
         {
             return !string.IsNullOrEmpty(HttpContext.Session.GetString("UserEmail"));
+        }
+
+        private static System.Collections.Generic.Dictionary<string, string> ParseMeta(string remarks)
+        {
+            var dict = new System.Collections.Generic.Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
+            if (string.IsNullOrWhiteSpace(remarks))
+                return dict;
+
+            var parts = remarks.Split(';', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
+            foreach (var part in parts)
+            {
+                var idx = part.IndexOf('=');
+                if (idx <= 0 || idx >= part.Length - 1)
+                    continue;
+                var key = part.Substring(0, idx).Trim();
+                var value = part.Substring(idx + 1).Trim();
+                if (key.Length == 0) continue;
+                dict[key] = value;
+            }
+
+            return dict;
+        }
+
+        private static int? TryParseFingerprintSlot(string? value)
+        {
+            if (string.IsNullOrWhiteSpace(value))
+                return null;
+
+            var s = value.Trim();
+            if (int.TryParse(s, out var direct))
+                return direct;
+
+            // Accept formats like SENSOR_ID:12 or SENSOR:12
+            var idx = s.LastIndexOf(':');
+            if (idx >= 0 && idx < s.Length - 1)
+            {
+                var tail = s.Substring(idx + 1).Trim();
+                if (int.TryParse(tail, out var parsedTail))
+                    return parsedTail;
+            }
+
+            // Last-resort: extract digits
+            var m = Regex.Match(s, "(\\d+)(?!.*\\d)");
+            if (m.Success && int.TryParse(m.Value, out var parsed))
+                return parsed;
+
+            return null;
+        }
+
+        private async Task<int> GetNextFingerprintSlotAsync()
+        {
+            var max = 0;
+
+            var studentSlots = await _context.Students.AsNoTracking().Select(s => s.FingerprintTemplate).ToListAsync();
+            foreach (var t in studentSlots)
+            {
+                var slot = TryParseFingerprintSlot(t);
+                if (slot.HasValue && slot.Value > max) max = slot.Value;
+            }
+
+            var staffSlots = await _context.Staff.AsNoTracking().Select(s => s.FingerprintTemplate).ToListAsync();
+            foreach (var t in staffSlots)
+            {
+                var slot = TryParseFingerprintSlot(t);
+                if (slot.HasValue && slot.Value > max) max = slot.Value;
+            }
+
+            var provostSlots = await _context.Provosts.AsNoTracking().Select(p => p.FingerprintTemplate).ToListAsync();
+            foreach (var t in provostSlots)
+            {
+                var slot = TryParseFingerprintSlot(t);
+                if (slot.HasValue && slot.Value > max) max = slot.Value;
+            }
+
+            return max + 1;
+        }
+
+        // Start enrollment on the ESP32 by pushing a queued command into GateControlLogs.
+        // The device will receive cmd=enroll with fid=<slot>, execute enrollment, then ACK back.
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> StartDeviceEnroll([FromBody] StartDeviceEnrollRequest? request)
+        {
+            if (!IsLoggedIn())
+                return Unauthorized(new { success = false, message = "Not logged in" });
+
+            var deviceId = request?.DeviceId ?? "GATE-01";
+            deviceId = string.IsNullOrWhiteSpace(deviceId) ? "GATE-01" : deviceId.Trim();
+
+            var nextSlot = await GetNextFingerprintSlotAsync();
+            if (nextSlot <= 0)
+                return BadRequest(new { success = false, message = "Invalid slot" });
+
+            // Keep remarks short (<=255)
+            var remarks = $"dev={deviceId};cmd=enroll;fid={nextSlot};st=p";
+            var who = HttpContext.Session.GetString("UserEmail") ?? "Admin";
+
+            var log = new GateControlLog
+            {
+                Time = DateTime.Now,
+                UserName = who,
+                UserRole = "Admin",
+                Action = "Enroll Fingerprint",
+                Remarks = remarks
+            };
+
+            _context.GateControlLogs.Add(log);
+            await _context.SaveChangesAsync();
+
+            return Ok(new { success = true, deviceId, commandId = log.Id, fingerId = nextSlot });
+        }
+
+        // Poll enrollment command status.
+        // st: p=pending, s=sent, d=done, f=fail
+        [HttpGet]
+        public async Task<IActionResult> DeviceEnrollStatus(int commandId)
+        {
+            if (!IsLoggedIn())
+                return Unauthorized(new { success = false, message = "Not logged in" });
+
+            if (commandId <= 0)
+                return BadRequest(new { success = false, message = "commandId is required" });
+
+            var log = await _context.GateControlLogs.AsNoTracking().FirstOrDefaultAsync(g => g.Id == commandId);
+            if (log is null)
+                return NotFound(new { success = false, message = "Command not found" });
+
+            var meta = ParseMeta(log.Remarks ?? string.Empty);
+            meta.TryGetValue("st", out var st);
+            meta.TryGetValue("note", out var note);
+            meta.TryGetValue("fid", out var fidRaw);
+            if (string.IsNullOrWhiteSpace(fidRaw)) meta.TryGetValue("fingerId", out fidRaw);
+
+            int? fid = null;
+            if (int.TryParse(fidRaw, out var parsed)) fid = parsed;
+
+            return Ok(new
+            {
+                success = true,
+                commandId,
+                state = string.IsNullOrWhiteSpace(st) ? null : st,
+                fingerId = fid,
+                note,
+                time = log.Time,
+                action = log.Action
+            });
+        }
+
+        // Returns the most recent fingerprint match event coming from the ESP32 device.
+        // This enables the admin UI to "capture" the sensor slot ID and save it to the user record.
+        // Looks for GateControlLogs.Remarks like: device=GATE-01; fingerId=12; conf=85; ...
+        [HttpGet]
+        public async Task<IActionResult> DeviceLastCapture(string deviceId = "GATE-01")
+        {
+            if (!IsLoggedIn())
+                return Unauthorized(new { success = false, message = "Not logged in" });
+
+            if (string.IsNullOrWhiteSpace(deviceId))
+                return BadRequest(new { success = false, message = "deviceId is required" });
+
+            deviceId = deviceId.Trim();
+
+            var last = await _context.GateControlLogs
+                .OrderByDescending(g => g.Time)
+                .FirstOrDefaultAsync(g => g.Remarks != null
+                    && g.Remarks.Contains($"device={deviceId}")
+                    && g.Remarks.Contains("fingerId="));
+
+            if (last is null)
+                return Ok(new { success = true, hasCapture = false, message = "No capture yet" });
+
+            var meta = ParseMeta(last.Remarks ?? string.Empty);
+
+            int? fingerId = null;
+            int? confidence = null;
+            if (meta.TryGetValue("fingerId", out var fidRaw) && int.TryParse(fidRaw, out var fid))
+                fingerId = fid;
+            if (meta.TryGetValue("conf", out var confRaw) && int.TryParse(confRaw, out var conf))
+                confidence = conf;
+
+            bool? allow = null;
+            if (!string.IsNullOrWhiteSpace(last.Action))
+            {
+                if (last.Action.Contains("Unlock", StringComparison.OrdinalIgnoreCase)) allow = true;
+                else if (last.Action.Contains("Deny", StringComparison.OrdinalIgnoreCase)) allow = false;
+            }
+
+            return Ok(new
+            {
+                success = true,
+                hasCapture = true,
+                fingerId,
+                confidence,
+                allow,
+                time = last.Time,
+                action = last.Action
+            });
         }
         // ===== STUDENTS =====
 
@@ -516,10 +733,22 @@ namespace HallEntryManagement.Controllers
                 .ToListAsync();
 
             int totalEntries = rangeEntries.Count;
-            int totalExits = rangeExits.Count;
+            int studentEntries = rangeEntries.Count(l => l.UserType == "Student");
             int staffEntries = rangeEntries.Count(l => l.UserType == "Staff");
-            int failedAttempts = rangeEntries.Count(l => l.Result == "Failed");
-            int uniqueStudents = rangeEntries
+            int provostEntries = rangeEntries.Count(l => l.UserType == "Provost");
+            int failedEntryAttempts = rangeEntries.Count(l => l.Result == "Failed");
+            int uniqueStudentsEntries = rangeEntries
+                .Where(l => l.UserType == "Student")
+                .Select(l => l.UserId)
+                .Distinct()
+                .Count();
+
+            int totalExits = rangeExits.Count;
+            int studentExits = rangeExits.Count(l => l.UserType == "Student");
+            int staffExits = rangeExits.Count(l => l.UserType == "Staff");
+            int provostExits = rangeExits.Count(l => l.UserType == "Provost");
+            int failedExitAttempts = rangeExits.Count(l => l.Result == "Failed");
+            int uniqueStudentsExits = rangeExits
                 .Where(l => l.UserType == "Student")
                 .Select(l => l.UserId)
                 .Distinct()
@@ -532,10 +761,17 @@ namespace HallEntryManagement.Controllers
                 RangeEntries = rangeEntries,
                 RangeExits = rangeExits,
                 TotalEntries = totalEntries,
-                TotalExits = totalExits,
+                StudentEntries = studentEntries,
                 StaffEntries = staffEntries,
-                FailedAttempts = failedAttempts,
-                UniqueStudents = uniqueStudents
+                ProvostEntries = provostEntries,
+                UniqueStudentsEntries = uniqueStudentsEntries,
+                FailedEntryAttempts = failedEntryAttempts,
+                TotalExits = totalExits,
+                StudentExits = studentExits,
+                StaffExits = staffExits,
+                ProvostExits = provostExits,
+                UniqueStudentsExits = uniqueStudentsExits,
+                FailedExitAttempts = failedExitAttempts
             };
 
             return View(vm);
@@ -559,12 +795,141 @@ namespace HallEntryManagement.Controllers
         {
             if (!IsLoggedIn())
                 return RedirectToAction("Login", "Account");
-            var recentActions = await _context.GateControlLogs
+
+            var recentEvents = await _context.GateControlLogs
                 .OrderByDescending(g => g.Time)
-                .Take(10)
+                .Take(50)
                 .ToListAsync();
 
-            return View(recentActions);
+            var lastEvent = recentEvents.FirstOrDefault();
+            var lastUnlock = recentEvents.FirstOrDefault(x => x.Action.Contains("Unlock"));
+            var lastDeny = recentEvents.FirstOrDefault(x => x.Action.Contains("Deny"));
+            var lastLock = recentEvents.FirstOrDefault(x => x.Action.Contains("Lock"));
+
+            // Default Locked; show Unlocked only briefly after a recent unlock event.
+            var unlockWindow = TimeSpan.FromSeconds(6);
+            var now = DateTime.Now;
+
+            var status = "Locked";
+            if (lastUnlock is not null
+                && (now - lastUnlock.Time) <= unlockWindow
+                && (lastLock is null || lastLock.Time < lastUnlock.Time)
+                && (lastDeny is null || lastDeny.Time < lastUnlock.Time))
+            {
+                status = "Unlocked";
+            }
+
+            var vm = new GateStatusViewModel
+            {
+                GateName = "Main Gate",
+                StatusLabel = status,
+                LastEventTime = lastEvent?.Time,
+                LastUnlockTime = lastUnlock?.Time,
+                LastDenyTime = lastDeny?.Time,
+                GeneratedAt = DateTime.Now,
+                RecentEvents = recentEvents
+            };
+
+            return View(vm);
+        }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> GateManualUnlock(int seconds = 3)
+        {
+            if (!IsLoggedIn())
+                return RedirectToAction("Login", "Account");
+
+            if (seconds < 1) seconds = 1;
+            if (seconds > 10) seconds = 10;
+
+            var userEmail = HttpContext.Session.GetString("UserEmail") ?? "Admin";
+            var userRole = HttpContext.Session.GetString("UserRole") ?? "Admin";
+
+            try
+            {
+                _context.GateControlLogs.Add(new GateControlLog
+                {
+                    Time = DateTime.Now,
+                    UserName = userEmail,
+                    UserRole = userRole,
+                    Action = $"Manual Unlock ({seconds}s)",
+                    Remarks = $"dev=GATE-01;cmd=unlock;sec={seconds};st=p"
+                });
+
+                await _context.SaveChangesAsync();
+                TempData["Success"] = "Unlock command sent.";
+                return RedirectToAction(nameof(GateStatus));
+            }
+            catch
+            {
+                TempData["Error"] = "Failed to send unlock command.";
+                return RedirectToAction(nameof(GateStatus));
+            }
+        }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> GateEmergencyLock()
+        {
+            if (!IsLoggedIn())
+                return RedirectToAction("Login", "Account");
+
+            var userEmail = HttpContext.Session.GetString("UserEmail") ?? "Admin";
+            var userRole = HttpContext.Session.GetString("UserRole") ?? "Admin";
+
+            try
+            {
+                _context.GateControlLogs.Add(new GateControlLog
+                {
+                    Time = DateTime.Now,
+                    UserName = userEmail,
+                    UserRole = userRole,
+                    Action = "Emergency Lock",
+                    Remarks = "dev=GATE-01;cmd=lock;st=p"
+                });
+
+                await _context.SaveChangesAsync();
+                TempData["Success"] = "Lock command sent.";
+                return RedirectToAction(nameof(GateStatus));
+            }
+            catch
+            {
+                TempData["Error"] = "Failed to send lock command.";
+                return RedirectToAction(nameof(GateStatus));
+            }
+        }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> GateDisableAutoMode()
+        {
+            if (!IsLoggedIn())
+                return RedirectToAction("Login", "Account");
+
+            var userEmail = HttpContext.Session.GetString("UserEmail") ?? "Admin";
+            var userRole = HttpContext.Session.GetString("UserRole") ?? "Admin";
+
+            try
+            {
+                _context.GateControlLogs.Add(new GateControlLog
+                {
+                    Time = DateTime.Now,
+                    UserName = userEmail,
+                    UserRole = userRole,
+                    Action = "Auto Mode Disabled",
+                    Remarks = "dev=GATE-01;cmd=auto_off;st=p"
+                });
+
+                await _context.SaveChangesAsync();
+                TempData["Success"] = "Auto mode disabled command sent.";
+                return RedirectToAction(nameof(GateStatus));
+            }
+            catch
+            {
+                TempData["Error"] = "Failed to send auto mode disable command.";
+                return RedirectToAction(nameof(GateStatus));
+            }
         }
 
         // ===== EXIT LOGGING =====
