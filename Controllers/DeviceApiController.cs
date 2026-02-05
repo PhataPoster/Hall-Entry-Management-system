@@ -65,7 +65,7 @@ public class DeviceApiController : ControllerBase
 
     // Device polls for manual commands created by the web UI.
     // Uses GateControlLogs as a lightweight command queue (no new DB table required).
-    // Remarks format: dev=<deviceId>;cmd=<unlock|lock|auto_off>;sec=<n>;st=<p|s|d|f>
+    // Remarks format: dev=<deviceId>;cmd=<unlock|lock|auto_off|auto_on>;sec=<n>;st=<p|s|d|f>
     [HttpGet("command/next")]
     public async Task<IActionResult> NextCommand([FromQuery] string deviceId)
     {
@@ -192,45 +192,50 @@ public class DeviceApiController : ControllerBase
             return BadRequest(new { success = false, message = "Invalid request" });
 
         var gateName = string.IsNullOrWhiteSpace(request.GateName) ? "Main Gate" : request.GateName.Trim();
-
-        var requestedDirection = (request.Direction ?? "auto").Trim().ToLowerInvariant();
-        if (requestedDirection != "entry" && requestedDirection != "exit" && requestedDirection != "auto")
-            requestedDirection = "auto";
+        var requestedDirection = (request.Direction ?? string.Empty).Trim().ToLowerInvariant();
 
         var match = await FindUserByFingerIdAsync(request.FingerId);
         var allow = match is not null;
 
-        var effectiveDirection = requestedDirection;
-        if (effectiveDirection == "auto")
+        var effectiveDirection = "entry";
+        if (allow)
         {
-            // If we can't identify the user, default to entry (still will be denied anyway).
-            if (match is null)
+            if (requestedDirection is "entry" or "exit")
             {
-                effectiveDirection = "entry";
+                effectiveDirection = requestedDirection;
             }
             else
             {
-                // If last successful event is an entry (more recent than last exit), next is exit; otherwise entry.
-                var userId = match.UserId;
-                var userType = match.UserType;
-
                 var lastEntry = await _context.HallEntryLogs
                     .AsNoTracking()
-                    .Where(l => l.UserId == userId && l.UserType == userType && l.Result == "Success")
+                    .Where(l => l.UserId == match!.UserId)
                     .OrderByDescending(l => l.EntryTime)
                     .Select(l => (DateTime?)l.EntryTime)
                     .FirstOrDefaultAsync();
 
                 var lastExit = await _context.HallExitLogs
                     .AsNoTracking()
-                    .Where(l => l.UserId == userId && l.UserType == userType && l.Result == "Success")
+                    .Where(l => l.UserId == match!.UserId)
                     .OrderByDescending(l => l.ExitTime)
                     .Select(l => (DateTime?)l.ExitTime)
                     .FirstOrDefaultAsync();
 
-                effectiveDirection = (lastEntry.HasValue && (!lastExit.HasValue || lastEntry.Value > lastExit.Value))
-                    ? "exit"
-                    : "entry";
+                if (lastEntry is null && lastExit is null)
+                {
+                    effectiveDirection = "entry";
+                }
+                else if (lastExit is null)
+                {
+                    effectiveDirection = "exit";
+                }
+                else if (lastEntry is null)
+                {
+                    effectiveDirection = "entry";
+                }
+                else
+                {
+                    effectiveDirection = lastEntry >= lastExit ? "exit" : "entry";
+                }
             }
         }
 
@@ -246,20 +251,8 @@ public class DeviceApiController : ControllerBase
 
         if (allow)
         {
-            // Prevent duplicate logs if the same finger is read repeatedly within a few seconds.
-            var now = DateTime.Now;
-            var duplicateWindow = TimeSpan.FromSeconds(3);
-
             if (effectiveDirection == "exit")
             {
-                var last = await _context.HallExitLogs
-                    .AsNoTracking()
-                    .Where(l => l.UserId == match!.UserId && l.UserType == match.UserType && l.Result == "Success")
-                    .OrderByDescending(l => l.ExitTime)
-                    .FirstOrDefaultAsync();
-
-                if (last is null || (now - last.ExitTime) > duplicateWindow)
-                {
                 _context.HallExitLogs.Add(new HallExitLog
                 {
                     UserId = match!.UserId,
@@ -267,22 +260,13 @@ public class DeviceApiController : ControllerBase
                     UserType = match.UserType,
                     HallName = match.HallName,
                     GateName = gateName,
-                    ExitTime = now,
+                    ExitTime = DateTime.Now,
                     FingerprintScore = request.Confidence,
                     Result = "Success"
                 });
-                }
             }
             else
             {
-                var last = await _context.HallEntryLogs
-                    .AsNoTracking()
-                    .Where(l => l.UserId == match!.UserId && l.UserType == match.UserType && l.Result == "Success")
-                    .OrderByDescending(l => l.EntryTime)
-                    .FirstOrDefaultAsync();
-
-                if (last is null || (now - last.EntryTime) > duplicateWindow)
-                {
                 _context.HallEntryLogs.Add(new HallEntryLog
                 {
                     UserId = match!.UserId,
@@ -290,11 +274,10 @@ public class DeviceApiController : ControllerBase
                     UserType = match.UserType,
                     HallName = match.HallName,
                     GateName = gateName,
-                    EntryTime = now,
+                    EntryTime = DateTime.Now,
                     FingerprintScore = request.Confidence,
                     Result = "Success"
                 });
-                }
             }
         }
 
@@ -332,22 +315,35 @@ public class DeviceApiController : ControllerBase
         var raw = fingerId.ToString();
         var legacy1 = $"SENSOR_ID:{fingerId}";
         var legacy2 = $"SENSOR:{fingerId}";
+        var pipe = $"|{fingerId}|";
 
         var student = await _context.Students
             .AsNoTracking()
-            .FirstOrDefaultAsync(s => s.FingerprintTemplate == raw || s.FingerprintTemplate == legacy1 || s.FingerprintTemplate == legacy2);
+            .FirstOrDefaultAsync(s => s.FingerprintTemplate != null
+                && (s.FingerprintTemplate == raw
+                    || s.FingerprintTemplate == legacy1
+                    || s.FingerprintTemplate == legacy2
+                    || s.FingerprintTemplate.Contains(pipe)));
         if (student is not null)
             return new UserMatch("Student", student.StudentId, student.Name, student.HallName);
 
         var staff = await _context.Staff
             .AsNoTracking()
-            .FirstOrDefaultAsync(s => s.FingerprintTemplate == raw || s.FingerprintTemplate == legacy1 || s.FingerprintTemplate == legacy2);
+            .FirstOrDefaultAsync(s => s.FingerprintTemplate != null
+                && (s.FingerprintTemplate == raw
+                    || s.FingerprintTemplate == legacy1
+                    || s.FingerprintTemplate == legacy2
+                    || s.FingerprintTemplate.Contains(pipe)));
         if (staff is not null)
             return new UserMatch("Staff", staff.StaffId, staff.Name, staff.HallName);
 
         var provost = await _context.Provosts
             .AsNoTracking()
-            .FirstOrDefaultAsync(p => p.FingerprintTemplate == raw || p.FingerprintTemplate == legacy1 || p.FingerprintTemplate == legacy2);
+            .FirstOrDefaultAsync(p => p.FingerprintTemplate != null
+                && (p.FingerprintTemplate == raw
+                    || p.FingerprintTemplate == legacy1
+                    || p.FingerprintTemplate == legacy2
+                    || p.FingerprintTemplate.Contains(pipe)));
         if (provost is not null)
             return new UserMatch("Provost", provost.Email, provost.Name, provost.HallName);
 

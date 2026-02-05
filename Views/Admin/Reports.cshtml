@@ -82,7 +82,7 @@
         <table class="min-w-full text-xs">
             <thead class="bg-slate-50 text-slate-500 uppercase">
                 <tr>
-                    <th class="px-3 py-2 text-left">Time</th>
+                    <th class="px-3 py-2 text-left">Date & Time</th>
                     <th class="px-3 py-2 text-left">User ID</th>
                     <th class="px-3 py-2 text-left">Name</th>
                     <th class="px-3 py-2 text-left">Type</th>
@@ -105,7 +105,7 @@
                     foreach (var e in Model.RangeEntries)
                     {
                         <tr class="hover:bg-slate-50">
-                            <td class="px-3 py-2">@e.EntryTime.ToString("HH:mm:ss")</td>
+                            <td class="px-3 py-2">@e.EntryTime.ToString("yyyy-MM-dd HH:mm:ss")</td>
                             <td class="px-3 py-2">@e.UserId</td>
                             <td class="px-3 py-2">@e.UserName</td>
                             <td class="px-3 py-2">@e.UserType</td>
@@ -168,7 +168,7 @@
         <table class="min-w-full text-xs">
             <thead class="bg-slate-50 text-slate-500 uppercase">
                 <tr>
-                    <th class="px-3 py-2 text-left">Time</th>
+                    <th class="px-3 py-2 text-left">Date & Time</th>
                     <th class="px-3 py-2 text-left">User ID</th>
                     <th class="px-3 py-2 text-left">Name</th>
                     <th class="px-3 py-2 text-left">Type</th>
@@ -191,7 +191,7 @@
                     foreach (var e in Model.RangeExits)
                     {
                         <tr class="hover:bg-slate-50">
-                            <td class="px-3 py-2">@e.ExitTime.ToString("HH:mm:ss")</td>
+                            <td class="px-3 py-2">@e.ExitTime.ToString("yyyy-MM-dd HH:mm:ss")</td>
                             <td class="px-3 py-2">@e.UserId</td>
                             <td class="px-3 py-2">@e.UserName</td>
                             <td class="px-3 py-2">@e.UserType</td>

@@ -13,6 +13,11 @@
     </div>
 </div>
 
+<div id="unauthBanner" class="hidden mb-4 rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-800">
+    <div class="font-semibold">Unauthorized fingerprint detected</div>
+    <div id="unauthBannerText" class="text-xs text-red-700 mt-0.5"></div>
+</div>
+
 <!-- Stats Cards -->
 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 mb-6">
     <div class="bg-white rounded-lg shadow-sm p-4">
@@ -75,16 +80,20 @@
             </div>
         </div>
 
-        <button
-            class="w-full mb-2 bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold py-2 rounded-lg"
-        >
-            Unlock Gate (3s)
-        </button>
-        <button
-            class="w-full bg-red-600 hover:bg-red-700 text-white text-sm font-semibold py-2 rounded-lg"
-        >
-            Emergency Lock
-        </button>
+        <form asp-controller="Admin" asp-action="GateManualUnlock" method="post" class="mb-2">
+            @Html.AntiForgeryToken()
+            <input type="hidden" name="seconds" value="3" />
+            <button type="submit" class="w-full bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold py-2 rounded-lg">
+                Unlock Gate (3s)
+            </button>
+        </form>
+
+        <form asp-controller="Admin" asp-action="GateEmergencyLock" method="post" data-confirm="Emergency Lock will force the gate to LOCK. Continue?">
+            @Html.AntiForgeryToken()
+            <button type="submit" class="w-full bg-red-600 hover:bg-red-700 text-white text-sm font-semibold py-2 rounded-lg">
+                Emergency Lock
+            </button>
+        </form>
     </section>
 </div>
 
@@ -138,3 +147,83 @@
         </table>
     </div>
 </section>
+
+@section Scripts {
+    <script>
+        (function () {
+            var banner = document.getElementById('unauthBanner');
+            var textEl = document.getElementById('unauthBannerText');
+            if (!banner || !textEl) return;
+
+            var lastId = @((int)(ViewBag.LastUnauthorizedId ?? 0));
+            var polling = false;
+            var hideTimer = null;
+            var hideAfterMs = 8000;
+            var ready = false;
+
+            function fmtTime(value) {
+                try {
+                    var d = new Date(value);
+                    if (!isNaN(d.getTime())) return d.toLocaleString();
+                } catch { }
+                return value;
+            }
+
+            function poll() {
+                if (!ready) return;
+                if (polling) return;
+                polling = true;
+
+                fetch('@Url.Action("LastUnauthorized", "Admin")' + '?afterId=' + encodeURIComponent(lastId) + '&_=' + Date.now(), {
+                    credentials: 'same-origin'
+                })
+                    .then(function (r) {
+                        if (r.status === 401) return null;
+                        return r.json();
+                    })
+                    .then(function (j) {
+                        if (!j || !j.success || !j.has) return;
+                        if (j.id && j.id > lastId) lastId = j.id;
+
+                        var gate = j.gateName || 'Main Gate';
+                        var dir = j.direction || 'entry';
+                        var finger = j.fingerId ? ('Finger ID: ' + j.fingerId) : '';
+                        var time = j.time ? fmtTime(j.time) : '';
+                        var detail = (time ? (time + ' — ') : '') + gate + ' (' + dir + ')' + (finger ? (' — ' + finger) : '');
+
+                        textEl.textContent = detail;
+                        banner.classList.remove('hidden');
+
+                        if (hideTimer) clearTimeout(hideTimer);
+                        hideTimer = setTimeout(function () {
+                            banner.classList.add('hidden');
+                        }, hideAfterMs);
+                    })
+                    .catch(function () { })
+                    .finally(function () {
+                        polling = false;
+                    });
+            }
+
+            // Initial silent sync: move cursor to the latest Deny log WITHOUT showing the banner.
+            // This prevents old notifications from appearing on refresh.
+            fetch('@Url.Action("LastUnauthorized", "Admin")' + '?afterId=0&_=' + Date.now(), {
+                credentials: 'same-origin'
+            })
+                .then(function (r) {
+                    if (r.status === 401) return null;
+                    return r.json();
+                })
+                .then(function (j) {
+                    if (j && j.success && j.has && j.id && j.id > lastId) {
+                        lastId = j.id;
+                    }
+                })
+                .catch(function () { })
+                .finally(function () {
+                    ready = true;
+                    setInterval(poll, 2000);
+                });
+        })();
+    </script>
+}

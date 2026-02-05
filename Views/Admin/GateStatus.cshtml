@@ -93,6 +93,13 @@
                 </button>
             </form>
 
+            <form asp-controller="Admin" asp-action="GateEnableAutoMode" method="post" data-confirm="Enable Auto Mode will allow fingerprint auto-unlock on the device. Continue?">
+                @Html.AntiForgeryToken()
+                <button type="submit" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold py-2 rounded-lg">
+                    Enable Automatic Mode
+                </button>
+            </form>
+
             <form asp-controller="Admin" asp-action="GateDisableAutoMode" method="post" data-confirm="Disable Auto Mode will stop fingerprint auto-unlock on the device. Continue?">
                 @Html.AntiForgeryToken()
                 <button type="submit" class="w-full bg-amber-500 hover:bg-amber-600 text-white text-xs font-semibold py-2 rounded-lg">
@@ -100,9 +107,6 @@
                 </button>
             </form>
         </div>
-        <p class="mt-3 text-[11px] text-slate-500">
-            Note: These buttons currently create server logs. To physically control the lock, connect them to your ESP32 (future step).
-        </p>
     </div>
 </section>
 

@@ -297,7 +297,6 @@ E:\3rd year 2nd semester\Software Development project 2\test\obj\Debug\net10.0\r
 E:\3rd year 2nd semester\Software Development project 2\test\obj\Debug\net10.0\scopedcss\Views\Shared\_Layout.cshtml.rz.scp.css
 E:\3rd year 2nd semester\Software Development project 2\test\obj\Debug\net10.0\scopedcss\bundle\HallEntryManagement.styles.css
 E:\3rd year 2nd semester\Software Development project 2\test\obj\Debug\net10.0\scopedcss\projectbundle\HallEntryManagement.bundle.scp.css
-E:\3rd year 2nd semester\Software Development project 2\test\obj\Debug\net10.0\compressed\5yhoyjy1sv-{0}-7xkoybf3i8-7xkoybf3i8.gz
 E:\3rd year 2nd semester\Software Development project 2\test\obj\Debug\net10.0\compressed\3jpjmynp50-{0}-61n19gt1b8-61n19gt1b8.gz
 E:\3rd year 2nd semester\Software Development project 2\test\obj\Debug\net10.0\compressed\e5hyffp348-{0}-bxmufr00qo-bxmufr00qo.gz
 E:\3rd year 2nd semester\Software Development project 2\test\obj\Debug\net10.0\compressed\1q45tw9ep4-{0}-bqjiyaj88i-bqjiyaj88i.gz
@@ -373,3 +372,19 @@ E:\3rd year 2nd semester\Software Development project 2\test\obj\Debug\net10.0\H
 E:\3rd year 2nd semester\Software Development project 2\test\obj\Debug\net10.0\HallEntryManagement.genruntimeconfig.cache
 E:\3rd year 2nd semester\Software Development project 2\test\obj\Debug\net10.0\ref\HallEntryManagement.dll
 E:\3rd year 2nd semester\Software Development project 2\test\obj\Debug\net10.0\HallEntryManagement.sourcelink.json
+E:\3rd year 2nd semester\Software Development project 2\test\bin\Debug\net10.0\ClosedXML.dll
+E:\3rd year 2nd semester\Software Development project 2\test\bin\Debug\net10.0\ClosedXML.Parser.dll
+E:\3rd year 2nd semester\Software Development project 2\test\bin\Debug\net10.0\DocumentFormat.OpenXml.dll
+E:\3rd year 2nd semester\Software Development project 2\test\bin\Debug\net10.0\DocumentFormat.OpenXml.Framework.dll
+E:\3rd year 2nd semester\Software Development project 2\test\bin\Debug\net10.0\ExcelNumberFormat.dll
+E:\3rd year 2nd semester\Software Development project 2\test\bin\Debug\net10.0\MigraDocCore.DocumentObjectModel.dll
+E:\3rd year 2nd semester\Software Development project 2\test\bin\Debug\net10.0\MigraDocCore.Rendering.dll
+E:\3rd year 2nd semester\Software Development project 2\test\bin\Debug\net10.0\PdfSharpCore.dll
+E:\3rd year 2nd semester\Software Development project 2\test\bin\Debug\net10.0\PdfSharpCore.Charting.dll
+E:\3rd year 2nd semester\Software Development project 2\test\bin\Debug\net10.0\RBush.dll
+E:\3rd year 2nd semester\Software Development project 2\test\bin\Debug\net10.0\ICSharpCode.SharpZipLib.dll
+E:\3rd year 2nd semester\Software Development project 2\test\bin\Debug\net10.0\SixLabors.Fonts.dll
+E:\3rd year 2nd semester\Software Development project 2\test\bin\Debug\net10.0\SixLabors.ImageSharp.dll
+E:\3rd year 2nd semester\Software Development project 2\test\bin\Debug\net10.0\System.IO.Packaging.dll
+E:\3rd year 2nd semester\Software Development project 2\test\bin\Debug\net10.0\de\PdfSharpCore.resources.dll
+E:\3rd year 2nd semester\Software Development project 2\test\obj\Debug\net10.0\compressed\5yhoyjy1sv-{0}-p1rq8y0v8n-p1rq8y0v8n.gz

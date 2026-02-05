@@ -6,7 +6,7 @@
 	- read fingerprint matches from a UART fingerprint sensor (R307/AS608 class)
 	- call an ASP.NET server over WiFi (HTTP JSON)
 	- drive a servo boom barrier (gate open/close)
-	- poll server for manual commands (unlock/lock/auto_off)
+	- poll server for manual commands (unlock/lock/auto_off/auto_on)
 
 	Libraries (Arduino IDE / PlatformIO):
 	- Adafruit Fingerprint Sensor Library
@@ -19,6 +19,7 @@
 #include <ArduinoJson.h>
 #include <Adafruit_Fingerprint.h>
 #include <ESP32Servo.h>
+#include <esp_system.h>
 
 // -------------------- CONFIG --------------------
 static const char* WIFI_SSID = "Moto";
@@ -26,7 +27,7 @@ static const char* WIFI_PASS = "09876543210";
 
 // Your ASP.NET server base URL (same machine as your MVC app). Example:
 //   http://192.168.1.50:5002
-static const char* SERVER_BASE_URL = "http://10.167.4.131:5002";
+static const char* SERVER_BASE_URL = "http://10.211.81.131:5002";
 
 // Must match ASP.NET setting: DeviceApi:ApiKey
 // Send it on every request as: X-Api-Key: <key>
@@ -77,6 +78,24 @@ Adafruit_Fingerprint finger = Adafruit_Fingerprint(&FingerSerial);
 
 // -------------------- SERVO SETUP --------------------
 Servo gateServo;
+
+static void printResetReason() {
+	esp_reset_reason_t r = esp_reset_reason();
+	Serial.print("Reset reason: ");
+	switch (r) {
+		case ESP_RST_POWERON: Serial.println("POWERON"); break;
+		case ESP_RST_EXT: Serial.println("EXT"); break;
+		case ESP_RST_SW: Serial.println("SW"); break;
+		case ESP_RST_PANIC: Serial.println("PANIC"); break;
+		case ESP_RST_INT_WDT: Serial.println("INT_WDT"); break;
+		case ESP_RST_TASK_WDT: Serial.println("TASK_WDT"); break;
+		case ESP_RST_WDT: Serial.println("WDT"); break;
+		case ESP_RST_DEEPSLEEP: Serial.println("DEEPSLEEP"); break;
+		case ESP_RST_BROWNOUT: Serial.println("BROWNOUT"); break;
+		case ESP_RST_SDIO: Serial.println("SDIO"); break;
+		default: Serial.printf("%d\n", (int)r); break;
+	}
+}
 
 static void blink(int pin, int times, int onMs = 80, int offMs = 80) {
 	for (int i = 0; i < times; i++) {
@@ -414,6 +433,7 @@ void setup() {
 
 	Serial.begin(115200);
 	delay(200);
+	printResetReason();
 
 	gateServo.setPeriodHertz(50);
 	gateServo.attach(SERVO_PIN, 500, 2400);
@@ -447,11 +467,18 @@ void loop() {
 		cmdUrl += DEVICE_ID;
 
 		bool cmdParsed = httpGetJson(cmdUrl, cmdResp, cmdHttp);
+		if (cmdHttp == 401) {
+			Serial.println("CMD poll unauthorized (check X-Api-Key matches appsettings)");
+		} else if (cmdHttp <= 0) {
+			Serial.println("CMD poll failed (no HTTP response)");
+		}
 		if (cmdHttp >= 200 && cmdHttp < 300 && cmdParsed && cmdResp.containsKey("hasCommand") && cmdResp["hasCommand"].as<bool>()) {
 			int commandId = cmdResp["commandId"].as<int>();
 			const char* command = cmdResp["command"].as<const char*>();
 			int seconds = cmdResp.containsKey("seconds") ? cmdResp["seconds"].as<int>() : 0;
 			int enrollId = cmdResp.containsKey("fingerId") ? cmdResp["fingerId"].as<int>() : 0;
+
+			Serial.printf("CMD recv id=%d cmd=%s sec=%d fid=%d\n", commandId, (command ? command : "(null)"), seconds, enrollId);
 
 			bool ok = true;
 			String note = "";
@@ -466,6 +493,9 @@ void loop() {
 			} else if (command && String(command) == "auto_off") {
 				AUTO_MODE = false;
 				note = "auto mode disabled";
+			} else if (command && String(command) == "auto_on") {
+				AUTO_MODE = true;
+				note = "auto mode enabled";
 			} else if (command && String(command) == "enroll") {
 				if (enrollId <= 0) {
 					ok = false;
@@ -490,6 +520,7 @@ void loop() {
 			int ackHttp = 0;
 			String ackUrl = joinUrl(SERVER_BASE_URL, CMD_ACK_PATH);
 			httpPostJson(ackUrl, ack, ackResp, ackHttp);
+			Serial.printf("CMD ack http=%d result=%s\n", ackHttp, ok ? "done" : "fail");
 		}
 	}
 
@@ -562,12 +593,16 @@ void loop() {
 		if (parsed && resp.containsKey("allow")) {
 			allow = resp["allow"].as<bool>();
 		}
+	} else if (httpCode == 401) {
+		Serial.println("VERIFY unauthorized (check X-Api-Key matches appsettings)");
 	}
 
 	if (allow) {
-		Serial.printf("ALLOW id=%d conf=%u\n", id, conf);
+		Serial.printf("ALLOW id=%d conf=%u http=%d\n", id, conf, httpCode);
 		blink(LED_OK, 1, 100, 80);
+		Serial.println("Gate opening...");
 		gateOpenFor(OPEN_MS);
+		Serial.println("Gate closed.");
 	} else {
 		Serial.printf("DENY  id=%d conf=%u http=%d\n", id, conf, httpCode);
 		blink(LED_ERR, 2, 120, 120);

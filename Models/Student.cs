@@ -21,7 +21,7 @@ namespace HallEntryManagement.Models
         [MaxLength(100)]
         public string HallName { get; set; } = string.Empty;
 
-        [MaxLength(20)]
+        [Required, MaxLength(20)]
         public string RoomNo { get; set; } = string.Empty;
 
         [MaxLength(20)]

@@ -42,15 +42,19 @@
 
     <div class="grid grid-cols-1 md:grid-cols-2 gap-4 overflow-visible relative z-50">
         <div>
-            <label asp-for="StudentId" class="block text-xs font-medium text-slate-600 mb-1"></label>
-            <input asp-for="StudentId" placeholder="e.g., 210101"
+            <label asp-for="StudentId" class="block text-xs font-medium text-slate-600 mb-1">
+                @Html.DisplayNameFor(m => m.StudentId) <span class="text-red-600">*</span>
+            </label>
+            <input asp-for="StudentId" required placeholder="e.g., 210101"
                 class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500" />
             <span asp-validation-for="StudentId" class="text-xs text-red-600"></span>
         </div>
 
         <div>
-            <label asp-for="Name" class="block text-xs font-medium text-slate-600 mb-1"></label>
-            <input asp-for="Name" placeholder="e.g., Md. Abdul Karim"
+            <label asp-for="Name" class="block text-xs font-medium text-slate-600 mb-1">
+                @Html.DisplayNameFor(m => m.Name) <span class="text-red-600">*</span>
+            </label>
+            <input asp-for="Name" required placeholder="e.g., Md. Abdul Karim"
                 class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500" />
             <span asp-validation-for="Name" class="text-xs text-red-600"></span>
         </div>
@@ -123,13 +127,20 @@
                 <option value="">-- Select Hall --</option>
                 <option value="Munshi Meherullah Hall">Munshi Meherullah Hall (MM Hall)</option>
                 <option value="Shaheed Mashiur Rahman Hall">Shaheed Mashiur Rahman Hall (SMR Hall)</option>
+                <option value="Tapashi Rabeya Hall">Tapashi Rabeya Hall</option>
+                <option value="Beerprotik Taramon Bibi Hall">Beerprotik Taramon Bibi Hall</option>
+                <option value="Kobi Golam Mostofa Hall">Kobi Golam Mostofa Hall</option>
+                <option value="Girls Hall Jhenaidah Campus">Girls Hall Jhenaidah Campus</option>
             </select>
         </div>
 
         <div>
-            <label asp-for="RoomNo" class="block text-xs font-medium text-slate-600 mb-1"></label>
-            <input asp-for="RoomNo" placeholder="e.g., 424-B or 424-C"
+            <label asp-for="RoomNo" class="block text-xs font-medium text-slate-600 mb-1">
+                @Html.DisplayNameFor(m => m.RoomNo) <span class="text-red-600">*</span>
+            </label>
+            <input asp-for="RoomNo" required placeholder="e.g., 424-B or 424-C"
                 class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500" />
+            <span asp-validation-for="RoomNo" class="text-xs text-red-600"></span>
         </div>
 
         <div>
@@ -151,6 +162,15 @@
                 </button>
             </div>
             <div id="fpCaptureStatus" class="mt-1 text-[11px] text-slate-500"></div>
+            <div class="mt-2">
+                <div class="flex items-center justify-between text-[11px] text-slate-500">
+                    <span id="fpStepText">Step 1/3: Front side</span>
+                    <span id="fpPercent">0%</span>
+                </div>
+                <div class="w-full h-2 bg-slate-200 rounded-full overflow-hidden mt-1">
+                    <div id="fpProgressBar" class="h-full bg-gradient-to-r from-blue-500 to-emerald-500 transition-all duration-500" style="width: 0%"></div>
+                </div>
+            </div>
             <p class="mt-1 text-[11px] text-slate-400">This will enroll a NEW finger slot on the device, then fill the slot ID here.</p>
         </div>
     </div>
@@ -185,19 +205,6 @@
             </div>
         </div>
     </div>
-
-    <!-- Fingerprint Enrollment -->
-    <div class="border-t border-slate-100 pt-4">
-        <div class="flex items-center justify-between">
-            <div>
-                <div class="text-xs font-semibold text-slate-700">Fingerprint Enrollment</div>
-                <div class="text-[11px] text-slate-500">Capture 2 fingerprints from each hand (thumb + index)</div>
-            </div>
-            <button type="button" onclick="openFingerprintEnroll()" class="px-4 py-2 rounded-lg bg-gradient-to-r from-emerald-600 to-emerald-700 hover:from-emerald-700 hover:to-emerald-800 text-white text-sm font-semibold shadow-md transition transform hover:scale-105">
-                Add Fingerprints
-            </button>
-        </div>
-    </div>
     <div class="flex items-center justify-end gap-2 pt-2 border-t border-slate-100">
         <a asp-controller="Admin" asp-action="Students"
             class="px-3 py-2 rounded-lg border border-slate-300 text-slate-700 text-sm hover:bg-slate-50">
@@ -215,7 +222,7 @@
     <script>
         // Room number validation function
         function validateRoomNumber(roomNo) {
-            if (!roomNo || roomNo.trim() === '') return true; // Optional field
+            if (!roomNo || roomNo.trim() === '') return false; // Required
 
             var parts = roomNo.trim().split('-');
             if (parts.length !== 2) return false;
@@ -236,7 +243,7 @@
 
             form.addEventListener('submit', function(e) {
                 var roomNo = roomNoInput.value;
-                if (roomNo && !validateRoomNumber(roomNo)) {
+                if (!validateRoomNumber(roomNo)) {
                     e.preventDefault();
                     alert('Room number must be in format: RoomNumber-Letter (e.g., 424-B, 424-C)');
                     roomNoInput.focus();
@@ -249,9 +256,11 @@
                 var roomNo = this.value;
                 var errorSpan = document.querySelector('span[data-valmsg-for="RoomNo"]');
 
-                if (roomNo && !validateRoomNumber(roomNo)) {
+                if (!validateRoomNumber(roomNo)) {
                     if (errorSpan) {
-                        errorSpan.textContent = 'Room number must be in format: RoomNumber-Letter (e.g., 424-B, 424-C)';
+                        errorSpan.textContent = roomNo && roomNo.trim() !== ''
+                            ? 'Room number must be in format: RoomNumber-Letter (e.g., 424-B, 424-C)'
+                            : 'Room number is required.';
                         errorSpan.className = 'text-xs text-red-600';
                     }
                 } else {
@@ -288,18 +297,48 @@
             }
         });
 
-        // Open fingerprint enrollment page
-        function openFingerprintEnroll() {
-            window.open('@Url.Action("FingerprintEnroll", "Admin")', 'FingerprintEnroll', 'width=900,height=700,resizable=yes,scrollbars=yes');
-        }
-
-
         // Enroll a new finger on the device and capture the assigned slot ID
         (function () {
             var btn = document.getElementById('fpCaptureBtn');
             var statusEl = document.getElementById('fpCaptureStatus');
             var input = document.querySelector('input[name="FingerprintTemplate"]');
+            var stepEl = document.getElementById('fpStepText');
+            var percentEl = document.getElementById('fpPercent');
+            var barEl = document.getElementById('fpProgressBar');
             if (!btn || !statusEl || !input) return;
+
+            var TOTAL = 3;
+            var steps = ['Front side', 'Right side', 'Left side'];
+
+            function parseFingerIds(value) {
+                var v = (value || '').trim();
+                if (!v) return [];
+
+                var parts = v.split(/[^0-9]+/g).filter(Boolean);
+                var ids = [];
+                for (var i = 0; i < parts.length; i++) {
+                    var n = parseInt(parts[i], 10);
+                    if (!isNaN(n) && n > 0) ids.push(n);
+                }
+
+                // unique
+                var uniq = [];
+                for (var j = 0; j < ids.length; j++) {
+                    if (uniq.indexOf(ids[j]) === -1) uniq.push(ids[j]);
+                }
+                return uniq;
+            }
+
+            function updateProgress() {
+                if (!stepEl || !percentEl || !barEl) return;
+                var count = parseFingerIds(input.value).length;
+                var cycle = (count % TOTAL);
+                var pct = Math.round((cycle / TOTAL) * 100);
+                barEl.style.width = pct + '%';
+                percentEl.textContent = pct + '%';
+
+                stepEl.textContent = 'Step ' + (cycle + 1) + '/' + TOTAL + ': ' + steps[cycle];
+            }
 
             function setStatus(text, kind) {
                 statusEl.textContent = text || '';
@@ -308,12 +347,33 @@
                     : (kind === 'err' ? 'text-red-700' : 'text-slate-500'));
             }
 
+            function addFingerId(existingValue, fingerId) {
+                var id = String(fingerId);
+                var v = (existingValue || '').trim();
+                if (!v) return '|' + id + '|';
+
+                // If already in pipe-list format, append if missing.
+                if (v.indexOf('|') !== -1) {
+                    if (v.indexOf('|' + id + '|') !== -1) return v;
+                    if (!v.startsWith('|')) v = '|' + v;
+                    if (!v.endsWith('|')) v = v + '|';
+                    return v + id + '|';
+                }
+
+                // Single value -> convert to pipe-list.
+                if (v === id) return v;
+                return '|' + v + '|' + id + '|';
+            }
+
             btn.addEventListener('click', function () {
                 var deviceId = btn.getAttribute('data-device-id') || 'GATE-01';
                 var start = Date.now();
+                updateProgress();
+                var currentCount = parseFingerIds(input.value).length;
+                var nextStep = steps[(currentCount % TOTAL)];
                 btn.disabled = true;
                 btn.classList.add('opacity-70', 'cursor-not-allowed');
-                setStatus('Starting enrollment... keep your finger ready.', '');
+                setStatus('Starting enrollment... ' + nextStep + '.', '');
 
                 var tokenEl = document.querySelector('input[name="__RequestVerificationToken"]');
                 var token = tokenEl ? tokenEl.value : null;
@@ -332,9 +392,20 @@
                         'Content-Type': 'application/json',
                         'RequestVerificationToken': token
                     },
-                    body: JSON.stringify({ deviceId: deviceId })
+                    body: JSON.stringify({ deviceId: deviceId, currentTemplate: input.value })
                 })
-                    .then(function (r) { return r.json(); })
+                    .then(function (r) {
+                        if (r.status === 401) {
+                            window.location.href = '@Url.Action("Login", "Account")';
+                            throw new Error('Not logged in');
+                        }
+                        return r.json().then(function (j) {
+                            if (!r.ok) {
+                                throw new Error((j && j.message) ? j.message : ('HTTP ' + r.status));
+                            }
+                            return j;
+                        });
+                    })
                     .then(function (startResp) {
                         if (!startResp || !startResp.success || !startResp.commandId || !startResp.fingerId) {
                             throw new Error((startResp && startResp.message) ? startResp.message : 'Failed to start enrollment');
@@ -356,7 +427,13 @@
                             fetch('@Url.Action("DeviceEnrollStatus", "Admin")' + '?commandId=' + encodeURIComponent(commandId) + '&_=' + Date.now(), {
                                 credentials: 'same-origin'
                             })
-                                .then(function (r) { return r.json(); })
+                                .then(function (r) {
+                                    if (r.status === 401) {
+                                        window.location.href = '@Url.Action("Login", "Account")';
+                                        throw new Error('Not logged in');
+                                    }
+                                    return r.json();
+                                })
                                 .then(function (st) {
                                     if (!st || !st.success) {
                                         setTimeout(poll, 800);
@@ -364,8 +441,11 @@
                                     }
 
                                     if (st.state === 'd') {
-                                        input.value = String(fingerId);
-                                        setStatus('Enroll OK. Captured slot ID: ' + fingerId, 'ok');
+                                        input.value = addFingerId(input.value, fingerId);
+                                        var afterCount = parseFingerIds(input.value).length;
+                                        var next = steps[(afterCount % TOTAL)];
+                                        setStatus('Enroll OK. Captured slot ID: ' + fingerId + '. Next: ' + next + ' — click Enroll & Capture again.', 'ok');
+                                        updateProgress();
                                         btn.disabled = false;
                                         btn.classList.remove('opacity-70', 'cursor-not-allowed');
                                         return;
@@ -375,6 +455,7 @@
                                         btn.disabled = false;
                                         btn.classList.remove('opacity-70', 'cursor-not-allowed');
                                         setStatus('Enroll failed: ' + (st.note || 'unknown error') + '. Try again.', 'err');
+                                        updateProgress();
                                         return;
                                     }
 
@@ -391,8 +472,11 @@
                         btn.disabled = false;
                         btn.classList.remove('opacity-70', 'cursor-not-allowed');
                         setStatus('Could not start enrollment: ' + (e && e.message ? e.message : 'error'), 'err');
+                        updateProgress();
                     });
             });
+
+            updateProgress();
         })();
     </script>
 }

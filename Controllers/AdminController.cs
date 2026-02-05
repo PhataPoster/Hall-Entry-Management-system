@@ -5,10 +5,16 @@ using Microsoft.AspNetCore.Http;     // <-- for IFormFile, Session
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using System;
+using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Text.RegularExpressions;
 using System.Threading.Tasks;
+
+using ClosedXML.Excel;
+using MigraDocCore.DocumentObjectModel;
+using MigraDocCore.DocumentObjectModel.Tables;
+using MigraDocCore.Rendering;
 namespace HallEntryManagement.Controllers
 {
     public class AdminController : Controller
@@ -16,7 +22,7 @@ namespace HallEntryManagement.Controllers
         private readonly ApplicationDbContext _context;
         private readonly IWebHostEnvironment _env;
 
-        public sealed record StartDeviceEnrollRequest(string? DeviceId);
+        public sealed record StartDeviceEnrollRequest(string? DeviceId, string? CurrentTemplate);
 
         public AdminController(ApplicationDbContext context, IWebHostEnvironment env)
         {
@@ -105,7 +111,53 @@ namespace HallEntryManagement.Controllers
                 vm.GateStatusTime = time?.ToString("g") ?? lastGate.Time.ToString("g");
             }
 
+            // Initialize unauthorized polling cursor so the banner shows only for NEW unknown fingerprints
+            // after the dashboard page is opened (not for old deny logs).
+            ViewBag.LastUnauthorizedId = _context.GateControlLogs
+                .Where(x => x.Action.Contains("Deny"))
+                .OrderByDescending(x => x.Id)
+                .Select(x => x.Id)
+                .FirstOrDefault();
+
             return View(vm);
+        }
+
+        [HttpGet]
+        public async Task<IActionResult> LastUnauthorized([FromQuery] int? afterId)
+        {
+            if (!IsLoggedIn())
+                return Unauthorized(new { success = false, message = "Not logged in" });
+
+            var query = _context.GateControlLogs
+                .Where(x => x.Action.Contains("Deny"));
+
+            if (afterId.HasValue && afterId.Value > 0)
+                query = query.Where(x => x.Id > afterId.Value);
+
+            var last = await query
+                .OrderByDescending(x => x.Id)
+                .FirstOrDefaultAsync();
+
+            if (last is null)
+                return Ok(new { success = true, has = false });
+
+            var meta = ParseMeta(last.Remarks ?? string.Empty);
+            meta.TryGetValue("device", out var device);
+            meta.TryGetValue("fingerId", out var fingerId);
+            meta.TryGetValue("dir", out var dir);
+            meta.TryGetValue("gate", out var gate);
+
+            return Ok(new
+            {
+                success = true,
+                has = true,
+                id = last.Id,
+                time = last.Time,
+                deviceId = device,
+                fingerId,
+                direction = dir,
+                gateName = gate
+            });
         }
         private bool IsLoggedIn()
         {
@@ -159,6 +211,30 @@ namespace HallEntryManagement.Controllers
             return null;
         }
 
+        private static System.Collections.Generic.IEnumerable<int> ExtractFingerprintSlots(string? value)
+        {
+            if (string.IsNullOrWhiteSpace(value))
+                yield break;
+
+            var s = value.Trim();
+
+            // Multi-slot pipe list: |12|34|56|
+            if (s.Contains('|'))
+            {
+                foreach (Match m in Regex.Matches(s, "(\\d+)"))
+                {
+                    if (int.TryParse(m.Value, out var parsed) && parsed > 0)
+                        yield return parsed;
+                }
+
+                yield break;
+            }
+
+            var single = TryParseFingerprintSlot(s);
+            if (single.HasValue && single.Value > 0)
+                yield return single.Value;
+        }
+
         private async Task<int> GetNextFingerprintSlotAsync()
         {
             var max = 0;
@@ -166,22 +242,22 @@ namespace HallEntryManagement.Controllers
             var studentSlots = await _context.Students.AsNoTracking().Select(s => s.FingerprintTemplate).ToListAsync();
             foreach (var t in studentSlots)
             {
-                var slot = TryParseFingerprintSlot(t);
-                if (slot.HasValue && slot.Value > max) max = slot.Value;
+                foreach (var slot in ExtractFingerprintSlots(t))
+                    if (slot > max) max = slot;
             }
 
             var staffSlots = await _context.Staff.AsNoTracking().Select(s => s.FingerprintTemplate).ToListAsync();
             foreach (var t in staffSlots)
             {
-                var slot = TryParseFingerprintSlot(t);
-                if (slot.HasValue && slot.Value > max) max = slot.Value;
+                foreach (var slot in ExtractFingerprintSlots(t))
+                    if (slot > max) max = slot;
             }
 
             var provostSlots = await _context.Provosts.AsNoTracking().Select(p => p.FingerprintTemplate).ToListAsync();
             foreach (var t in provostSlots)
             {
-                var slot = TryParseFingerprintSlot(t);
-                if (slot.HasValue && slot.Value > max) max = slot.Value;
+                foreach (var slot in ExtractFingerprintSlots(t))
+                    if (slot > max) max = slot;
             }
 
             return max + 1;
@@ -199,7 +275,13 @@ namespace HallEntryManagement.Controllers
             var deviceId = request?.DeviceId ?? "GATE-01";
             deviceId = string.IsNullOrWhiteSpace(deviceId) ? "GATE-01" : deviceId.Trim();
 
+            var reserved = new System.Collections.Generic.HashSet<int>();
+            foreach (var slot in ExtractFingerprintSlots(request?.CurrentTemplate))
+                reserved.Add(slot);
+
             var nextSlot = await GetNextFingerprintSlotAsync();
+            while (reserved.Contains(nextSlot))
+                nextSlot++;
             if (nextSlot <= 0)
                 return BadRequest(new { success = false, message = "Invalid slot" });
 
@@ -344,6 +426,12 @@ namespace HallEntryManagement.Controllers
         [HttpGet]
         public async Task<IActionResult> StudentForm(int? id)
         {
+            if (!IsLoggedIn())
+            {
+                TempData["Error"] = "Session expired. Please login again.";
+                return RedirectToAction("Login", "Account");
+            }
+
             if (id == null)
             {
                 return View(new Student());
@@ -362,10 +450,17 @@ namespace HallEntryManagement.Controllers
         public async Task<IActionResult> StudentForm(Student model, IFormFile? photoFile)
         {
             if (!IsLoggedIn())
+            {
+                TempData["Error"] = "Session expired. Please login again, then re-submit the form.";
                 return RedirectToAction("Login", "Account");
+            }
 
             // Custom validation for room number format
-            if (!string.IsNullOrWhiteSpace(model.RoomNo))
+            if (string.IsNullOrWhiteSpace(model.RoomNo))
+            {
+                ModelState.AddModelError("RoomNo", "Room number is required.");
+            }
+            else
             {
                 // Check if room number contains both number and letter (e.g., 424-B, 424-C)
                 var roomParts = model.RoomNo.Trim().Split('-');
@@ -462,6 +557,12 @@ namespace HallEntryManagement.Controllers
         [HttpGet]
         public async Task<IActionResult> StaffForm(int? id)
         {
+            if (!IsLoggedIn())
+            {
+                TempData["Error"] = "Session expired. Please login again.";
+                return RedirectToAction("Login", "Account");
+            }
+
             if (id == null)
             {
                 return View(new Staff());
@@ -605,6 +706,12 @@ namespace HallEntryManagement.Controllers
         [HttpGet]
         public async Task<IActionResult> ProvostForm(int? id)
         {
+            if (!IsLoggedIn())
+            {
+                TempData["Error"] = "Session expired. Please login again.";
+                return RedirectToAction("Login", "Account");
+            }
+
             if (id == null)
             {
                 return View(new Provost());
@@ -708,6 +815,76 @@ namespace HallEntryManagement.Controllers
             return View(logs);
         }
 
+        [HttpGet]
+        public async Task<IActionResult> ExportEntryLogsExcel()
+        {
+            if (!IsLoggedIn())
+                return RedirectToAction("Login", "Account");
+
+            var logs = await _context.HallEntryLogs
+                .AsNoTracking()
+                .OrderByDescending(l => l.EntryTime)
+                .Take(200)
+                .ToListAsync();
+
+            using var wb = new XLWorkbook();
+            var ws = wb.Worksheets.Add("Entry Logs");
+
+            ws.Cell(1, 1).Value = "Time";
+            ws.Cell(1, 2).Value = "User ID";
+            ws.Cell(1, 3).Value = "Name";
+            ws.Cell(1, 4).Value = "Type";
+            ws.Cell(1, 5).Value = "Hall";
+            ws.Cell(1, 6).Value = "Gate";
+            ws.Cell(1, 7).Value = "Score";
+            ws.Cell(1, 8).Value = "Result";
+
+            ws.Range(1, 1, 1, 8).Style.Font.Bold = true;
+            ws.Range(1, 1, 1, 8).Style.Fill.BackgroundColor = XLColor.FromHtml("#F1F5F9");
+
+            var row = 2;
+            foreach (var log in logs)
+            {
+                ws.Cell(row, 1).Value = log.EntryTime;
+                ws.Cell(row, 1).Style.DateFormat.Format = "yyyy-mm-dd hh:mm:ss";
+                ws.Cell(row, 2).Value = log.UserId;
+                ws.Cell(row, 3).Value = log.UserName;
+                ws.Cell(row, 4).Value = log.UserType;
+                ws.Cell(row, 5).Value = log.HallName;
+                ws.Cell(row, 6).Value = log.GateName;
+                ws.Cell(row, 7).Value = log.FingerprintScore?.ToString() ?? "";
+                ws.Cell(row, 8).Value = log.Result;
+                row++;
+            }
+
+            ws.Columns().AdjustToContents();
+
+            using var ms = new MemoryStream();
+            wb.SaveAs(ms);
+
+            var fileName = $"EntryLogs_{DateTime.Now:yyyyMMdd_HHmm}.xlsx";
+            return File(ms.ToArray(), "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", fileName);
+        }
+
+        [HttpGet]
+        public async Task<IActionResult> ExportEntryLogsPdf()
+        {
+            if (!IsLoggedIn())
+                return RedirectToAction("Login", "Account");
+
+            var logs = await _context.HallEntryLogs
+                .AsNoTracking()
+                .OrderByDescending(l => l.EntryTime)
+                .Take(200)
+                .ToListAsync();
+
+            var doc = BuildEntryLogsPdfDocument(logs);
+            var bytes = RenderPdf(doc);
+
+            var fileName = $"EntryLogs_{DateTime.Now:yyyyMMdd_HHmm}.pdf";
+            return File(bytes, "application/pdf", fileName);
+        }
+
         // ===== REPORTS =====
 
         public async Task<IActionResult> Reports(DateTime? startDate, DateTime? endDate)
@@ -724,12 +901,12 @@ namespace HallEntryManagement.Controllers
 
             var rangeEntries = await _context.HallEntryLogs
                 .Where(l => l.EntryTime >= start && l.EntryTime < endExclusive)
-                .OrderBy(l => l.EntryTime)
+                .OrderByDescending(l => l.EntryTime)
                 .ToListAsync();
 
             var rangeExits = await _context.HallExitLogs
                 .Where(l => l.ExitTime >= start && l.ExitTime < endExclusive)
-                .OrderBy(l => l.ExitTime)
+                .OrderByDescending(l => l.ExitTime)
                 .ToListAsync();
 
             int totalEntries = rangeEntries.Count;
@@ -932,6 +1109,38 @@ namespace HallEntryManagement.Controllers
             }
         }
 
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> GateEnableAutoMode()
+        {
+            if (!IsLoggedIn())
+                return RedirectToAction("Login", "Account");
+
+            var userEmail = HttpContext.Session.GetString("UserEmail") ?? "Admin";
+            var userRole = HttpContext.Session.GetString("UserRole") ?? "Admin";
+
+            try
+            {
+                _context.GateControlLogs.Add(new GateControlLog
+                {
+                    Time = DateTime.Now,
+                    UserName = userEmail,
+                    UserRole = userRole,
+                    Action = "Auto Mode Enabled",
+                    Remarks = "dev=GATE-01;cmd=auto_on;st=p"
+                });
+
+                await _context.SaveChangesAsync();
+                TempData["Success"] = "Auto mode enabled command sent.";
+                return RedirectToAction(nameof(GateStatus));
+            }
+            catch
+            {
+                TempData["Error"] = "Failed to send auto mode enable command.";
+                return RedirectToAction(nameof(GateStatus));
+            }
+        }
+
         // ===== EXIT LOGGING =====
 
         [HttpPost]
@@ -1017,6 +1226,200 @@ namespace HallEntryManagement.Controllers
 
             ViewBag.SelectedDate = targetDate;
             return View(todaysExits);
+        }
+
+        [HttpGet]
+        public async Task<IActionResult> ExportExitLogsExcel(DateTime? date)
+        {
+            if (!IsLoggedIn())
+                return RedirectToAction("Login", "Account");
+
+            var targetDate = (date ?? DateTime.Today).Date;
+            var nextDate = targetDate.AddDays(1);
+
+            var logs = await _context.HallExitLogs
+                .AsNoTracking()
+                .Where(l => l.ExitTime >= targetDate && l.ExitTime < nextDate)
+                .OrderByDescending(l => l.ExitTime)
+                .ToListAsync();
+
+            using var wb = new XLWorkbook();
+            var ws = wb.Worksheets.Add("Exit Logs");
+
+            ws.Cell(1, 1).Value = "Time";
+            ws.Cell(1, 2).Value = "User ID";
+            ws.Cell(1, 3).Value = "Name";
+            ws.Cell(1, 4).Value = "Type";
+            ws.Cell(1, 5).Value = "Hall";
+            ws.Cell(1, 6).Value = "Gate";
+            ws.Cell(1, 7).Value = "Score";
+            ws.Cell(1, 8).Value = "Result";
+
+            ws.Range(1, 1, 1, 8).Style.Font.Bold = true;
+            ws.Range(1, 1, 1, 8).Style.Fill.BackgroundColor = XLColor.FromHtml("#F1F5F9");
+
+            var row = 2;
+            foreach (var log in logs)
+            {
+                ws.Cell(row, 1).Value = log.ExitTime;
+                ws.Cell(row, 1).Style.DateFormat.Format = "yyyy-mm-dd hh:mm:ss";
+                ws.Cell(row, 2).Value = log.UserId;
+                ws.Cell(row, 3).Value = log.UserName;
+                ws.Cell(row, 4).Value = log.UserType;
+                ws.Cell(row, 5).Value = log.HallName;
+                ws.Cell(row, 6).Value = log.GateName;
+                ws.Cell(row, 7).Value = log.FingerprintScore?.ToString() ?? "";
+                ws.Cell(row, 8).Value = log.Result;
+                row++;
+            }
+
+            ws.Columns().AdjustToContents();
+
+            using var ms = new MemoryStream();
+            wb.SaveAs(ms);
+
+            var fileName = $"ExitLogs_{targetDate:yyyyMMdd}.xlsx";
+            return File(ms.ToArray(), "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", fileName);
+        }
+
+        [HttpGet]
+        public async Task<IActionResult> ExportExitLogsPdf(DateTime? date)
+        {
+            if (!IsLoggedIn())
+                return RedirectToAction("Login", "Account");
+
+            var targetDate = (date ?? DateTime.Today).Date;
+            var nextDate = targetDate.AddDays(1);
+
+            var logs = await _context.HallExitLogs
+                .AsNoTracking()
+                .Where(l => l.ExitTime >= targetDate && l.ExitTime < nextDate)
+                .OrderByDescending(l => l.ExitTime)
+                .ToListAsync();
+
+            var doc = BuildExitLogsPdfDocument(logs, targetDate);
+            var bytes = RenderPdf(doc);
+
+            var fileName = $"ExitLogs_{targetDate:yyyyMMdd}.pdf";
+            return File(bytes, "application/pdf", fileName);
+        }
+
+        private static Document BuildEntryLogsPdfDocument(List<HallEntryLog> logs)
+        {
+            var doc = new Document();
+            doc.Info.Title = "Hall Entry Logs";
+
+            var section = doc.AddSection();
+            section.PageSetup.TopMargin = Unit.FromCentimeter(1.5);
+            section.PageSetup.BottomMargin = Unit.FromCentimeter(1.5);
+            section.PageSetup.LeftMargin = Unit.FromCentimeter(1.5);
+            section.PageSetup.RightMargin = Unit.FromCentimeter(1.5);
+
+            var title = section.AddParagraph("Hall Entry Logs");
+            title.Format.Font.Size = 14;
+            title.Format.Font.Bold = true;
+            title.Format.SpaceAfter = Unit.FromCentimeter(0.3);
+
+            var meta = section.AddParagraph($"Generated: {DateTime.Now:yyyy-MM-dd HH:mm:ss}");
+            meta.Format.Font.Size = 8;
+            meta.Format.Font.Color = Colors.Gray;
+            meta.Format.SpaceAfter = Unit.FromCentimeter(0.4);
+
+            var table = BuildLogsTable(section);
+            foreach (var log in logs)
+            {
+                var row = table.AddRow();
+                row.Cells[0].AddParagraph(log.EntryTime.ToString("yyyy-MM-dd HH:mm:ss"));
+                row.Cells[1].AddParagraph(log.UserId ?? "");
+                row.Cells[2].AddParagraph(log.UserName ?? "");
+                row.Cells[3].AddParagraph(log.UserType ?? "");
+                row.Cells[4].AddParagraph(log.HallName ?? "");
+                row.Cells[5].AddParagraph(log.GateName ?? "");
+                row.Cells[6].AddParagraph(log.FingerprintScore?.ToString() ?? "-");
+                row.Cells[7].AddParagraph(log.Result ?? "");
+            }
+
+            return doc;
+        }
+
+        private static Document BuildExitLogsPdfDocument(List<HallExitLog> logs, DateTime date)
+        {
+            var doc = new Document();
+            doc.Info.Title = "Hall Exit Logs";
+
+            var section = doc.AddSection();
+            section.PageSetup.TopMargin = Unit.FromCentimeter(1.5);
+            section.PageSetup.BottomMargin = Unit.FromCentimeter(1.5);
+            section.PageSetup.LeftMargin = Unit.FromCentimeter(1.5);
+            section.PageSetup.RightMargin = Unit.FromCentimeter(1.5);
+
+            var title = section.AddParagraph("Hall Exit Logs");
+            title.Format.Font.Size = 14;
+            title.Format.Font.Bold = true;
+            title.Format.SpaceAfter = Unit.FromCentimeter(0.3);
+
+            var meta = section.AddParagraph($"Date: {date:yyyy-MM-dd}    Generated: {DateTime.Now:yyyy-MM-dd HH:mm:ss}");
+            meta.Format.Font.Size = 8;
+            meta.Format.Font.Color = Colors.Gray;
+            meta.Format.SpaceAfter = Unit.FromCentimeter(0.4);
+
+            var table = BuildLogsTable(section);
+            foreach (var log in logs)
+            {
+                var row = table.AddRow();
+                row.Cells[0].AddParagraph(log.ExitTime.ToString("yyyy-MM-dd HH:mm:ss"));
+                row.Cells[1].AddParagraph(log.UserId ?? "");
+                row.Cells[2].AddParagraph(log.UserName ?? "");
+                row.Cells[3].AddParagraph(log.UserType ?? "");
+                row.Cells[4].AddParagraph(log.HallName ?? "");
+                row.Cells[5].AddParagraph(log.GateName ?? "");
+                row.Cells[6].AddParagraph(log.FingerprintScore?.ToString() ?? "-");
+                row.Cells[7].AddParagraph(log.Result ?? "");
+            }
+
+            return doc;
+        }
+
+        private static Table BuildLogsTable(Section section)
+        {
+            var table = section.AddTable();
+            table.Borders.Width = 0.25;
+            table.Format.Font.Size = 8;
+
+            table.AddColumn(Unit.FromCentimeter(3.2));
+            table.AddColumn(Unit.FromCentimeter(2.2));
+            table.AddColumn(Unit.FromCentimeter(3.2));
+            table.AddColumn(Unit.FromCentimeter(1.8));
+            table.AddColumn(Unit.FromCentimeter(2.8));
+            table.AddColumn(Unit.FromCentimeter(2.4));
+            table.AddColumn(Unit.FromCentimeter(1.3));
+            table.AddColumn(Unit.FromCentimeter(1.6));
+
+            var header = table.AddRow();
+            header.HeadingFormat = true;
+            header.Format.Font.Bold = true;
+            header.Shading.Color = Colors.LightGray;
+            header.Cells[0].AddParagraph("Time");
+            header.Cells[1].AddParagraph("User ID");
+            header.Cells[2].AddParagraph("Name");
+            header.Cells[3].AddParagraph("Type");
+            header.Cells[4].AddParagraph("Hall");
+            header.Cells[5].AddParagraph("Gate");
+            header.Cells[6].AddParagraph("Score");
+            header.Cells[7].AddParagraph("Result");
+
+            return table;
+        }
+
+        private static byte[] RenderPdf(Document doc)
+        {
+            var renderer = new PdfDocumentRenderer(unicode: true);
+            renderer.Document = doc;
+            renderer.RenderDocument();
+
+            using var ms = new MemoryStream();
+            renderer.PdfDocument.Save(ms, closeStream: false);
+            return ms.ToArray();
         }
 
         private async Task<string?> SavePhotoAsync(IFormFile? file, string subFolder)

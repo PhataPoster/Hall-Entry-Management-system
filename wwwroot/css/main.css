@@ -6,6 +6,34 @@ body {
         sans-serif;
 }
 
+/* Global polish: consistent hover + focus without changing Tailwind colors */
+button,
+input,
+select,
+textarea,
+a[class*="px-"][class*="py-"] {
+    transition-property: background-color, color, border-color, opacity, filter;
+    transition-duration: 150ms;
+    transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+button:not(:disabled):hover,
+a[class*="px-"][class*="py-"]:hover {
+    filter: brightness(0.97);
+}
+
+button:disabled,
+a[aria-disabled="true"] {
+    opacity: 0.7;
+    cursor: not-allowed;
+}
+
+button:focus-visible,
+a:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+}
+
 /* Sidebar scrollbar styling */
 .sidebar::-webkit-scrollbar {
     width: 6px;
